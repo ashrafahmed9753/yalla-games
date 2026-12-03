@@ -1,22 +1,22 @@
 /* Service worker: full offline precache + auto-update.
    gen-sw.mjs stamps the content version and precache list here after every build. */
-const VERSION = 'db936bae5e2e';
+const VERSION = '716fd5b6e2d6';
 const CACHE = 'yalla-game-' + VERSION;
 const PRECACHE = [
- "./assets/Animals-_6zdhOAo.js",
- "./assets/Body-GwZIOnb5.js",
- "./assets/ClockGame-u4iBSwXK.js",
- "./assets/Colors-sIcpiL7r.js",
- "./assets/Credits-sgwS0fIV.js",
- "./assets/Drag-iNJBWW_c.js",
- "./assets/Extras-WVNueXXM.js",
- "./assets/Focus-FS3c8704.js",
- "./assets/Letters-wBvyjASv.js",
- "./assets/Math-tjjs4o0w.js",
- "./assets/Quiz-Y9HlAUuI.js",
- "./assets/Seasons-KadMXH2h.js",
- "./assets/Sizes-YUoPy9tw.js",
- "./assets/Times-SaxLQn7B.js",
+ "./assets/Animals-bv_qGyf_.js",
+ "./assets/Body-SAw1QUPl.js",
+ "./assets/ClockGame-0RhQtowB.js",
+ "./assets/Colors-Q01jjOeF.js",
+ "./assets/Credits-Suna_nKK.js",
+ "./assets/Drag-85ybmWRv.js",
+ "./assets/Extras-FS9K4vrP.js",
+ "./assets/Focus-uzQGlMT8.js",
+ "./assets/Letters-3dQEDNPK.js",
+ "./assets/Math-mmpGVLjC.js",
+ "./assets/Quiz-NoKYPmvP.js",
+ "./assets/Seasons-CRefzVHB.js",
+ "./assets/Sizes-y6e91tnQ.js",
+ "./assets/Times-IA8VYaiS.js",
  "./assets/apple-BpU3Ox0Q.webp",
  "./assets/asr-DxczvUQx.webp",
  "./assets/autumn-q7Oa0kgC.webp",
@@ -27,7 +27,7 @@ const PRECACHE = [
  "./assets/bell-UFQpRDjs.webp",
  "./assets/belly-top-BfSl1CZu.webp",
  "./assets/bird-BmN4YOU2.webp",
- "./assets/bodyArt-AYckD4Lh.js",
+ "./assets/bodyArt-mgZFLDX8.js",
  "./assets/book-DYCxaC-3.webp",
  "./assets/breakfast-BBL2kDuF.webp",
  "./assets/butterfly-bCF6k9uG.webp",
@@ -126,8 +126,8 @@ const PRECACHE = [
  "./assets/horse-DFpw4i-L.webp",
  "./assets/house-CpIwriQx.webp",
  "./assets/icecream-CgzdEjGQ.webp",
- "./assets/index-orsEpW-k.js",
- "./assets/index-ppo0COot.css",
+ "./assets/index-4JmNvuVw.css",
+ "./assets/index-Y2g9gse1.js",
  "./assets/jacket-C_6i9X_m.webp",
  "./assets/key-zHHAwWyU.webp",
  "./assets/leaf-BraO8zJW.webp",
@@ -141,7 +141,7 @@ const PRECACHE = [
  "./assets/rose-D-oKvoZO.webp",
  "./assets/scarfG-CDSHf66Y.webp",
  "./assets/school-DAcUId58.webp",
- "./assets/seasonsArt-VBh_Ub_A.js",
+ "./assets/seasonsArt-WYtjv_mf.js",
  "./assets/sheep-C1XdmkJS.webp",
  "./assets/shorts-N6fQ2-de.webp",
  "./assets/sleep-MG0alwJx.webp",
@@ -643,7 +643,7 @@ self.addEventListener('install', (event) => {
     const old = (await caches.keys()).some((k) => k.startsWith('yalla-game-') && k !== CACHE);
     if (old) {
       const ok = await fillRest();
-      if (!ok) { await caches.delete(CACHE); throw new Error('update incomplete'); }
+      if (!ok) throw new Error('update incomplete'); // keep the partly filled cache so the next try resumes
     }
     await self.skipWaiting();
   })());

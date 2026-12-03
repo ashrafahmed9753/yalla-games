@@ -1,22 +1,22 @@
 /* Service worker: full offline precache + auto-update.
    gen-sw.mjs stamps the content version and precache list here after every build. */
-const VERSION = '3d7cfaf9bc6c';
+const VERSION = 'f6e2d9a58fa4';
 const CACHE = 'dl-demo-' + VERSION;
 const PRECACHE = [
- "./assets/Animals-JA-qDa7l.js",
- "./assets/Body-tzLh3unE.js",
- "./assets/ClockGame-G0QbD9tV.js",
- "./assets/Colors-pQZv3Yaq.js",
- "./assets/Credits-9YixqEse.js",
- "./assets/Drag-v267uqpm.js",
- "./assets/Extras-a6Upk-Eb.js",
- "./assets/Focus-UapcmF-2.js",
- "./assets/Letters-PDHrHbtq.js",
- "./assets/Math-OGLAHBCu.js",
- "./assets/Quiz-DEaGiIbE.js",
- "./assets/Seasons-xORwCh_l.js",
- "./assets/Sizes-RqKDMTE7.js",
- "./assets/Times-LmQrPLqJ.js",
+ "./assets/Animals-pEAv7ecS.js",
+ "./assets/Body-FnxkCSkn.js",
+ "./assets/ClockGame-Vqbpz_0i.js",
+ "./assets/Colors-sU2p95dj.js",
+ "./assets/Credits-aeGhGbAn.js",
+ "./assets/Drag-KenEM7xw.js",
+ "./assets/Extras-RlNrzbRO.js",
+ "./assets/Focus-SrVP4Zl-.js",
+ "./assets/Letters-Dxmy2K8L.js",
+ "./assets/Math-c7BhIgXT.js",
+ "./assets/Quiz-Ao1Th5Ht.js",
+ "./assets/Seasons-QVcLY7YL.js",
+ "./assets/Sizes-D8R-pSU8.js",
+ "./assets/Times-4ttQoFAj.js",
  "./assets/apple-BpU3Ox0Q.webp",
  "./assets/asr-DxczvUQx.webp",
  "./assets/autumn-q7Oa0kgC.webp",
@@ -27,7 +27,7 @@ const PRECACHE = [
  "./assets/bell-UFQpRDjs.webp",
  "./assets/belly-top-BfSl1CZu.webp",
  "./assets/bird-BmN4YOU2.webp",
- "./assets/bodyArt-Z0D7Xb1n.js",
+ "./assets/bodyArt-X0OP5OHg.js",
  "./assets/book-DYCxaC-3.webp",
  "./assets/breakfast-BBL2kDuF.webp",
  "./assets/butterfly-bCF6k9uG.webp",
@@ -126,8 +126,8 @@ const PRECACHE = [
  "./assets/horse-DFpw4i-L.webp",
  "./assets/house-CpIwriQx.webp",
  "./assets/icecream-CgzdEjGQ.webp",
- "./assets/index-bnsdd9RW.css",
- "./assets/index-lU31Y-Zx.js",
+ "./assets/index-4SBi-XH2.js",
+ "./assets/index-AI28t7Rq.css",
  "./assets/jacket-C_6i9X_m.webp",
  "./assets/key-zHHAwWyU.webp",
  "./assets/leaf-BraO8zJW.webp",
@@ -141,7 +141,7 @@ const PRECACHE = [
  "./assets/rose-D-oKvoZO.webp",
  "./assets/scarfG-CDSHf66Y.webp",
  "./assets/school-DAcUId58.webp",
- "./assets/seasonsArt-t3mcdyI0.js",
+ "./assets/seasonsArt-LKV-4Ysn.js",
  "./assets/sheep-C1XdmkJS.webp",
  "./assets/shorts-N6fQ2-de.webp",
  "./assets/sleep-MG0alwJx.webp",
@@ -643,7 +643,7 @@ self.addEventListener('install', (event) => {
     const old = (await caches.keys()).some((k) => k.startsWith('dl-demo-') && k !== CACHE);
     if (old) {
       const ok = await fillRest();
-      if (!ok) { await caches.delete(CACHE); throw new Error('update incomplete'); }
+      if (!ok) throw new Error('update incomplete'); // keep the partly filled cache so the next try resumes
     }
     await self.skipWaiting();
   })());
