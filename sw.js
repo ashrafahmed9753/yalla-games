@@ -1,22 +1,22 @@
 /* Service worker: full offline precache + auto-update.
    gen-sw.mjs stamps the content version and precache list here after every build. */
-const VERSION = 'e0c80a6f8ee2';
+const VERSION = 'db936bae5e2e';
 const CACHE = 'yalla-game-' + VERSION;
 const PRECACHE = [
- "./assets/Animals-16exJ2Fh.js",
- "./assets/Body-ttermhvF.js",
- "./assets/ClockGame-Hxq8XhGb.js",
- "./assets/Colors-CRm7ChbB.js",
- "./assets/Credits-VBlXeMK_.js",
- "./assets/Drag-NIBgifwR.js",
- "./assets/Extras-wQ3qnYJs.js",
- "./assets/Focus-MblgWw0a.js",
- "./assets/Letters-boLgcDtB.js",
- "./assets/Math-NU37FJIy.js",
- "./assets/Quiz-xkrtEU3p.js",
- "./assets/Seasons-3JOOazcG.js",
- "./assets/Sizes-of2kaSoK.js",
- "./assets/Times-qVcuhJ3J.js",
+ "./assets/Animals-_6zdhOAo.js",
+ "./assets/Body-GwZIOnb5.js",
+ "./assets/ClockGame-u4iBSwXK.js",
+ "./assets/Colors-sIcpiL7r.js",
+ "./assets/Credits-sgwS0fIV.js",
+ "./assets/Drag-iNJBWW_c.js",
+ "./assets/Extras-WVNueXXM.js",
+ "./assets/Focus-FS3c8704.js",
+ "./assets/Letters-wBvyjASv.js",
+ "./assets/Math-tjjs4o0w.js",
+ "./assets/Quiz-Y9HlAUuI.js",
+ "./assets/Seasons-KadMXH2h.js",
+ "./assets/Sizes-YUoPy9tw.js",
+ "./assets/Times-SaxLQn7B.js",
  "./assets/apple-BpU3Ox0Q.webp",
  "./assets/asr-DxczvUQx.webp",
  "./assets/autumn-q7Oa0kgC.webp",
@@ -27,7 +27,7 @@ const PRECACHE = [
  "./assets/bell-UFQpRDjs.webp",
  "./assets/belly-top-BfSl1CZu.webp",
  "./assets/bird-BmN4YOU2.webp",
- "./assets/bodyArt-GBrFgUyR.js",
+ "./assets/bodyArt-AYckD4Lh.js",
  "./assets/book-DYCxaC-3.webp",
  "./assets/breakfast-BBL2kDuF.webp",
  "./assets/butterfly-bCF6k9uG.webp",
@@ -126,8 +126,8 @@ const PRECACHE = [
  "./assets/horse-DFpw4i-L.webp",
  "./assets/house-CpIwriQx.webp",
  "./assets/icecream-CgzdEjGQ.webp",
- "./assets/index-XBzPUypa.css",
- "./assets/index-wQzpgdGY.js",
+ "./assets/index-orsEpW-k.js",
+ "./assets/index-ppo0COot.css",
  "./assets/jacket-C_6i9X_m.webp",
  "./assets/key-zHHAwWyU.webp",
  "./assets/leaf-BraO8zJW.webp",
@@ -141,7 +141,7 @@ const PRECACHE = [
  "./assets/rose-D-oKvoZO.webp",
  "./assets/scarfG-CDSHf66Y.webp",
  "./assets/school-DAcUId58.webp",
- "./assets/seasonsArt-Oy_88Lhp.js",
+ "./assets/seasonsArt-VBh_Ub_A.js",
  "./assets/sheep-C1XdmkJS.webp",
  "./assets/shorts-N6fQ2-de.webp",
  "./assets/sleep-MG0alwJx.webp",
@@ -606,23 +606,47 @@ const getInto = (cache, u) => fetch(new Request(u, { cache: 'no-cache' })).then(
   if (!r.ok) throw new Error('precache failed: ' + u);
   return cache.put(u, r);
 });
-// Background fill of the big files (images, audio). Never fails the install; misses are
-// fetched on demand later and cached then.
-const fillRest = () => caches.open(CACHE).then(async (cache) => {
-  const rest = PRECACHE.filter((u) => !CORE(u));
-  for (let i = 0; i < rest.length; i += 8) {
-    await Promise.all(rest.slice(i, i + 8).map((u) =>
-      cache.match(u).then((h) => h || getInto(cache, u)).catch(() => {})));
-  }
+const pathOf = (u) => new URL(u, self.location.href).pathname;
+const missingUrls = (cache) => cache.keys().then((ks) => {
+  const have = new Set(ks.map((r) => new URL(r.url).pathname));
+  return PRECACHE.filter((u) => !have.has(pathOf(u)));
 });
+// Background fill of the big files (images, audio). Retries failures, only counts as done when
+// every listed file is really in the cache. Safe to call again at any time (resumes where it stopped).
+let FILLING = null, DONE = false;
+const fillRest = () => {
+  if (DONE) return Promise.resolve(true);
+  if (FILLING) return FILLING;
+  FILLING = caches.open(CACHE).then(async (cache) => {
+    for (let round = 0; round < 4; round++) {
+      const miss = await missingUrls(cache);
+      if (!miss.length) { DONE = true; return true; }
+      for (let i = 0; i < miss.length; i += 6) {
+        await Promise.all(miss.slice(i, i + 6).map((u) => getInto(cache, u).catch(() => {})));
+      }
+      if (round) await new Promise((r) => setTimeout(r, 1500 * round));
+    }
+    const left = await missingUrls(cache);
+    if (!left.length) DONE = true;
+    return !left.length;
+  }).catch(() => false).finally(() => { FILLING = null; });
+  return FILLING;
+};
 
 self.addEventListener('install', (event) => {
-  // Only the small app shell must succeed, so the app opens offline after one short visit.
-  event.waitUntil(
-    caches.open(CACHE)
-      .then((cache) => Promise.all(PRECACHE.filter(CORE).map((u) => getInto(cache, u))))
-      .then(() => self.skipWaiting())
-  );
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    await Promise.all(PRECACHE.filter(CORE).map((u) => getInto(cache, u)));
+    // First install: open fast, fill the rest in the background.
+    // Update: only switch to the new version once every file is stored, so a half-finished
+    // update can never leave the device without its sounds (the old complete version keeps working).
+    const old = (await caches.keys()).some((k) => k.startsWith('yalla-game-') && k !== CACHE);
+    if (old) {
+      const ok = await fillRest();
+      if (!ok) { await caches.delete(CACHE); throw new Error('update incomplete'); }
+    }
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', (event) => {
@@ -635,6 +659,9 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('message', (event) => {
   if (event.data === 'fill') event.waitUntil(fillRest());
+  if (event.data === 'status' && event.ports && event.ports[0]) {
+    event.waitUntil(caches.open(CACHE).then(missingUrls).then((m) => event.ports[0].postMessage({ total: PRECACHE.length, missing: m.length })).catch(() => event.ports[0].postMessage(null)));
+  }
   if (event.data === 'version' && event.ports && event.ports[0]) event.ports[0].postMessage(VERSION);
 });
 
@@ -643,7 +670,7 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
-  if (!self.__filling) { self.__filling = true; event.waitUntil(fillRest().finally(() => { self.__filling = false; })); }
+  if (!DONE && !FILLING) event.waitUntil(fillRest());
   if (url.pathname.endsWith('/version.json')) return; // always straight from the network
 
   // Page navigations: try the network first so updates appear as soon as they exist;

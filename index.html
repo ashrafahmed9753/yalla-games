@@ -23,8 +23,8 @@
       #splash.hide { opacity: 0; pointer-events: none; }
       #splash img { width: 100vw; max-width: 512px; height: auto; }
     </style>
-    <script type="module" crossorigin src="./assets/index-wQzpgdGY.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-XBzPUypa.css">
+    <script type="module" crossorigin src="./assets/index-orsEpW-k.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-ppo0COot.css">
   </head>
   <body>
     <div id="root"></div>
@@ -37,5 +37,22 @@
         setTimeout(function () { window.__hideSplash && window.__hideSplash(true); }, 4000);
       })();
     </script>
-  </body>
+  <script>
+(function(){if(!('serviceWorker' in navigator))return;
+var AR=function(n){return String(n).replace(/\d/g,function(x){return '٠١٢٣٤٥٦٧٨٩'[x]})};
+var el=null,hideT=0,done=false,timer=0;
+function show(t,ok){if(!el){el=document.createElement('div');el.setAttribute('dir','rtl');el.style.cssText='position:fixed;bottom:6px;left:50%;transform:translateX(-50%);z-index:2147483000;font:600 12px system-ui,sans-serif;padding:3px 12px;border-radius:12px;color:#fff;pointer-events:none;transition:opacity .4s;white-space:nowrap';(document.body||document.documentElement).appendChild(el)}
+el.style.background=ok?'rgba(22,128,60,.92)':'rgba(30,41,59,.88)';el.textContent=t;el.style.opacity=1}
+function hide(){if(el)el.style.opacity=0}
+function ask(w){return new Promise(function(res){var c=new MessageChannel(),to=setTimeout(function(){res(null)},3000);c.port1.onmessage=function(e){clearTimeout(to);res(e.data)};try{w.postMessage('status',[c.port2])}catch(e){res(null)}})}
+var first=true;
+function tick(){navigator.serviceWorker.getRegistration('./').then(function(reg){var w=reg&&reg.active;if(!w)return;return ask(w).then(function(s){if(!s)return;
+if(s.missing===0){done=true;clearInterval(timer);timer=0;show('جاهز بدون إنترنت ✓',1);clearTimeout(hideT);hideT=setTimeout(hide,first?8000:3000);first=false;return}
+done=false;var pct=Math.floor((s.total-s.missing)*100/s.total);
+if(navigator.onLine){try{w.postMessage('fill')}catch(e){}show('جارٍ التحميل للعمل بدون إنترنت '+AR(pct)+'٪')}else show('التحميل غير مكتمل ('+AR(pct)+'٪)، افتح التطبيق مع الإنترنت')})}).catch(function(){})}
+function start(){if(!timer){tick();timer=setInterval(tick,3000)}}
+window.addEventListener('load',function(){setTimeout(start,1500);try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}});
+window.addEventListener('online',start);document.addEventListener('visibilitychange',function(){if(!document.hidden)start()});
+})();
+</script></body>
 </html>
