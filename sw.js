@@ -1,6 +1,6 @@
 /* Service worker: full offline precache + auto-update.
    gen-sw.mjs stamps the content version and precache list here after every build. */
-const VERSION = 'affbc001d7f9';
+const VERSION = 'affbc001d7fa';
 const CACHE = 'yalla-game-' + VERSION;
 const PRECACHE = [
  "./assets/Animals-iffMlMhf.js",
@@ -601,17 +601,26 @@ const PRECACHE = [
  "./v.txt"
 ];
 
+const CORE = (u) => /\.(js|css)$/.test(u) || /index\.html|manifest|icons\/|fonts\/|v\.txt|kcheck\.enc/.test(u);
+const getInto = (cache, u) => fetch(new Request(u, { cache: 'no-cache' })).then((r) => {
+  if (!r.ok) throw new Error('precache failed: ' + u);
+  return cache.put(u, r);
+});
+// Background fill of the big files (images, audio). Never fails the install; misses are
+// fetched on demand later and cached then.
+const fillRest = () => caches.open(CACHE).then(async (cache) => {
+  const rest = PRECACHE.filter((u) => !CORE(u));
+  for (let i = 0; i < rest.length; i += 8) {
+    await Promise.all(rest.slice(i, i + 8).map((u) =>
+      cache.match(u).then((h) => h || getInto(cache, u)).catch(() => {})));
+  }
+});
+
 self.addEventListener('install', (event) => {
-  // Fetch every file with cache:'no-cache' so a stale HTTP cache (GitHub Pages
-  // serves files with max-age=600) can never put old content into a new version's cache.
+  // Only the small app shell must succeed, so the app opens offline after one short visit.
   event.waitUntil(
     caches.open(CACHE)
-      .then((cache) => Promise.all(PRECACHE.map((u) =>
-        fetch(new Request(u, { cache: 'no-cache' })).then((r) => {
-          if (!r.ok) throw new Error('precache failed: ' + u);
-          return cache.put(u, r);
-        })
-      )))
+      .then((cache) => Promise.all(PRECACHE.filter(CORE).map((u) => getInto(cache, u))))
       .then(() => self.skipWaiting())
   );
 });
@@ -625,6 +634,7 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('message', (event) => {
+  if (event.data === 'fill') event.waitUntil(fillRest());
   if (event.data === 'version' && event.ports && event.ports[0]) event.ports[0].postMessage(VERSION);
 });
 
@@ -633,6 +643,7 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  if (!self.__filling) { self.__filling = true; event.waitUntil(fillRest().finally(() => { self.__filling = false; })); }
   if (url.pathname.endsWith('/version.json')) return; // always straight from the network
 
   // Page navigations: try the network first so updates appear as soon as they exist;
