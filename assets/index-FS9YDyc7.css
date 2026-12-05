@@ -61,3 +61,20 @@ html,body,#root{margin:0;min-height:100%}body{background:var(--ds-page)}.k-filec
 .sh-root .k-opts.row .k-opt .k-opt-label { overflow-wrap: normal; word-break: keep-all; }
 .sh-root .k-opts.row .k-opt{min-width:0;padding-left:2px;padding-right:2px}
 @media (max-width: 360px) { .sh-root .k-opts.row .k-opt .k-opt-label { font-size: 15px; } .sh-root .k-opts.row .k-opt { padding-left: 1px; padding-right: 1px; } }
+/* Dec 5: glossy tiles, centered labels, new icons */
+.k-home-tile{position:relative;overflow:hidden}
+.k-home-tile::before{content:"";position:absolute;inset:0;border-radius:28px;pointer-events:none;background:radial-gradient(130% 55% at 50% -5%,rgba(255,255,255,.38),rgba(255,255,255,0) 60%),linear-gradient(180deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,0) 38%,rgba(0,0,0,.04) 78%,rgba(0,0,0,.12) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.k-home-tile>*{position:relative}
+.k-home-tile span{text-align:center}
+.k-home-tile .k-home-ico>*{display:none}
+.k-home>.k-home-tile:nth-of-type(1) .k-home-ico{background:#fff url(icons-art/letters.svg) center/86% no-repeat}
+.k-home>.k-home-tile:nth-of-type(2) .k-home-ico{background:#fff url(icons-art/math.jpg) center/cover no-repeat;box-shadow:inset 0 0 0 5px #2563eb}
+.k-home>.k-home-tile:nth-of-type(3) .k-home-ico{background:#fff url(icons-art/clock.jpg) center/cover no-repeat;box-shadow:inset 0 0 0 5px #7c3aed}
+.k-home>.k-home-tile:nth-of-type(4) .k-home-ico{background:#fff url(icons-art/times.svg) center/86% no-repeat}
+.k-home>.k-home-tile:nth-of-type(5) .k-home-ico{background:#fff url(icons-art/seasons.jpg) center/cover no-repeat;box-shadow:inset 0 0 0 5px #db2777}
+.k-home>.k-home-tile:nth-of-type(6) .k-home-ico{background:#fff url(icons-art/body.jpg) center/cover no-repeat;box-shadow:inset 0 0 0 5px #d97706}
+.k-home>.k-home-tile:nth-of-type(7) .k-home-ico{background:#fff url(icons-art/animals.jpg) center/cover no-repeat;box-shadow:inset 0 0 0 5px #4d7c0f}
+.k-home>.k-home-tile:nth-of-type(8) .k-home-ico{background:#fff url(icons-art/sizes.jpg) center/cover no-repeat;box-shadow:inset 0 0 0 5px #be185d}
+.k-home>.k-home-tile:nth-of-type(9) .k-home-ico{background:#fff url(icons-art/colors.svg) center/86% no-repeat}
+.k-home>.k-home-tile:nth-of-type(10) .k-home-ico{background:#fff url(icons-art/focus.jpg) center/cover no-repeat;box-shadow:inset 0 0 0 5px #0e7490}
+.k-home>.k-home-tile:nth-of-type(11) .k-home-ico{background:#fff url(icons-art/shapes.svg) center/86% no-repeat}

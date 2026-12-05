@@ -1,6 +1,6 @@
 /* Service worker: full offline precache + auto-update.
    gen-sw.mjs stamps the content version and precache list here after every build. */
-const VERSION = '85161117a685';
+const VERSION = '078bb53a3126';
 const CACHE = 'yalla-game-' + VERSION;
 const PRECACHE = [
  "./assets/Animals-33ZTqadw.js",
@@ -128,6 +128,17 @@ const PRECACHE = [
  "./assets/house-CpIwriQx.webp",
  "./assets/icecream-CgzdEjGQ.webp",
  "./assets/index-FS9YDyc7.css",
+ "./assets/icons-art/letters.svg",
+ "./assets/icons-art/math.jpg",
+ "./assets/icons-art/clock.jpg",
+ "./assets/icons-art/times.svg",
+ "./assets/icons-art/seasons.jpg",
+ "./assets/icons-art/body.jpg",
+ "./assets/icons-art/animals.jpg",
+ "./assets/icons-art/sizes.jpg",
+ "./assets/icons-art/colors.svg",
+ "./assets/icons-art/focus.jpg",
+ "./assets/icons-art/shapes.svg",
  "./assets/index-Ig8l4srf.js",
  "./assets/jacket-C_6i9X_m.webp",
  "./assets/key-zHHAwWyU.webp",
