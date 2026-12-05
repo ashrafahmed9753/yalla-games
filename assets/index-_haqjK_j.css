@@ -74,7 +74,7 @@ html,body,#root{margin:0;min-height:100%}body{background:var(--ds-page)}.k-filec
 .k-home>.k-home-tile:nth-of-type(5) .k-home-ico{background:#fff url(icons-art/seasons.jpg) center/cover no-repeat;box-shadow:inset 0 0 0 5px #db2777}
 .k-home>.k-home-tile:nth-of-type(6) .k-home-ico{background:#fff url(icons-art/body.jpg) center/cover no-repeat;box-shadow:inset 0 0 0 5px #d97706}
 .k-home>.k-home-tile:nth-of-type(7) .k-home-ico{background:#fff url(icons-art/animals.jpg) center/cover no-repeat;box-shadow:inset 0 0 0 5px #4d7c0f}
-.k-home>.k-home-tile:nth-of-type(8) .k-home-ico{background:#fff url(icons-art/sizes.jpg) center/cover no-repeat;box-shadow:inset 0 0 0 5px #be185d}
+.k-home>.k-home-tile:nth-of-type(8) .k-home-ico{background:#fff url(icons-art/sizes2.jpg) center/cover no-repeat;box-shadow:inset 0 0 0 5px #be185d}
 .k-home>.k-home-tile:nth-of-type(9) .k-home-ico{background:#fff url(icons-art/colors.svg) center/86% no-repeat}
 .k-home>.k-home-tile:nth-of-type(10) .k-home-ico{background:#fff url(icons-art/focus.jpg) center/cover no-repeat;box-shadow:inset 0 0 0 5px #0e7490}
 .k-home>.k-home-tile:nth-of-type(11) .k-home-ico{background:#fff url(icons-art/shapes.svg) center/86% no-repeat}
