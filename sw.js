@@ -6,7 +6,7 @@
    and files that did not change between versions copy across from the previous
    cache locally instead of downloading again. The old cache is only deleted once
    the fill is complete, so sounds and photos keep working offline the whole time. */
-const VERSION = 'e65d2651662b';
+const VERSION = '07054330f8ec';
 const CACHE = 'yalla-game-' + VERSION;
 const PRECACHE = [
   "./assets/Animals-uUEXWrUZ.js",
@@ -831,19 +831,27 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Everything else (js, css, audio, images): cache first across all versions'
-  // caches (so the old cache keeps serving until the fill completes), then network,
-  // and keep a copy of whatever came from the network.
-  event.respondWith(
-    caches.match(req, { ignoreSearch: true }).then((hit) => {
-      if (hit) return hit;
-      return fetch(req).then((res) => {
-        if (res && res.ok) {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
-        }
-        return res;
-      });
-    })
-  );
+  // Everything else (js, css, audio, images): the CURRENT version's cache first,
+  // then the network, keeping a copy. Immutable hashed files may also come from an
+  // older cache (they can never be stale); unhashed files (icons, audio, html) never
+  // do - an old cache must not serve a newer version's replaceable files.
+  event.respondWith((async () => {
+    const cur = await caches.open(CACHE);
+    const hit = await cur.match(req, { ignoreSearch: true });
+    if (hit) return hit;
+    if (HASHED(url.pathname)) {
+      const old = await fromOlder(req.url);
+      if (old) {
+        const back = old.clone();
+        cur.put(req, back).catch(() => {});
+        return old;
+      }
+    }
+    const res = await fetch(req);
+    if (res && res.ok) {
+      const copy = res.clone();
+      cur.put(req, copy).catch(() => {});
+    }
+    return res;
+  })());
 });
