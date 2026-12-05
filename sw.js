@@ -1,6 +1,12 @@
 /* Service worker: full offline precache + auto-update.
-   gen-sw.mjs stamps the content version and precache list here after every build. */
-const VERSION = '4523c0fc2668';
+   gen-sw.mjs stamps the content version and precache list here after every build.
+
+   Startup design (v2): installing waits only for the small app shell (CORE), so the
+   app opens fast. Everything else fills in the background AFTER the page is up,
+   and files that did not change between versions copy across from the previous
+   cache locally instead of downloading again. The old cache is only deleted once
+   the fill is complete, so sounds and photos keep working offline the whole time. */
+const VERSION = 'c4698c83d652';
 const CACHE = 'yalla-game-' + VERSION;
 const PRECACHE = [
   "./assets/Animals-uUEXWrUZ.js",
@@ -724,64 +730,78 @@ const PRECACHE = [
   "./v.txt",
 ];
 
-const CORE = (u) => /\.(js|css)$/.test(u) || /index\.html|manifest|icons\/|fonts\/|v\.txt|kcheck\.enc/.test(u);
-const getInto = (cache, u) => fetch(new Request(u, { cache: 'no-cache' })).then((r) => {
+// The shell needed to open the app: page, entry bundle, manifest, icons, fonts,
+// audio self-check. Game chunks and media are cached on use + by the background fill.
+const CORE = (u) => /index\.html$|manifest\.webmanifest$|\/icons\/|\/fonts\/|v\.txt$|kcheck\.enc$|assets\/index-[^/]+\.(js|css)$/.test(u);
+// Files whose names carry a content hash are immutable: safe to copy between caches.
+const HASHED = (u) => /-[A-Za-z0-9_-]{8}\.(js|css|webp)$/.test(u);
+
+const pathOf = (u) => new URL(u, self.location.href).pathname;
+const olderCaches = () => caches.keys().then((ks) => ks.filter((k) => k.startsWith('yalla-game-') && k !== CACHE));
+const fromOlder = (u) => olderCaches().then((olds) => {
+  let i = 0;
+  const next = () => i >= olds.length ? null : caches.open(olds[i++]).then((c) => c.match(u, { ignoreSearch: true })).then((r) => r || next());
+  return next();
+});
+const getNet = (cache, u) => fetch(new Request(u, { cache: 'no-cache' })).then((r) => {
   if (!r.ok) throw new Error('precache failed: ' + u);
   return cache.put(u, r);
 });
-const pathOf = (u) => new URL(u, self.location.href).pathname;
+const getInto = (cache, u) =>
+  (HASHED(u) ? fromOlder(u).then((r) => r ? cache.put(u, r).then(() => true) : false) : Promise.resolve(false))
+    .then((copied) => copied || getNet(cache, u));
+
 const missingUrls = (cache) => cache.keys().then((ks) => {
   const have = new Set(ks.map((r) => new URL(r.url).pathname));
   return PRECACHE.filter((u) => !have.has(pathOf(u)));
 });
-// Background fill of the big files (images, audio). Retries failures, only counts as done when
-// every listed file is really in the cache. Safe to call again at any time (resumes where it stopped).
-let FILLING = null, DONE = false;
+
+// Background fill of everything not in CORE. Retries failures, resumes where it
+// stopped, and only removes the previous version's cache once nothing is missing.
+let FILLING = null, DONE = false, ARMED = false;
+setTimeout(() => { ARMED = true; }, 30000); // backstop; the page normally posts 'fill' after load
 const fillRest = () => {
   if (DONE) return Promise.resolve(true);
   if (FILLING) return FILLING;
   FILLING = caches.open(CACHE).then(async (cache) => {
     for (let round = 0; round < 4; round++) {
       const miss = await missingUrls(cache);
-      if (!miss.length) { DONE = true; return true; }
+      if (!miss.length) { DONE = true; break; }
       for (let i = 0; i < miss.length; i += 6) {
         await Promise.all(miss.slice(i, i + 6).map((u) => getInto(cache, u).catch(() => {})));
       }
       if (round) await new Promise((r) => setTimeout(r, 1500 * round));
     }
-    const left = await missingUrls(cache);
-    if (!left.length) DONE = true;
-    return !left.length;
+    if (!DONE) {
+      const left = await missingUrls(cache);
+      if (!left.length) DONE = true;
+    }
+    if (DONE) {
+      // The new cache is complete: the old version's cache can go.
+      const olds = await olderCaches();
+      await Promise.all(olds.map((k) => caches.delete(k)));
+    }
+    return DONE;
   }).catch(() => false).finally(() => { FILLING = null; });
   return FILLING;
 };
 
 self.addEventListener('install', (event) => {
+  // Only the shell blocks installation. First open and updates both stay fast;
+  // the previous version's cache (if any) keeps serving until the fill completes.
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
-    await Promise.all(PRECACHE.filter(CORE).map((u) => getInto(cache, u)));
-    // First install: open fast, fill the rest in the background.
-    // Update: only switch to the new version once every file is stored, so a half-finished
-    // update can never leave the device without its sounds (the old complete version keeps working).
-    const old = (await caches.keys()).some((k) => k.startsWith('yalla-game-') && k !== CACHE);
-    if (old) {
-      const ok = await fillRest();
-      if (!ok) throw new Error('update incomplete'); // keep the partly filled cache so the next try resumes
-    }
+    await Promise.all(PRECACHE.filter(CORE).map((u) => getNet(cache, u)));
     await self.skipWaiting();
   })());
 });
 
 self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('yalla-game-') && k !== CACHE).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
+  event.waitUntil(self.clients.claim());
 });
 
 self.addEventListener('message', (event) => {
-  if (event.data === 'fill') event.waitUntil(fillRest());
+  if (event.data === 'fill') { ARMED = true; event.waitUntil(fillRest()); }
   if (event.data === 'status' && event.ports && event.ports[0]) {
     event.waitUntil(caches.open(CACHE).then(missingUrls).then((m) => event.ports[0].postMessage({ total: PRECACHE.length, missing: m.length })).catch(() => event.ports[0].postMessage(null)));
   }
@@ -793,11 +813,11 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
-  if (!DONE && !FILLING) event.waitUntil(fillRest());
+  if (ARMED && !DONE && !FILLING) event.waitUntil(fillRest());
   if (url.pathname.endsWith('/version.json')) return; // always straight from the network
 
   // Page navigations: try the network first so updates appear as soon as they exist;
-  // fall back to the cached copy when offline.
+  // fall back to the cached copy when offline (any version's cache will do).
   if (req.mode === 'navigate') {
     event.respondWith(
       fetch(req, { cache: 'no-cache' })
@@ -811,7 +831,9 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Everything else (js, css, audio, images): cache first, network fallback.
+  // Everything else (js, css, audio, images): cache first across all versions'
+  // caches (so the old cache keeps serving until the fill completes), then network,
+  // and keep a copy of whatever came from the network.
   event.respondWith(
     caches.match(req, { ignoreSearch: true }).then((hit) => {
       if (hit) return hit;
