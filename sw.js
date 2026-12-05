@@ -6,14 +6,14 @@
    and files that did not change between versions copy across from the previous
    cache locally instead of downloading again. The old cache is only deleted once
    the fill is complete, so sounds and photos keep working offline the whole time. */
-const VERSION = '1deb7b676e9b';
+const VERSION = '2d48989b3906';
 const CACHE = 'yalla-game-' + VERSION;
 const PRECACHE = [
-  "./assets/Animals-uUEXWrUZ.js",
+  "./assets/Animals-sHrHBV8Z.js",
   "./assets/Body-enonZirL.js",
   "./assets/ClockGame-c8epyX2H.js",
   "./assets/Colors-U7MfXPF9.js",
-  "./assets/Credits-9bTAcZTc.js",
+  "./assets/Credits-AuAO5kHm.js",
   "./assets/Drag-GM92OVxu.js",
   "./assets/Extras-C35DJH6Q.js",
   "./assets/Focus-VL5oAV-B.js",
@@ -24,7 +24,7 @@ const PRECACHE = [
   "./assets/Shapes-x-8z-tAdHe.js",
   "./assets/Sizes-gHx0AcAY.js",
   "./assets/Times-r1d4aGWX.js",
-  "./assets/Transport-xAZDXIwx.js",
+  "./assets/Transport-AD5-dJmV.js",
   "./assets/apple-BpU3Ox0Q.webp",
   "./assets/asr-DxczvUQx.webp",
   "./assets/autumn-q7Oa0kgC.webp",
