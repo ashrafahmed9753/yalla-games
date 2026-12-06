@@ -133,6 +133,7 @@ html,body,#root{margin:0;min-height:100%}body{background:var(--ds-page)}.k-filec
 
 
 .k-home > .k-home-tile:nth-of-type(14) .k-home-ico { background: url("icons-art/plural.jpg") center / cover no-repeat #fff; box-shadow: #7c3aed 0 0 0 5px inset; }
+.k-home > .k-home-tile:nth-of-type(15) .k-home-ico { background: url("icons-art/mc.jpg") center / cover no-repeat #fff; box-shadow: #f43f5e 0 0 0 5px inset; }
 /*ch:oZiBCRih*/
 /* Letter initial forms: three touching boxes per letter (فتحة/كسرة/ضمة) */
 .k-frow { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
@@ -174,4 +175,4 @@ html,body,#root{margin:0;min-height:100%}body{background:var(--ds-page)}.k-filec
 /* Big letter in the forms review: tall line box so dots below and kasra never touch the line under it */
 .k-letter.k-vform { font-size: 140px; line-height: 1.7; padding-top: 0; }
 .k-opt-big { line-height: 1.35; }
-/*ch:teFKcz0s*/
+/*ch:bVw-IZ_v*/
