@@ -111,3 +111,16 @@ html,body,#root{margin:0;min-height:100%}body{background:var(--ds-page)}.k-filec
 
 .k-home > .k-home-tile:nth-of-type(13) .k-home-ico { background: url("icons-art/lang.jpg") center / cover no-repeat #fff; box-shadow: #16a34a 0 0 0 5px inset; }
 /*ch:UfvH7YA0*/
+/* Plural game (singular, dual, plural) */
+.kp-group { display: inline-flex; align-items: flex-end; justify-content: center; gap: 3px; }
+.kp-lcard { gap: 8px; align-items: stretch; }
+.kp-lrow { display: flex; align-items: center; gap: 10px; background: #fff; border: 2px solid #dbe7fb; border-radius: 12px; padding: 6px 10px; min-width: 0; }
+.kp-ltx { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: right; }
+.kp-ltx b { font-size: 20px; font-weight: 800; color: #1f2d4a; }
+.kp-ltx small { font-size: 14px; color: #64748b; font-weight: 700; }
+.kp-sentline { font-size: 30px; font-weight: 800; text-align: center; margin-top: 8px; color: #1f2d4a; }
+.kp-blank { display: inline-block; min-width: 84px; border-bottom: 4px dashed #94a3b8; }
+
+
+.k-home > .k-home-tile:nth-of-type(14) .k-home-ico { background: url("icons-art/plural.jpg") center / cover no-repeat #fff; box-shadow: #7c3aed 0 0 0 5px inset; }
+/*ch:fYg2ke2w*/
