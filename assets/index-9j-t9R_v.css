@@ -134,3 +134,44 @@ html,body,#root{margin:0;min-height:100%}body{background:var(--ds-page)}.k-filec
 
 .k-home > .k-home-tile:nth-of-type(14) .k-home-ico { background: url("icons-art/plural.jpg") center / cover no-repeat #fff; box-shadow: #7c3aed 0 0 0 5px inset; }
 /*ch:oZiBCRih*/
+/* Letter initial forms: three touching boxes per letter (فتحة/كسرة/ضمة) */
+.k-frow { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+.k-fletter { flex: none; width: 46px; text-align: center; font-size: 44px; font-weight: 900; line-height: 1.2; }
+.k-forms { display: flex; flex: 1; }
+.k-form { flex: 1; margin: 0; border: 2px solid #94a3b8; background: #fff; border-radius: 0; padding: 6px 0 4px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.k-form b { font-size: 36px; line-height: 1.5; font-weight: 800; color: #0f172a; }
+.k-form small { font-size: 14px; font-weight: 700; color: #64748b; }
+.k-form:first-child { border-radius: 0 16px 16px 0; }
+.k-form:last-child { border-radius: 16px 0 0 16px; }
+.k-form + .k-form { border-right: 0; }
+.k-form:active { background: #f1f5f9; }
+@media (max-width: 360px) { .k-fletter { width: 36px; font-size: 34px; } .k-form b { font-size: 30px; } .k-form small { font-size: 12px; } }
+
+/* Numbers board 0-25: Arabic and English numerals together in every box */
+.k-nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; }
+.k-num { border: 2px solid #cbd5e1; background: #fff; border-radius: 16px; padding: 6px 2px 4px; display: flex; flex-direction: column; align-items: center; gap: 0; box-shadow: 0 3px 0 rgba(0,0,0,.10); }
+.k-num b { font-size: 36px; line-height: 1.2; color: #0f172a; font-weight: 800; }
+.k-num span { font-size: 22px; color: #64748b; font-weight: 800; direction: ltr; }
+.k-num:active { transform: translateY(2px); }
+@media (max-width: 360px) { .k-nums { gap: 8px; } .k-num b { font-size: 30px; } .k-num span { font-size: 19px; } }
+
+/* Wall calendar: Gregorian day with its Hijri day under it in every cell */
+.k-calhead { display: flex; align-items: center; justify-content: space-between; margin-top: 6px; }
+.k-calhead b { font-size: 20px; }
+.k-calnav { border: 0; background: #e2e8f0; color: #0f172a; border-radius: 12px; width: 46px; height: 42px; font-size: 26px; font-weight: 900; line-height: 1; }
+.k-cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 8px; }
+.k-caldow { text-align: center; font-size: 15px; font-weight: 800; color: #64748b; }
+.k-calday { border: 2px solid #cbd5e1; background: #fff; border-radius: 10px; padding: 2px 0; display: flex; flex-direction: column; align-items: center; line-height: 1.15; }
+.k-calday b { font-size: 18px; color: #0f172a; font-weight: 800; }
+.k-calday small { font-size: 12px; color: #be123c; font-weight: 800; }
+.k-calday.on { background: #0e7490; border-color: #0e7490; }
+.k-calday.on b, .k-calday.on small { color: #fff; }
+.k-calhijri { margin-top: 10px; background: #f0f9ff; border: 2px solid #7dd3fc; border-radius: 14px; padding: 8px 6px; display: flex; flex-direction: column; align-items: center; gap: 0; }
+.k-calhijri b { font-size: 20px; color: #0c4a6e; }
+.k-calhijri span { color: #64748b; font-weight: 800; }
+@media (max-width: 360px) { .k-calday b { font-size: 16px; } .k-calday small { font-size: 11px; } .k-calhijri b { font-size: 17px; } }
+
+/* Big letter in the forms review: tall line box so dots below and kasra never touch the line under it */
+.k-letter.k-vform { font-size: 140px; line-height: 1.7; padding-top: 0; }
+.k-opt-big { line-height: 1.35; }
+/*ch:teFKcz0s*/
