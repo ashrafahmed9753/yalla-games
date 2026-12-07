@@ -1,10 +1,10 @@
 // tsrc5/MatchClassify.tsx
-import { r as React2 } from "./index-E1vWNeyf.js";
+import { r as React2 } from "./index-TTRQ2UNO.js";
 
 // tsrc5/Quiz.tsx
 const React = React2, useEffect = React2.useEffect, useRef = React2.useRef, useState = React2.useState;
-import { a as ar, s as shuffle, k as sfxGood, g as sfxTry, e as sfxWin } from "./index-E1vWNeyf.js";
-import { h as hasClip, m as prefetchClips, c as speak } from "./index-E1vWNeyf.js";
+import { a as ar, s as shuffle, k as sfxGood, g as sfxTry, e as sfxWin } from "./index-TTRQ2UNO.js";
+import { h as hasClip, m as prefetchClips, c as speak } from "./index-TTRQ2UNO.js";
 var PRAISE = ["\u0623\u064E\u062D\u0652\u0633\u064E\u0646\u0652\u062A\u064E!", "\u0631\u064E\u0627\u0626\u0650\u0639\u064C!"];
 var PRAISE_KEYS = ["pr_ahsan", "pr_raie"];
 var RETRY = ["\u062D\u064E\u0627\u0648\u0650\u0644\u0652 \u0645\u064E\u0631\u064E\u0651\u0629\u064B \u0623\u064F\u062E\u0652\u0631\u064E\u0649", "\u0642\u064E\u0631\u0650\u064A\u0628\u064C! \u062D\u064E\u0627\u0648\u0650\u0644\u0652 \u0645\u064E\u0631\u064E\u0651\u0629\u064B \u0623\u064F\u062E\u0652\u0631\u064E\u0649"];
@@ -116,8 +116,8 @@ var HardHead = () => /* @__PURE__ */ React.createElement("h3", { className: "k-h
 var MENU_COLORS = ["#7c3aed", "#0f9d8a", "#2563eb", "#f97316", "#db2777", "#16a34a", "#0369a1", "#be185d"];
 
 // tsrc5/MatchClassify.tsx
-import { s as shuffle2, p as pick, a as ar2 } from "./index-E1vWNeyf.js";
-import { h as hasClip2 } from "./index-E1vWNeyf.js";
+import { s as shuffle2, p as pick, a as ar2 } from "./index-TTRQ2UNO.js";
+import { h as hasClip2 } from "./index-TTRQ2UNO.js";
 
 // tsrc5/mcData.ts
 const a_cat = "" + new URL("cat-Bh2ubhwJ.webp", import.meta.url).href;
@@ -412,4 +412,4 @@ function MatchClassify({ onExit }) {
 export {
   MatchClassify
 };
-/*ch:78dEkOWB*/
+/*ch:ht0nJ8iz*/

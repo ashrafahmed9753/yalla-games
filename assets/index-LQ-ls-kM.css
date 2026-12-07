@@ -192,3 +192,12 @@ html,body,#root{margin:0;min-height:100%}body{background:var(--ds-page)}.k-filec
 .k-home>.k-home-tile:nth-of-type(17) .k-home-ico { background: #fff url("icons-art/zarf.svg") center/86% no-repeat; box-shadow: inset 0 0 0 5px #2563eb; }
 .zf-sen { display: block; font-size: 15px; font-weight: 700; color: #475569; margin-top: 2px; line-height: 1.5; }
 /*ch:k2CecxkA*/
+/* prof: professions and tools topic */
+.cu-ph { width: 100%; max-height: 120px; object-fit: contain; border-radius: 10px; display: block; background: #f1f5f9; user-select: none; -webkit-user-drag: none; }
+.cu-big { width: 100%; max-width: 300px; height: auto; object-fit: contain; border-radius: 12px; display: block; margin: 0 auto; box-shadow: 0 2px 6px rgba(0,0,0,.18); user-select: none; -webkit-user-drag: none; }
+.cu-list { display: grid; grid-template-columns: 1fr; gap: var(--k-gap); margin-top: var(--k-gap); }
+.cu-card { background: #fff; border: 4px solid; border-radius: 22px; padding: 12px 10px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+.cu-card b { font-size: 30px; font-weight: 900; } .cu-val { font-size: 24px; font-weight: 800; color: #0f766e; }
+.cu-big.pr-big { width: auto; max-width: 100%; max-height: 220px; }
+.k-home>.k-home-tile:nth-of-type(18) .k-home-ico { background: #fff url("icons-art/prof.svg") center/86% no-repeat; box-shadow: inset 0 0 0 5px #b45309; }
+/*ch:3a1LH2VQ*/
