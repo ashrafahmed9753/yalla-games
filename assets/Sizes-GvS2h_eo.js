@@ -1,4 +1,4 @@
-import{r as g,j as n,R as q,p as pick,s as shuffle}from"./index-TTRQ2UNO.js";import{Q as Quiz}from"./Quiz-ARfCLq0w.js";
+import{r as g,j as n,R as q,p as pick,s as shuffle}from"./index-jARR2kkE.js";import{Q as Quiz}from"./Quiz-59fpCkM-.js";
 const h=(t,p,...c)=>n.jsxs(t,{...p,children:c.length===1?c[0]:c});
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const S={stroke:"#334155",strokeWidth:3,vectorEffect:"non-scaling-stroke"};
@@ -29,4 +29,4 @@ const COLORS=["#e11d2e","#0f9d8a","#9333ea"];
 function Sizes({onExit}){const[sel,setSel]=g.useState(null);if(sel){const p=PAIRS[sel[0]],e=EXS(p)[sel[1]];return n.jsxs("div",{children:[n.jsx("button",{type:"button",className:"k-back",onClick:()=>setSel(null),children:"↩ تَمْرِين آخَر"}),n.jsx(Quiz,{title:p.a+" وَ"+p.b,make:e.make,onExit,color:COLORS[sel[0]]},sel.join("-"))]})}
 return n.jsxs("div",{className:"k-card",children:[n.jsx("h2",{children:"الْأَحْجَام"}),PAIRS.map((p,pi)=>n.jsxs("div",{children:[n.jsxs("h3",{className:"k-hard sz-head",style:{color:COLORS[pi]},children:[p.a," وَ",p.b]}),n.jsx("div",{className:"k-menu col",children:EXS(p).map((e,ei)=>n.jsxs("button",{type:"button",className:"k-tile wide sz-tile",style:{background:COLORS[pi]},onClick:()=>setSel([pi,ei]),children:[n.jsx("span",{className:"sz-n",children:["١","٢","٣","٤","٥"][ei]}),n.jsx("span",{children:e.name})]},ei))})]},p.id))]})}
 export{Sizes};
-/*ch:svrFDuop*//*ch:b5rGDq5B*//*ch:0y8QqNcC*//*ch:BQrmq5wf*/
+/*ch:svrFDuop*//*ch:b5rGDq5B*//*ch:0y8QqNcC*//*ch:lUx85HFx*/
