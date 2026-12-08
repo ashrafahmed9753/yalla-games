@@ -1,4 +1,4 @@
-import{r as g,j as n,R as q,p as pick,s as shuffle,b as sfxTap}from"./index-P7iYG23k.js";import{Q as Quiz}from"./Quiz-baAk2xpr.js";
+import{r as g,j as n,R as q,p as pick,s as shuffle,b as sfxTap}from"./index-Zq9X2wuJ.js";import{Q as Quiz}from"./Quiz-VWOZCFjc.js";
 const U=f=>""+new URL(f,import.meta.url).href;
 const h=(t,p,...c)=>n.jsxs(t,{...p,children:c.length===1?c[0]:c});
 const RULES={"red+yellow":"orange","blue+yellow":"green","black+white":"gray","green+red":"brown","blue+red+yellow":"brown","blue+orange":"brown"};
@@ -83,4 +83,4 @@ n.jsx("div",{className:"k-menu col",children:EXS.slice(5).map((e,ei)=>n.jsxs("bu
 n.jsx("h3",{className:"k-hard sz-head",style:{color:"#be185d"},children:"لُعْبَة حُرَّة"}),
 n.jsx("div",{className:"k-menu col",children:n.jsxs("button",{type:"button",className:"k-tile wide sz-tile cl-mix-tile",onClick:()=>setSel(7),children:[n.jsx("span",{className:"sz-n",children:"🎨"}),n.jsx("span",{children:"أَخْلِطُ الْأَلْوَان"})]})})]})}
 export{Colors};
-/*ch:XDJp6B5A*//*ch:uqJxIZFG*//*ch:Yd_qy-aR*//*ch:Cqxo4Bfp*/
+/*ch:XDJp6B5A*//*ch:uqJxIZFG*//*ch:Yd_qy-aR*//*ch:C08XzKz6*/
