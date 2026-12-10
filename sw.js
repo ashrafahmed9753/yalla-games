@@ -6,11 +6,11 @@
    and files that did not change between versions copy across from the previous
    cache locally instead of downloading again. The old cache is only deleted once
    the fill is complete, so sounds and photos keep working offline the whole time. */
-const VERSION = 'isl19-7f4664da';
+const VERSION = 'isl20-cbd4ca35';
 const CACHE = 'yalla-game-' + VERSION;
 const PRECACHE = [
-  "./assets/index-bMY5Mx1e.css",
-  "./assets/index-953ffbc2.js",
+  "./assets/index-a13e9952.css",
+  "./assets/index-cbd4ca35.js",
   "./audio/kcheck.enc",
   "./fonts/Cairo-OFL.txt",
   "./icons/icon-180.png",
