@@ -77,7 +77,7 @@ function Islamic({onExit}){
     s.jsxs("div",{className:"k-card",children:[
       s.jsxs("div",{className:"k-qhead",children:[
         s.jsx("h2",{children:level.name}),
-        s.jsx("span",{className:"k-chip",style:{borderColor:level.color,color:level.color,background:"#fff",flex:"0 0 auto",whiteSpace:"nowrap"},children:"⭐ "+AR(score)})
+        s.jsx("span",{className:"k-chip",style:{borderColor:level.color,color:level.color,background:"#fff",flex:"0 0 auto",alignSelf:"center",whiteSpace:"nowrap",lineHeight:"1",minHeight:"auto"},children:"⭐ "+AR(score)})
       ]}),
       s.jsx("div",{className:"k-prompt",children:s.jsx("div",{className:"k-ask",children:q.q})}),
       s.jsx("div",{className:"k-opts col",children:q.o.map((o,j)=>{
