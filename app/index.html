@@ -41,7 +41,7 @@
 (function(){if(!('serviceWorker' in navigator))return;
 var hadCtl=!!navigator.serviceWorker.controller;
 navigator.serviceWorker.addEventListener('controllerchange',function(){if(hadCtl){hadCtl=false;location.reload()}});
-var BUILD='app4-isl12-afluNDsm',VTRIES={};
+var BUILD='app5-isl13-afluNDsm',VTRIES={};
 try{VTRIES=JSON.parse(sessionStorage.getItem('yg_vtry')||'{}')||{}}catch(e){VTRIES={}}
 function reloadFor(v){var t=VTRIES[v]||0;if(t>=2)return;VTRIES[v]=t+1;
 try{sessionStorage.setItem('yg_vtry',JSON.stringify(VTRIES))}catch(e){}
