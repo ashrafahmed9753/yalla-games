@@ -1,4 +1,4 @@
-import{j as s,r as R,c as say,s as shuffle,k as sndOk,g as sndNo}from"./index-afluNDsm.js";
+import{j as s,r as R,c as say,s as shuffle,k as sndOk,g as sndNo}from"./index-4821b97e.js";
 const AR=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
 const PRAISE=["أَحْسَنْتَ!","رَائِعٌ!"],PRAISE_CLIP=["pr_ahsan","pr_raie"];
 const TRY=["حَاوِلْ مَرَّةً أُخْرَى","قَرِيبٌ! حَاوِلْ مَرَّةً أُخْرَى"],TRY_CLIP=["rt_1","rt_2"];
@@ -89,7 +89,8 @@ function Islamic({onExit}){
       s.jsx("h3",{className:"k-hard",children:"⭐ اِخْتَرْ مُسْتَوًى"}),
       s.jsxs("div",{className:"k-menu",children:[
         LEVELS.map(l=>s.jsx("button",{type:"button",className:"k-tile",style:{background:l.color},onClick:()=>openTopic(l),children:l.name},l.id)),
-        s.jsx("button",{type:"button",className:"k-tile",style:{background:"#4338ca"},onClick:()=>start({id:"all",name:"كُلُّ الْأَسْئِلَةِ",color:"#4338ca",qs:LEVELS.reduce((a,l)=>a.concat(l.qs),[])}),children:"كُلُّ الْأَسْئِلَةِ"})
+        s.jsx("div",{style:{gridColumn:"1 / -1",marginTop:4,paddingTop:10,borderTop:"2px dashed #cbd5e1",textAlign:"center",fontWeight:700,fontSize:15,color:"#475569",lineHeight:1.4},children:"أَوْ اِخْتَبِرْ نَفْسَكَ فِي كُلِّ الْمَوَاضِيعِ مَعًا"}),
+        s.jsx("button",{type:"button",className:"k-tile",style:{background:"#fff",color:"#4338ca",border:"3px dashed #4338ca",boxShadow:"none",fontSize:24},onClick:()=>start({id:"all",name:"كُلُّ الْأَسْئِلَةِ",color:"#4338ca",qs:LEVELS.reduce((a,l)=>a.concat(l.qs),[])}),children:"🎯 كُلُّ الْأَسْئِلَةِ"})
       ]})
     ]});
   }
