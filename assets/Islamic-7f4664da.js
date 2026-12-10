@@ -1,4 +1,4 @@
-import{j as s,r as R,c as say,s as shuffle,k as sndOk,g as sndNo}from"./index-953ffbc2.js";
+import{j as s,r as R,c as say,s as shuffle,k as sndOk,g as sndNo}from"./index-320ea363.js";
 const AR=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
 const PRAISE=["أَحْسَنْتَ!","رَائِعٌ!"],PRAISE_CLIP=["pr_ahsan","pr_raie"];
 const TRY=["حَاوِلْ مَرَّةً أُخْرَى","قَرِيبٌ! حَاوِلْ مَرَّةً أُخْرَى"],TRY_CLIP=["rt_1","rt_2"];
