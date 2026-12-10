@@ -1,0 +1,73 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-store">
+<title>فحص النسخة</title>
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;padding:14px;background:#f6f8fc;color:#16233a}
+h1{font-size:19px;margin:0 0 10px}
+.card{background:#fff;border:1px solid #dbe3f0;border-radius:12px;padding:12px;margin:0 0 10px}
+.k{font-size:13px;color:#5b6b86;margin:0 0 4px}
+.v{font-size:15px;font-weight:700;word-break:break-all;font-family:ui-monospace,Menlo,monospace;direction:ltr;text-align:left}
+.ok{color:#0f7a3d}.bad{color:#b42318}
+ul{margin:4px 0 0;padding-inline-start:18px;font-family:ui-monospace,Menlo,monospace;font-size:13px;direction:ltr;text-align:left}
+.note{font-size:13px;color:#5b6b86;line-height:1.6}
+</style>
+</head>
+<body>
+<h1>فحص النسخة على هذا الجهاز</h1>
+<div class="card"><p class="k">النسخة المنشورة على الموقع (من الشبكة مباشرة)</p><p class="v" id="deployed">...</p></div>
+<div class="card"><p class="k">الباقة التي يشير إليها الملف المنشور الآن</p><p class="v" id="netentry">...</p></div>
+<div class="card"><p class="k">الباقة التي يشير إليها الملف المخزَّن على جهازك</p><p class="v" id="cachedentry">...</p></div>
+<div class="card"><p class="k">عامل الخدمة المتحكم في هذه الصفحة</p><p class="v" id="sw">...</p></div>
+<div class="card"><p class="k">النسخ المخزَّنة على الجهاز</p><ul id="caches"><li>...</li></ul></div>
+<div class="card"><p class="k">حالة الشبكة</p><p class="v" id="net">...</p></div>
+<p class="note">صوّر هذه الصفحة وأرسل الصورة. لا تحذف شيئًا.</p>
+<script>
+(function(){
+  var q=function(id){return document.getElementById(id)};
+  function set(id,txt,cls){var e=q(id);e.textContent=txt;if(cls){e.className='v '+cls}}
+  var bust=function(){return '?probe='+Date.now()+Math.random().toString(36).slice(2)};
+  (async function(){
+    set('net', navigator.onLine?'متصل (online)':'غير متصل (offline)');
+    try{
+      var r=await fetch('./version.json'+bust(),{cache:'no-store'});
+      var j=await r.json();
+      set('deployed', j.version, 'ok');
+    }catch(e){ set('deployed','تعذر الجلب: '+e, 'bad'); }
+    try{
+      var h=await (await fetch('./index.html'+bust(),{cache:'no-store'})).text();
+      var m=h.match(/assets\/index-[A-Za-z0-9_-]+\.js/);
+      set('netentry', m?m[0]:'لم أجد اسم الباقة', m?'ok':'bad');
+    }catch(e){ set('netentry','تعذر الجلب: '+e,'bad'); }
+    try{
+      var h2=await (await fetch('./index.html')).text();
+      var m2=h2.match(/assets\/index-[A-Za-z0-9_-]+\.js/);
+      set('cachedentry', m2?m2[0]:'لم أجد اسم الباقة', m2?'':'bad');
+    }catch(e){ set('cachedentry','تعذر الجلب: '+e,'bad'); }
+    try{
+      var reg=await navigator.serviceWorker.getRegistration('./');
+      if(!reg){ set('sw','لا يوجد عامل خدمة مسجل','bad'); }
+      else{
+        var ver=function(w){return new Promise(function(res){ if(!w) return res('-');
+          var c=new MessageChannel(), t=setTimeout(function(){res('لا يرد')},2000);
+          c.port1.onmessage=function(e){clearTimeout(t);res(e.data)};
+          try{w.postMessage('version',[c.port2])}catch(e){res('خطأ')} }); };
+        var act=await ver(reg.active), wait=await ver(reg.waiting), inst=await ver(reg.installing);
+        var ctl=navigator.serviceWorker.controller;
+        set('sw','المتحكم الآن: '+(ctl?(ctl.scriptURL.split('/').pop()):'لا يوجد')+'\nالمفعّل: '+act+' | المنتظر: '+wait+' | الجاري تثبيته: '+inst);
+      }
+    }catch(e){ set('sw','خطأ: '+e,'bad'); }
+    try{
+      var ks=await caches.keys();
+      var ul=q('caches'); ul.innerHTML='';
+      ks.filter(function(k){return k.indexOf('yalla')===0}).forEach(function(k){var li=document.createElement('li');li.textContent=k;ul.appendChild(li)});
+      if(!ul.children.length){var li=document.createElement('li');li.textContent='لا يوجد';ul.appendChild(li)}
+    }catch(e){ q('caches').innerHTML='<li>خطأ: '+e+'</li>'; }
+  })();
+})();
+</script>
+</body>
+</html>
