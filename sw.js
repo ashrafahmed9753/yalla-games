@@ -1071,11 +1071,16 @@ self.addEventListener('fetch', (event) => {
   // Page navigations: try the network first so updates appear as soon as they exist;
   // fall back to the cached copy when offline (any version's cache will do).
   if (req.mode === 'navigate') {
+    const APP_ROOT = new URL('./', self.location).pathname;
     event.respondWith(
       fetch(req, { cache: 'no-cache' })
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put('./index.html', copy)).catch(() => {});
+          // Only the app's own shell may refresh the offline copy; other pages
+          // (e.g. /islamic/) must not overwrite it.
+          if (url.pathname === APP_ROOT || url.pathname === APP_ROOT + 'index.html') {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put('./index.html', copy)).catch(() => {});
+          }
           return res;
         })
         .catch(() => caches.match('./index.html'))
