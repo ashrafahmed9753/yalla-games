@@ -6,7 +6,7 @@
    and files that did not change between versions copy across from the previous
    cache locally instead of downloading again. The old cache is only deleted once
    the fill is complete, so sounds and photos keep working offline the whole time. */
-const VERSION = 'isl5-Aq0zwZWv';
+const VERSION = 'isl6-Aq0zwZWv';
 const CACHE = 'yalla-game-' + VERSION;
 const PRECACHE = [
   "./assets/Animals-Fk3Qj7zK.js",
@@ -1073,18 +1073,29 @@ self.addEventListener('fetch', (event) => {
   // fall back to the cached copy when offline (any version's cache will do).
   if (req.mode === 'navigate') {
     const APP_ROOT = new URL('./', self.location).pathname;
+    const isShell = url.pathname === APP_ROOT || url.pathname === APP_ROOT + 'index.html';
+    // The app shell must never come from a cache, not the browser's and not a CDN's.
+    // Ask for a URL stamped with this worker's version, with no-store, so an installed
+    // home-screen copy always lands on the newest build on the next open.
+    const target = isShell
+      ? new URL('./index.html?swv=' + encodeURIComponent(VERSION), self.location).href
+      : req.url;
     event.respondWith(
-      fetch(req, { cache: 'no-cache' })
+      fetch(new Request(target, { cache: 'no-store', credentials: 'same-origin', redirect: 'follow' }))
         .then((res) => {
           // Only the app's own shell may refresh the offline copy; other pages
           // (e.g. /islamic/) must not overwrite it.
-          if (url.pathname === APP_ROOT || url.pathname === APP_ROOT + 'index.html') {
+          if (isShell && res && res.ok) {
             const copy = res.clone();
             caches.open(CACHE).then((c) => c.put('./index.html', copy)).catch(() => {});
           }
           return res;
         })
-        .catch(() => caches.match('./index.html'))
+        .catch(async () => {
+          // Offline: fall back to the stored copy so the app still opens.
+          const hit = isShell ? await caches.match('./index.html') : await caches.match(req, { ignoreSearch: true });
+          return hit || Response.error();
+        })
     );
     return;
   }

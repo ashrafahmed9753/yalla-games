@@ -53,7 +53,7 @@ if(s.missing===0){done=true;clearInterval(timer);timer=0;show('جاهز بدون
 done=false;var pct=Math.floor((s.total-s.missing)*100/s.total);
 if(navigator.onLine){try{w.postMessage('fill')}catch(e){}show('جارٍ التحميل للعمل بدون إنترنت '+AR(pct)+'٪')}else show('التحميل غير مكتمل ('+AR(pct)+'٪)، افتح التطبيق مع الإنترنت')})}).catch(function(){})}
 function start(){navigator.serviceWorker.getRegistration('./').then(function(r){r&&r.update().catch(function(){})}).catch(function(){});if(!timer){tick();timer=setInterval(tick,3000)}}
-window.addEventListener('load',function(){setTimeout(start,1500);try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}});
+window.addEventListener('load',function(){start();setTimeout(start,1500);try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}});
 window.addEventListener('online',start);document.addEventListener('visibilitychange',function(){if(!document.hidden)start()});
 })();
 </script></body>
