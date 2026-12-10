@@ -6,11 +6,11 @@
    and files that did not change between versions copy across from the previous
    cache locally instead of downloading again. The old cache is only deleted once
    the fill is complete, so sounds and photos keep working offline the whole time. */
-const VERSION = 'app6-838eae74';
+const VERSION = 'app7-fc5a022c';
 const CACHE = 'yalla-game-' + VERSION;
 const PRECACHE = [
   "./assets/index-bMY5Mx1e.css",
-  "./assets/index-4821b97e.js",
+  "./assets/index-eb468a5b.js",
   "./audio/kcheck.enc",
   "./fonts/Cairo-OFL.txt",
   "./icons/icon-180.png",
@@ -140,12 +140,27 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Everything else (js, css, audio, images): the CURRENT version's cache first,
-  // then the network, keeping a copy. Immutable hashed files may also come from an
-  // older cache (they can never be stale); unhashed files (icons, audio, html) never
-  // do - an old cache must not serve a newer version's replaceable files.
+  // Code (js, css) always asks the network first, revalidating rather than
+  // re-downloading, so a device can never keep running an older bundle that a
+  // previous cache happens to hold. Offline, it falls back to any stored copy.
+  const isCode = /\.(js|css)$/.test(url.pathname);
   event.respondWith((async () => {
     const cur = await caches.open(CACHE);
+    if (isCode) {
+      try {
+        const res = await fetch(new Request(req.url, { cache: 'no-cache', credentials: 'same-origin' }));
+        if (res && res.ok) {
+          const copy = res.clone();
+          cur.put(req, copy).catch(() => {});
+          return res;
+        }
+      } catch {}
+      const stale = (await cur.match(req, { ignoreSearch: true })) || (HASHED(url.pathname) ? await fromOlder(req.url) : null);
+      return stale || Response.error();
+    }
+    // Everything else (audio, images, icons): the CURRENT version's cache first,
+    // then the network, keeping a copy. Immutable hashed files may also come from an
+    // older cache; unhashed files never do.
     const hit = await cur.match(req, { ignoreSearch: true });
     if (hit) return hit;
     if (HASHED(url.pathname)) {
