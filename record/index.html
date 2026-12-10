@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f766e">
+<title>تسجيل أصوات اللعبة بالفصحى</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#fff; --ink:#101827; --muted:#64748b; --line:#e2e8f0;
+    --main:#0f766e; --main2:#0d9488; --rec:#dc2626; --done:#16a34a; --warn:#b45309;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:"SF Arabic","Geeza Pro","Segoe UI",system-ui,-apple-system,"Noto Naskh Arabic",sans-serif}
+  body{padding:0 0 96px}
+  header{position:sticky;top:0;z-index:20;background:var(--main);color:#fff;padding:10px 14px 12px;
+    box-shadow:0 2px 10px rgba(0,0,0,.15)}
+  header h1{font-size:17px;margin:0 0 6px;font-weight:700}
+  .bar{height:8px;background:rgba(255,255,255,.28);border-radius:99px;overflow:hidden}
+  .bar>i{display:block;height:100%;background:#a7f3d0;width:0;transition:width .25s}
+  .hrow{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;margin-top:6px}
+  .hrow b{font-variant-numeric:tabular-nums}
+  .tabs{display:flex;gap:6px;padding:10px 12px 4px}
+  .tabs button{flex:1;padding:10px 6px;border-radius:12px;border:1px solid var(--line);background:#fff;
+    font:inherit;font-size:14px;color:var(--muted)}
+  .tabs button.on{background:var(--main);color:#fff;border-color:var(--main);font-weight:700}
+  .sec{margin:14px 12px 6px;font-size:14px;font-weight:800;color:var(--main);display:flex;justify-content:space-between;align-items:center}
+  .sec span{font-size:12px;font-weight:600;color:var(--muted)}
+  .item{background:var(--card);margin:8px 12px;border-radius:16px;padding:12px 12px 10px;
+    box-shadow:0 1px 3px rgba(16,24,39,.08);border:1px solid var(--line)}
+  .item.done{border-color:#bbf7d0;background:#f0fdf4}
+  .item.cur{outline:3px solid #99f6e4}
+  .top{display:flex;align-items:flex-start;gap:8px;margin-bottom:8px}
+  .num{flex:0 0 auto;min-width:34px;height:34px;border-radius:10px;background:#e2e8f0;color:#334155;
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;font-variant-numeric:tabular-nums}
+  .item.done .num{background:var(--done);color:#fff}
+  .meta{flex:1;min-width:0}
+  .txt{font-size:22px;line-height:1.55;font-weight:700;word-break:break-word}
+  .sub{font-size:12px;color:var(--muted);margin-top:4px;direction:ltr;text-align:right;unicode-bidi:embed}
+  .btns{display:flex;gap:8px;margin-top:10px}
+  .btns button{flex:1;min-height:48px;border-radius:12px;border:1px solid var(--line);background:#fff;
+    font:inherit;font-size:15px;font-weight:700;color:#0f172a;display:flex;align-items:center;justify-content:center;gap:6px}
+  .btns button.rec{background:var(--rec);border-color:var(--rec);color:#fff}
+  .btns button.stop{background:#111827;border-color:#111827;color:#fff}
+  .btns button:disabled{opacity:.45}
+  .timer{font-variant-numeric:tabular-nums;font-size:13px;color:var(--rec);font-weight:700;margin-top:6px;min-height:16px}
+  .foot{position:fixed;inset:auto 0 0 0;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+    display:flex;gap:8px;z-index:30;box-shadow:0 -2px 12px rgba(16,24,39,.08)}
+  .foot button{flex:1;min-height:50px;border-radius:14px;border:0;font:inherit;font-size:15px;font-weight:800;
+    background:var(--main);color:#fff}
+  .foot button.alt{background:#e2e8f0;color:#0f172a}
+  .foot button:disabled{opacity:.5}
+  .hint{margin:12px;font-size:13px;line-height:1.7;color:#334155;background:#fffbeb;border:1px solid #fde68a;
+    border-radius:14px;padding:12px}
+  .hint b{color:var(--warn)}
+  .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:86px;background:#111827;color:#fff;
+    padding:10px 16px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;max-width:90vw;text-align:center}
+  .toast.on{opacity:1}
+  .empty{text-align:center;color:var(--muted);padding:28px 12px;font-size:15px}
+</style>
+</head>
+<body>
+<header>
+  <h1>تسجيل أصوات اللعبة بالفصحى</h1>
+  <div class="bar"><i id="prog"></i></div>
+  <div class="hrow">
+    <div>سجّلت <b id="cnt">0</b> من <b id="tot">0</b></div>
+    <div id="pct">0%</div>
+  </div>
+</header>
+
+<div class="hint" id="intro">
+  <b>اقرأ النص كما هو، بالفصحى.</b> اضغط «سجّل» واقرأ، ثم «إيقاف». اسمع نفسك، ولو مش راضي اضغط «سجّل تاني».
+  التسجيل بيتحفظ على الموبايل أول بأول، فلو قفلت الصفحة ورجعت مش بيضيع.
+  في الآخر اضغط «نزّل كل التسجيلات» وابعتلي الملف.
+</div>
+
+<div class="tabs">
+  <button data-f="all" class="on">الكل</button>
+  <button data-f="todo">المتبقي</button>
+  <button data-f="done">المسجل</button>
+</div>
+
+<div id="list"></div>
+<div class="foot">
+  <button id="zip">⬇︎ نزّل كل التسجيلات (zip)</button>
+  <button id="next" class="alt">التالي ⬅︎</button>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="lines.js"></script>
+<script>
+(function(){
+  var LINES = window.YG_LINES.lines, SEC = {}, ORDER = [];
+  window.YG_LINES.sections.forEach(function(s){ SEC[s.id] = s.name; ORDER.push(s.id); });
+  var TOTAL = LINES.length;
+  document.getElementById('tot').textContent = TOTAL;
+  document.getElementById('cnt').textContent = TOTAL ? '0' : '0';
+
+  var state = {};      // id -> {dur, ext, mime}
+  var store = null;    // IndexedDB
+
+  function openDB(){
+    return new Promise(function(res, rej){
+      var r = indexedDB.open('yalla-record', 1);
+      r.onupgradeneeded = function(){ r.result.createObjectStore('clips'); };
+      r.onsuccess = function(){ store = r.result; res(store); };
+      r.onerror = function(){ rej(r.error); };
+    });
+  }
+  function dbPut(id, rec){
+    return new Promise(function(res){
+      if(!store) return res();
+      var t = store.transaction('clips','readwrite');
+      t.objectStore('clips').put(rec, id);
+      t.oncomplete = function(){ res(); };
+      t.onerror = function(){ res(); };
+    });
+  }
+  function dbAll(){
+    return new Promise(function(res){
+      if(!store) return res({});
+      var out = {}, t = store.transaction('clips','readonly'), q = t.objectStore('clips').openCursor();
+      q.onsuccess = function(e){
+        var c = e.target.result;
+        if(c){ out[c.key] = c.value; c.continue(); } else { res(out); }
+      };
+      q.onerror = function(){ res({}); };
+    });
+  }
+
+  var stream = null, rec = null, recId = null, t0 = 0, tick = null;
+
+  function pickMime(){
+    var list = ['audio/mp4;codecs=mp4a.40.2','audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus'];
+    for(var i=0;i<list.length;i++){
+      try{ if(window.MediaRecorder && MediaRecorder.isTypeSupported(list[i])) return list[i]; }catch(e){}
+    }
+    return '';
+  }
+  var MIME = pickMime();
+  var EXT = /mp4/.test(MIME) ? 'm4a' : (/ogg/.test(MIME) ? 'ogg' : 'webm');
+
+  function getStream(){
+    if(stream) return Promise.resolve(stream);
+    return navigator.mediaDevices.getUserMedia({audio:{
+      echoCancellation:false, noiseSuppression:false, autoGainControl:false, channelCount:1
+    }}).then(function(s){ stream = s; return s; });
+  }
+
+  function toast(msg){
+    var el = document.getElementById('toast');
+    el.textContent = msg; el.classList.add('on');
+    clearTimeout(el._t); el._t = setTimeout(function(){ el.classList.remove('on'); }, 2200);
+  }
+
+  function fmt(ms){
+    var s = Math.floor(ms/1000);
+    return Math.floor(s/60) + ':' + ('0'+(s%60)).slice(-2);
+  }
+
+  function updateProgress(){
+    var n = Object.keys(state).length;
+    document.getElementById('cnt').textContent = n;
+    var p = TOTAL ? Math.round(n*100/TOTAL) : 0;
+    document.getElementById('prog').style.width = p + '%';
+    document.getElementById('pct').textContent = p + '%';
+  }
+
+  function startRec(id, itemEl){
+    if(rec) return;
+    getStream().then(function(s){
+      var chunks = [];
+      rec = new MediaRecorder(s, MIME ? {mimeType:MIME} : undefined);
+      recId = id;
+      rec.ondataavailable = function(e){ if(e.data && e.data.size) chunks.push(e.data); };
+      rec.onstop = function(){
+        var blob = new Blob(chunks, {type: (rec.mimeType || MIME || 'audio/webm')});
+        var mime = rec.mimeType || MIME || 'audio/webm';
+        var ext = /mp4/.test(mime) ? 'm4a' : (/ogg/.test(mime) ? 'ogg' : 'webm');
+        var el = document.querySelector('[data-id="'+CSS.escape(id)+'"]');
+        if(blob.size < 800){
+          toast('التسجيل قصير جدًّا، جرّب تاني');
+        } else {
+          state[id] = {dur: Date.now()-t0, ext: ext, mime: mime};
+          dbPut(id, {blob: blob, ext: ext, mime: mime, dur: Date.now()-t0}).then(function(){
+            if(el){ el.classList.add('done'); paint(el, id); }
+            updateProgress(); applyFilter();
+            toast('تم ✔');
+          });
+        }
+        rec = null; recId = null; clearInterval(tick);
+        if(el){ var t = el.querySelector('.timer'); if(t) t.textContent=''; }
+      };
+      t0 = Date.now();
+      rec.start();
+      itemEl.classList.add('cur');
+      var timer = itemEl.querySelector('.timer');
+      tick = setInterval(function(){ if(timer) timer.textContent = '● ' + fmt(Date.now()-t0); }, 200);
+    }).catch(function(err){
+      toast('محتاج إذن الميكروفون من إعدادات المتصفح');
+      console.error(err);
+    });
+  }
+
+  function stopRec(){
+    if(rec && rec.state !== 'inactive'){ rec.stop(); }
+  }
+
+  function play(id){
+    if(!store) return;
+    var t = store.transaction('clips','readonly');
+    var q = t.objectStore('clips').get(id);
+    q.onsuccess = function(){
+      var v = q.result;
+      if(!v || !v.blob){ toast('مفيش تسجيل للسطر ده'); return; }
+      var url = URL.createObjectURL(v.blob);
+      var a = new Audio(url);
+      a.play().catch(function(){ toast('اضغط تشغيل تاني'); });
+      a.onended = function(){ URL.revokeObjectURL(url); };
+    };
+  }
+
+  function paint(el, id){
+    var isDone = !!state[id];
+    el.querySelector('.btns').innerHTML =
+      '<button class="'+(isDone?'':'rec')+'" data-act="rec">'+(isDone?'🎙 سجّل تاني':'🎙 سجّل')+'</button>' +
+      '<button data-act="play"'+(isDone?'':' disabled')+'>▶︎ اسمع</button>' +
+      (isDone?'<button data-act="del">🗑</button>':'');
+    el.classList.toggle('done', isDone);
+  }
+
+  function del(id, el){
+    state[id] = null; delete state[id];
+    if(store){ var t = store.transaction('clips','readwrite'); t.objectStore('clips').delete(id); }
+    el.classList.remove('done'); paint(el, id); updateProgress(); applyFilter();
+  }
+
+  var filter = 'all';
+
+  function render(){
+    var host = document.getElementById('list');
+    host.innerHTML = '';
+    var bySec = {};
+    LINES.forEach(function(l){ (bySec[l.section] = bySec[l.section] || []).push(l); });
+    ORDER.forEach(function(sid){
+      var arr = bySec[sid]; if(!arr) return;
+      var h = document.createElement('div');
+      h.className = 'sec'; h.dataset.sec = sid;
+      h.innerHTML = '<div>' + SEC[sid] + '</div><span>' + arr.length + ' سطر</span>';
+      host.appendChild(h);
+      arr.forEach(function(l){
+        var el = document.createElement('div');
+        el.className = 'item'; el.dataset.id = l.id; el.dataset.sec = sid;
+        var idx = LINES.indexOf(l) + 1;
+        el.innerHTML =
+          '<div class="top"><div class="num">' + idx + '</div>' +
+          '<div class="meta"><div class="txt">' + l.text + '</div>' +
+          '<div class="sub">' + l.id + (l.ids.length>1 ? ' + ' + (l.ids.length-1) : '') + '</div></div></div>' +
+          '<div class="btns"></div><div class="timer"></div>';
+        host.appendChild(el);
+        paint(el, l.id);
+      });
+    });
+    host.addEventListener('click', function(e){
+      var b = e.target.closest('button'); if(!b) return;
+      var el = b.closest('.item'); var id = el.dataset.id; var act = b.dataset.act;
+      if(act === 'rec'){ if(rec){ toast('فيه تسجيل شغال'); return; } startRec(id, el); }
+      else if(act === 'play'){ play(id); }
+      else if(act === 'del'){ del(id, el); }
+    });
+  }
+
+  function applyFilter(){
+    document.querySelectorAll('.item').forEach(function(el){
+      var done = !!state[el.dataset.id];
+      var show = filter === 'all' || (filter === 'todo' && !done) || (filter === 'done' && done);
+      el.style.display = show ? '' : 'none';
+    });
+    document.querySelectorAll('.sec').forEach(function(h){
+      var sec = h.dataset.sec, any = false;
+      document.querySelectorAll('.item[data-sec="'+sec+'"]').forEach(function(el){
+        if(el.style.display !== 'none') any = true;
+      });
+      h.style.display = any ? '' : 'none';
+    });
+  }
+
+  document.querySelectorAll('.tabs button').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.tabs button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on'); filter = b.dataset.f; applyFilter();
+    });
+  });
+
+  document.getElementById('next').addEventListener('click', function(){
+    var el = document.querySelector('.item:not(.done)');
+    if(!el){ toast('خلصت كل الأسطر 🎉'); return; }
+    el.scrollIntoView({behavior:'smooth', block:'center'});
+    el.classList.add('cur'); setTimeout(function(){ el.classList.remove('cur'); }, 2500);
+  });
+
+  /* ---------- ZIP (store, no compression) ---------- */
+  var CRCT = (function(){
+    var t = new Int32Array(256);
+    for(var n=0;n<256;n++){ var c=n; for(var k=0;k<8;k++) c = c&1 ? (0xEDB88320 ^ (c>>>1)) : (c>>>1); t[n]=c; }
+    return t;
+  })();
+  function crc32(u8){
+    var c = -1;
+    for(var i=0;i<u8.length;i++) c = (c>>>8) ^ CRCT[(c ^ u8[i]) & 0xFF];
+    return (c ^ -1) >>> 0;
+  }
+  function enc(str){ return new TextEncoder().encode(str); }
+  function makeZip(files){
+    var parts = [], central = [], offset = 0;
+    files.forEach(function(f){
+      var nameB = enc(f.name), data = f.data, crc = crc32(data);
+      var lh = new DataView(new ArrayBuffer(30));
+      lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true);
+      lh.setUint16(8, 0, true); lh.setUint16(10, 0, true); lh.setUint16(12, 0, true);
+      lh.setUint32(14, crc, true); lh.setUint32(18, data.length, true); lh.setUint32(22, data.length, true);
+      lh.setUint16(26, nameB.length, true); lh.setUint16(28, 0, true);
+      parts.push(new Uint8Array(lh.buffer), nameB, data);
+      var ch = new DataView(new ArrayBuffer(46));
+      ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true);
+      ch.setUint16(8, 0x0800, true); ch.setUint16(10, 0, true); ch.setUint16(12, 0, true);
+      ch.setUint32(16, crc, true); ch.setUint32(20, data.length, true); ch.setUint32(24, data.length, true);
+      ch.setUint16(28, nameB.length, true); ch.setUint16(30, 0, true); ch.setUint16(32, 0, true);
+      ch.setUint16(34, 0, true); ch.setUint16(36, 0, true); ch.setUint32(38, 0, true);
+      ch.setUint32(42, offset, true);
+      central.push(new Uint8Array(ch.buffer), nameB);
+      offset += 30 + nameB.length + data.length;
+    });
+    var cSize = central.reduce(function(a,b){ return a + b.length; }, 0);
+    var eo = new DataView(new ArrayBuffer(22));
+    eo.setUint32(0, 0x06054b50, true); eo.setUint16(4, 0, true); eo.setUint16(6, 0, true);
+    eo.setUint16(8, files.length, true); eo.setUint16(10, files.length, true);
+    eo.setUint32(12, cSize, true); eo.setUint32(16, offset, true); eo.setUint16(20, 0, true);
+    return new Blob(parts.concat(central, [new Uint8Array(eo.buffer)]), {type:'application/zip'});
+  }
+
+  document.getElementById('zip').addEventListener('click', function(){
+    var n = Object.keys(state).length;
+    if(!n){ toast('لسه مفيش تسجيلات'); return; }
+    if(n < TOTAL && !confirm('فيه ' + (TOTAL-n) + ' سطر لسه ما اتسجلش. أنزّل اللي اتسجل؟')) return;
+    var btn = this; btn.disabled = true; btn.textContent = 'جاري التحضير…';
+    dbAll().then(function(all){
+      var files = [], manifest = [];
+      var order = LINES.filter(function(l){ return all[l.id]; });
+      var i = 0;
+      function step(){
+        if(i >= order.length){ finish(files, manifest); return; }
+        var l = order[i++];
+        var v = all[l.id];
+        var name = l.id + '.' + v.ext;
+        v.blob.arrayBuffer().then(function(buf){
+          files.push({name: name, data: new Uint8Array(buf)});
+          manifest.push({id: l.id, ids: l.ids, file: name, text: l.text, section: l.section, sectionName: SEC[l.section], mime: v.mime, ms: v.dur});
+          if(i % 25 === 0) btn.textContent = 'جاري التحضير… ' + i + '/' + order.length;
+          setTimeout(step, 0);
+        });
+      }
+      function finish(files, manifest){
+        var meta = {
+          app: 'yalla-games', kind: 'voice-recordings', version: 1,
+          recordedAt: new Date().toISOString(),
+          count: manifest.length, totalLines: TOTAL,
+          missing: LINES.filter(function(l){ return !all[l.id]; }).map(function(l){ return l.id; }),
+          lines: manifest
+        };
+        files.push({name:'manifest.json', data: enc(JSON.stringify(meta, null, 1))});
+        files.push({name:'README.txt', data: enc(
+          'تسجيلات أصوات لعبة «يلا نلعب ونتعلم» بالفصحى.\n' +
+          'كل ملف اسمه = معرّف السطر في التطبيق.\n' +
+          'manifest.json فيه نص كل سطر وقسمه والمدة والصيغة.\n' +
+          'عدد الملفات: ' + manifest.length + ' من ' + TOTAL + ' سطر.\n')});
+        var blob = makeZip(files);
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'yalla-voices-' + new Date().toISOString().slice(0,10) + '.zip';
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function(){ URL.revokeObjectURL(a.href); }, 20000);
+        btn.disabled = false; btn.textContent = '⬇︎ نزّل كل التسجيلات (zip)';
+        toast('الملف نزل: ' + manifest.length + ' تسجيل');
+      }
+      if(!order.length){ finish([], []); return; }
+      step();
+    });
+  });
+
+  openDB().then(function(){
+    return dbAll();
+  }).then(function(all){
+    Object.keys(all).forEach(function(id){
+      state[id] = {dur: all[id].dur, ext: all[id].ext, mime: all[id].mime};
+    });
+    render(); updateProgress(); applyFilter();
+    document.getElementById('intro').innerHTML =
+      document.getElementById('intro').innerHTML +
+      '<br><span style="font-size:12px;color:#64748b">عدد الأسطر: ' + TOTAL + ' — صيغة التسجيل: ' + (MIME || 'افتراضي المتصفح') + '</span>';
+  }).catch(function(e){
+    console.error(e); render(); updateProgress(); applyFilter();
+  });
+
+  window.addEventListener('beforeunload', function(e){
+    if(rec){ e.preventDefault(); e.returnValue = ''; }
+  });
+})();
+</script>
+</body>
+</html>
