@@ -6,7 +6,7 @@
    and files that did not change between versions copy across from the previous
    cache locally instead of downloading again. The old cache is only deleted once
    the fill is complete, so sounds and photos keep working offline the whole time. */
-const VERSION = 'isl16-7f4664da';
+const VERSION = 'isl17-7f4664da';
 const CACHE = 'yalla-game-' + VERSION;
 const PRECACHE = [
   "./assets/index-bMY5Mx1e.css",
@@ -90,7 +90,13 @@ self.addEventListener('install', (event) => {
 });
 
 self.addEventListener('activate', (event) => {
-  event.waitUntil(self.clients.claim());
+  // Take control at once and drop every older cache immediately, so a previous
+  // version's HTML can never be served by this worker's offline fallback.
+  event.waitUntil((async () => {
+    await self.clients.claim();
+    const keys = await caches.keys();
+    await Promise.all(keys.filter((k) => k.startsWith('yalla-game-') && k !== CACHE).map((k) => caches.delete(k).catch(() => false)));
+  })());
 });
 
 self.addEventListener('message', (event) => {
