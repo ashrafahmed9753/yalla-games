@@ -39,6 +39,8 @@
     </script>
   <script>
 (function(){if(!('serviceWorker' in navigator))return;
+var hadCtl=!!navigator.serviceWorker.controller;
+navigator.serviceWorker.addEventListener('controllerchange',function(){if(hadCtl){hadCtl=false;location.reload()}});
 var AR=function(n){return String(n).replace(/\d/g,function(x){return '٠١٢٣٤٥٦٧٨٩'[x]})};
 var el=null,hideT=0,done=false,timer=0;
 function show(t,ok){if(!el){el=document.createElement('div');el.setAttribute('dir','rtl');el.style.cssText='position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);left:50%;transform:translateX(-50%);z-index:2147483000;font:600 12px YallaCairo,"Noto Color Emoji",system-ui,sans-serif;padding:3px 12px;border-radius:12px;color:#fff;pointer-events:none;transition:opacity .4s;white-space:nowrap';(document.body||document.documentElement).appendChild(el)}
