@@ -166,7 +166,7 @@
   function updateProgress(){
     var n = Object.keys(state).length;
     document.getElementById('cnt').textContent = n;
-    var p = TOTAL ? Math.round(n*100/TOTAL) : 0;
+    var p = TOTAL ? Math.max(n > 0 ? 1 : 0, Math.round(n*100/TOTAL)) : 0;
     document.getElementById('prog').style.width = p + '%';
     document.getElementById('pct').textContent = p + '%';
   }
