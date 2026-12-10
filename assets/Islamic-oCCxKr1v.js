@@ -1,4 +1,4 @@
-import{j as s,r as R,c as say,s as shuffle,k as sndOk,g as sndNo}from"./index-AibNyyur.js";
+import{j as s,r as R,c as say,s as shuffle,k as sndOk,g as sndNo}from"./index-IWc7C6QN.js";
 const AR=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
 const PRAISE=["أَحْسَنْتَ!","رَائِعٌ!"],PRAISE_CLIP=["pr_ahsan","pr_raie"];
 const TRY=["حَاوِلْ مَرَّةً أُخْرَى","قَرِيبٌ! حَاوِلْ مَرَّةً أُخْرَى"],TRY_CLIP=["rt_1","rt_2"];
@@ -77,7 +77,7 @@ function Islamic({onExit}){
     s.jsxs("div",{className:"k-card",children:[
       s.jsxs("div",{className:"k-qhead",children:[
         s.jsx("h2",{children:level.name}),
-        s.jsx("span",{className:"k-chip",style:{borderColor:level.color,color:level.color,background:"#fff"},children:"⭐ "+AR(score)})
+        s.jsx("span",{className:"k-chip",style:{borderColor:level.color,color:level.color,background:"#fff",flex:"0 0 auto"},children:"⭐ "+AR(score)})
       ]}),
       s.jsx("div",{className:"k-prompt",children:s.jsx("div",{className:"k-ask",children:q.q})}),
       s.jsx("div",{className:"k-opts col",children:q.o.map((o,j)=>{
