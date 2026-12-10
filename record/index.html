@@ -87,7 +87,7 @@
 
 <div id="list"></div>
 <div class="foot">
-  <button id="zip">⬇︎ نزّل كل التسجيلات (zip)</button>
+  <button id="zip">⬇︎ نزّل التسجيلات (zip)</button>
   <button id="next" class="alt">التالي ⬅︎</button>
 </div>
 <div class="toast" id="toast"></div>
@@ -194,11 +194,14 @@
           });
         }
         rec = null; recId = null; clearInterval(tick);
-        if(el){ var t = el.querySelector('.timer'); if(t) t.textContent=''; }
+        if(el){ var t = el.querySelector('.timer'); if(t) t.textContent=''; paint(el, id); }
       };
       t0 = Date.now();
       rec.start();
       itemEl.classList.add('cur');
+      var rb = itemEl.querySelector('[data-act="rec"]');
+      if(rb){ rb.dataset.act = 'stop'; rb.className = 'stop'; rb.textContent = '⏹ إيقاف'; }
+      var pb = itemEl.querySelector('[data-act="play"]'); if(pb) pb.disabled = true;
       var timer = itemEl.querySelector('.timer');
       tick = setInterval(function(){ if(timer) timer.textContent = '● ' + fmt(Date.now()-t0); }, 200);
     }).catch(function(err){
@@ -270,6 +273,7 @@
       var b = e.target.closest('button'); if(!b) return;
       var el = b.closest('.item'); var id = el.dataset.id; var act = b.dataset.act;
       if(act === 'rec'){ if(rec){ toast('فيه تسجيل شغال'); return; } startRec(id, el); }
+      else if(act === 'stop'){ stopRec(); }
       else if(act === 'play'){ play(id); }
       else if(act === 'del'){ del(id, el); }
     });
@@ -385,7 +389,7 @@
         a.download = 'yalla-voices-' + new Date().toISOString().slice(0,10) + '.zip';
         document.body.appendChild(a); a.click(); a.remove();
         setTimeout(function(){ URL.revokeObjectURL(a.href); }, 20000);
-        btn.disabled = false; btn.textContent = '⬇︎ نزّل كل التسجيلات (zip)';
+        btn.disabled = false; btn.textContent = '⬇︎ نزّل التسجيلات (zip)';
         toast('الملف نزل: ' + manifest.length + ' تسجيل');
       }
       if(!order.length){ finish([], []); return; }
