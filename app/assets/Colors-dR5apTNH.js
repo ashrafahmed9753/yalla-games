@@ -1,4 +1,4 @@
-import{r as g,j as n,R as q,p as pick,s as shuffle,b as sfxTap}from"./index-89a90853.js";import{Q as Quiz}from"./Quiz-VWOZCFjc.js";
+import{r as g,j as n,R as q,p as pick,s as shuffle,b as sfxTap}from"./index-ab026483.js";import{Q as Quiz}from"./Quiz-VWOZCFjc.js";
 const U=f=>""+new URL(f,import.meta.url).href;
 const h=(t,p,...c)=>n.jsxs(t,{...p,children:c.length===1?c[0]:c});
 const RULES={"red+yellow":"orange","blue+yellow":"green","black+white":"gray","green+red":"brown","blue+red+yellow":"brown","blue+orange":"brown"};
