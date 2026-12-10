@@ -41,6 +41,17 @@
 (function(){if(!('serviceWorker' in navigator))return;
 var hadCtl=!!navigator.serviceWorker.controller;
 navigator.serviceWorker.addEventListener('controllerchange',function(){if(hadCtl){hadCtl=false;location.reload()}});
+var BUILD='app3-isl11-afluNDsm',VTRIES={};
+try{VTRIES=JSON.parse(sessionStorage.getItem('yg_vtry')||'{}')||{}}catch(e){VTRIES={}}
+function reloadFor(v){var t=VTRIES[v]||0;if(t>=2)return;VTRIES[v]=t+1;
+try{sessionStorage.setItem('yg_vtry',JSON.stringify(VTRIES))}catch(e){}
+var u=location.href.split('#')[0];u+=(u.indexOf('?')<0?'?':'&')+'v='+encodeURIComponent(v);location.replace(u)}
+function checkBuild(){if(!navigator.onLine)return;
+fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
+if(j&&j.version&&j.version!==BUILD)reloadFor(j.version)}).catch(function(){})}
+window.addEventListener('load',checkBuild);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)checkBuild()});
+setInterval(checkBuild,300000);
 var AR=function(n){return String(n).replace(/\d/g,function(x){return '٠١٢٣٤٥٦٧٨٩'[x]})};
 var el=null,hideT=0,done=false,timer=0;
 function show(t,ok){if(!el){el=document.createElement('div');el.setAttribute('dir','rtl');el.style.cssText='position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);left:50%;transform:translateX(-50%);z-index:2147483000;font:600 12px YallaCairo,"Noto Color Emoji",system-ui,sans-serif;padding:3px 12px;border-radius:12px;color:#fff;pointer-events:none;transition:opacity .4s;white-space:nowrap';(document.body||document.documentElement).appendChild(el)}
