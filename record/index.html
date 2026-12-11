@@ -33,6 +33,8 @@
   .item{background:var(--card);margin:8px 12px;border-radius:16px;max-width:616px;margin-left:auto;margin-right:auto;padding:12px 12px 10px;
     box-shadow:0 1px 3px rgba(16,24,39,.08);border:1px solid var(--line)}
   .item.done{border-color:#bbf7d0;background:#f0fdf4}
+  .item.mine{border-color:#bfdbfe;background:#eff6ff}
+  .item.mine .num{background:#2563eb;color:#fff}
   .item.cur{outline:3px solid #99f6e4}
   .top{display:flex;align-items:flex-start;gap:8px;margin-bottom:8px}
   .num{flex:0 0 auto;min-width:34px;height:34px;border-radius:10px;background:#e2e8f0;color:#334155;
@@ -41,8 +43,8 @@
   .meta{flex:1;min-width:0}
   .txt{font-size:22px;line-height:1.55;font-weight:700;word-break:break-word}
   .sub{font-size:12px;color:var(--muted);margin-top:4px;direction:ltr;text-align:right;unicode-bidi:embed}
-  .btns{display:flex;gap:8px;margin-top:10px}
-  .btns button{flex:1;min-height:48px;border-radius:12px;border:1px solid var(--line);background:#fff;
+  .btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .btns button{flex:1 1 44%;min-width:104px;min-height:48px;border-radius:12px;border:1px solid var(--line);background:#fff;
     font:inherit;font-size:15px;font-weight:700;color:#0f172a;display:flex;align-items:center;justify-content:center;gap:6px}
   .btns button.rec{background:var(--rec);border-color:var(--rec);color:#fff}
   .btns button.stop{background:#111827;border-color:#111827;color:#fff}
@@ -78,6 +80,7 @@
   لقيت 111 سطر مسجّلين بصوتك قبل كده (المواصلات، أجزاء الجسم، الأفعال والصفات، المفرد والجمع) فشلتهم من القايمة.
   <br><br>
   <b>اقرأ النص كما هو، بالفصحى.</b> اضغط «سجّل» واقرأ، ثم «إيقاف». اسمع نفسك، ولو مش راضي اضغط «سجّل تاني».
+  <br><b>لقيت السطر ده متسجل بصوتك قبل كده؟</b> اضغط «🔊 صوت اللعبة» تسمع اللي شغال في اللعبة دلوقتي، ولو طلع صوتك اضغط «ده صوتي ✓» وهيخرج من القايمة ومن الـzip.
   التسجيل بيتحفظ على الموبايل أول بأول، فلو قفلت الصفحة ورجعت مش بيضيع.
   في الآخر اضغط «نزّل كل التسجيلات» وابعتلي الملف.
 </div>
@@ -109,8 +112,12 @@
 
   function openDB(){
     return new Promise(function(res, rej){
-      var r = indexedDB.open('yalla-record', 1);
-      r.onupgradeneeded = function(){ r.result.createObjectStore('clips'); };
+      var r = indexedDB.open('yalla-record', 2);
+      r.onupgradeneeded = function(){
+        var db = r.result;
+        if(!db.objectStoreNames.contains('clips')) db.createObjectStore('clips');
+        if(!db.objectStoreNames.contains('mine')) db.createObjectStore('mine');
+      };
       r.onsuccess = function(){ store = r.result; res(store); };
       r.onerror = function(){ rej(r.error); };
     });
@@ -134,6 +141,54 @@
       };
       q.onerror = function(){ res({}); };
     });
+  }
+
+  function dbAllMine(){
+    return new Promise(function(res){
+      if(!store || !store.objectStoreNames.contains('mine')) return res([]);
+      var out = [], t = store.transaction('mine','readonly'), q = t.objectStore('mine').openCursor();
+      q.onsuccess = function(e){ var c = e.target.result; if(c){ out.push(c.key); c.continue(); } else { res(out); } };
+      q.onerror = function(){ res([]); };
+    });
+  }
+  function dbMinePut(id, on){
+    return new Promise(function(res){
+      if(!store || !store.objectStoreNames.contains('mine')) return res();
+      var t = store.transaction('mine','readwrite');
+      if(on) t.objectStore('mine').put(1, id); else t.objectStore('mine').delete(id);
+      t.oncomplete = function(){ res(); }; t.onerror = function(){ res(); };
+    });
+  }
+
+  /* الصوت الحالي في اللعبة (ملف مشفّر في /yalla-games/audio) */
+  var YGK = null, curAudio = null;
+  function ygKey(){
+    if(YGK) return YGK;
+    var raw = atob('/h3iGGnuAVwsimh/QlbYXyEFv4gakItNVPE4ANSelsY=');
+    var u = new Uint8Array(raw.length);
+    for(var i=0;i<raw.length;i++) u[i] = raw.charCodeAt(i);
+    YGK = crypto.subtle.importKey('raw', u, 'AES-GCM', false, ['decrypt']);
+    return YGK;
+  }
+  function hearApp(id){
+    if(curAudio){ try{ curAudio.pause(); }catch(e){} curAudio = null; }
+    toast('بجيب صوت اللعبة…');
+    var base = new URL('../audio/', location.href).href;
+    fetch(base + id + '.enc').then(function(r){
+      if(!r.ok) throw new Error('fetch');
+      return r.arrayBuffer();
+    }).then(function(buf){
+      var u = new Uint8Array(buf);
+      return ygKey().then(function(k){
+        return crypto.subtle.decrypt({name:'AES-GCM', iv:u.slice(0,12)}, k, u.slice(12));
+      });
+    }).then(function(pt){
+      var url = URL.createObjectURL(new Blob([pt], {type:'audio/mpeg'}));
+      curAudio = new Audio(url);
+      curAudio.play().then(function(){ toast('ده الصوت اللي في اللعبة دلوقتي'); })
+        .catch(function(){ toast('اضغط تشغيل تاني'); });
+      curAudio.onended = function(){ URL.revokeObjectURL(url); };
+    }).catch(function(){ toast('مش عارف أشغّل صوت اللعبة للسطر ده'); });
   }
 
   var stream = null, rec = null, recId = null, t0 = 0, tick = null;
@@ -232,12 +287,35 @@
   }
 
   function paint(el, id){
-    var isDone = !!state[id];
-    el.querySelector('.btns').innerHTML =
-      '<button class="'+(isDone?'':'rec')+'" data-act="rec">'+(isDone?'🎙 سجّل تاني':'🎙 سجّل')+'</button>' +
-      '<button data-act="play"'+(isDone?'':' disabled')+'>▶︎ اسمع</button>' +
-      (isDone?'<button data-act="del">🗑</button>':'');
-    el.classList.toggle('done', isDone);
+    var st = state[id];
+    var isMine = !!(st && st.mine);
+    var isRec = !!(st && !st.mine);
+    var html;
+    if(isMine){
+      html = '<button data-act="hear">🔊 صوت اللعبة</button>' +
+             '<button data-act="unmine">↩︎ رجّعه ناقص</button>';
+    } else {
+      html = '<button class="'+(isRec?'':'rec')+'" data-act="rec">'+(isRec?'🎙 سجّل تاني':'🎙 سجّل')+'</button>' +
+             '<button data-act="play"'+(isRec?'':' disabled')+'>▶︎ اسمع</button>' +
+             '<button data-act="hear">🔊 صوت اللعبة</button>' +
+             (isRec?'<button data-act="del">🗑 امسح</button>':'<button data-act="mine">ده صوتي ✓</button>');
+    }
+    el.querySelector('.btns').innerHTML = html;
+    el.classList.toggle('done', !!st);
+    el.classList.toggle('mine', isMine);
+  }
+
+  function setMine(id, on, el){
+    if(on){
+      state[id] = {mine:true};
+      dbMinePut(id, true);
+      if(store){ var t = store.transaction('clips','readwrite'); t.objectStore('clips').delete(id); }
+    } else {
+      delete state[id];
+      dbMinePut(id, false);
+    }
+    paint(el, id); updateProgress(); applyFilter();
+    toast(on ? 'اتشال من القايمة' : 'رجع للأسطر الناقصة');
   }
 
   function del(id, el){
@@ -278,6 +356,9 @@
       if(act === 'rec'){ if(rec){ toast('فيه تسجيل شغال'); return; } startRec(id, el); }
       else if(act === 'stop'){ stopRec(); }
       else if(act === 'play'){ play(id); }
+      else if(act === 'hear'){ hearApp(id); }
+      else if(act === 'mine'){ setMine(id, true, el); }
+      else if(act === 'unmine'){ setMine(id, false, el); }
       else if(act === 'del'){ del(id, el); }
     });
   }
@@ -352,9 +433,10 @@
   }
 
   document.getElementById('zip').addEventListener('click', function(){
-    var n = Object.keys(state).length;
-    if(!n){ toast('لسه مفيش تسجيلات'); return; }
-    if(n < TOTAL && !confirm('فيه ' + (TOTAL-n) + ' سطر لسه ما اتسجلش. أنزّل اللي اتسجل؟')) return;
+    var doneN = Object.keys(state).length;
+    var n = Object.keys(state).filter(function(k){ return state[k] && !state[k].mine; }).length;
+    if(!n){ toast('لسه مفيش تسجيلات جديدة'); return; }
+    if(doneN < TOTAL && !confirm('فيه ' + (TOTAL-doneN) + ' سطر لسه ما اتسجلش. أنزّل اللي اتسجل؟')) return;
     var btn = this; btn.disabled = true; btn.textContent = 'جاري التحضير…';
     dbAll().then(function(all){
       var files = [], manifest = [];
@@ -377,6 +459,7 @@
           app: 'yalla-games', kind: 'voice-recordings', version: 1,
           recordedAt: new Date().toISOString(),
           count: manifest.length, totalLines: TOTAL,
+          alreadyMine: Object.keys(state).filter(function(k){ return state[k] && state[k].mine; }),
           missing: LINES.filter(function(l){ return !all[l.id]; }).map(function(l){ return l.id; }),
           lines: manifest
         };
@@ -401,15 +484,17 @@
   });
 
   openDB().then(function(){
-    return dbAll();
-  }).then(function(all){
+    return Promise.all([dbAll(), dbAllMine()]);
+  }).then(function(res){
+    var all = res[0], mine = res[1];
     Object.keys(all).forEach(function(id){
       state[id] = {dur: all[id].dur, ext: all[id].ext, mime: all[id].mime};
     });
+    mine.forEach(function(id){ if(!state[id]) state[id] = {mine:true}; });
     render(); updateProgress(); applyFilter();
     document.getElementById('intro').innerHTML =
       document.getElementById('intro').innerHTML +
-      '<br><span style="font-size:12px;color:#64748b">عدد الأسطر: ' + TOTAL + ' — صيغة التسجيل: ' + (MIME || 'افتراضي المتصفح') + '</span>';
+      '<br><span style="font-size:12px;color:#64748b">عدد الأسطر: ' + TOTAL + ' — صيغة التسجيل: ' + (MIME || 'افتراضي المتصفح') + ' — نسخة الصفحة 4</span>';
   }).catch(function(e){
     console.error(e); render(); updateProgress(); applyFilter();
   });
