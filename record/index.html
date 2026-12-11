@@ -102,7 +102,7 @@
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="lines.js?v=5"></script>
+<script src="lines.js?v=6"></script>
 <script>
 (function(){
   var LINES = window.YG_LINES.lines, SEC = {}, ORDER = [], TILES = window.YG_LINES.tiles || [];
@@ -359,7 +359,7 @@
       var info;
       if(!t.total){
         h.className = 'sec secdone';
-        info = '<span class="zero">مفيش كلام متسجّل في اللعبة للقسم ده — مش محتاج تسجيل</span>';
+        info = '<span class="zero">' + (t.note || 'مفيش كلام متسجّل في اللعبة للقسم ده — مش محتاج تسجيل') + '</span>';
       } else if(!t.missing){
         h.className = 'sec secdone';
         info = '<span class="zero">✓ كله متسجّل (' + t.total + ' سطر) — مش محتاج حاجة</span>';
@@ -540,7 +540,7 @@
     render(); updateProgress(); applyFilter();
     document.getElementById('intro').innerHTML =
       document.getElementById('intro').innerHTML +
-      '<br><span style="font-size:12px;color:#64748b">عدد الأسطر: ' + TOTAL + ' — صيغة التسجيل: ' + (MIME || 'افتراضي المتصفح') + ' — نسخة الصفحة 9</span>';
+      '<br><span style="font-size:12px;color:#64748b">عدد الأسطر: ' + TOTAL + ' — صيغة التسجيل: ' + (MIME || 'افتراضي المتصفح') + ' — نسخة الصفحة 10</span>';
   }).catch(function(e){
     console.error(e); warnNoDB(); render(); updateProgress(); applyFilter();
   });
