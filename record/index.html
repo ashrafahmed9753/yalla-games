@@ -78,8 +78,8 @@
 </header>
 
 <div class="hint" id="intro">
-  <b>الصفحة دي فيها الأسطر اللي لسه مش مسجّلة بس: 448 سطر من أصل 559.</b>
-  لقيت 111 سطر مسجّلين بصوتك قبل كده (المواصلات، أجزاء الجسم، الأفعال والصفات، المفرد والجمع) فشلتهم من القايمة.
+  <b>الصفحة دي فيها الأسطر اللي لسه محتاجة تسجيل: <span id="iTot">—</span> سطر.</b>
+  وفيه <span id="iRec">—</span> سطر لقيتهم مسجّلين بصوتك قبل كده، فمش ظاهرين هنا.
   <br><br>
   <b>اقرأ النص كما هو، بالفصحى.</b> اضغط «سجّل» واقرأ، ثم «إيقاف». اسمع نفسك، ولو مش راضي اضغط «سجّل تاني».
   <br><b>لقيت السطر ده متسجل بصوتك قبل كده؟</b> اضغط «🔊 صوت اللعبة» تسمع اللي شغال في اللعبة دلوقتي، ولو طلع صوتك اضغط «ده صوتي ✓» وهيخرج من القايمة ومن الـzip. ولو القسم كله بصوتك، فيه زر «كله صوتي ✓» جنب اسم القسم بيشيله كله مرة واحدة.
@@ -100,13 +100,16 @@
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="lines.js?v=3"></script>
+<script src="lines.js?v=4"></script>
 <script>
 (function(){
   var LINES = window.YG_LINES.lines, SEC = {}, ORDER = [];
   window.YG_LINES.sections.forEach(function(s){ SEC[s.id] = s.name; ORDER.push(s.id); });
   var TOTAL = LINES.length;
   document.getElementById('tot').textContent = TOTAL;
+  var iTot = document.getElementById('iTot'); if(iTot) iTot.textContent = TOTAL;
+  var iRec = document.getElementById('iRec');
+  if(iRec){ var ar = window.YG_LINES.alreadyRecorded; iRec.textContent = (ar && ar.lines) ? ar.lines : '0'; }
   document.getElementById('cnt').textContent = TOTAL ? '0' : '0';
 
   var state = {};      // id -> {dur, ext, mime}
@@ -518,7 +521,7 @@
     render(); updateProgress(); applyFilter();
     document.getElementById('intro').innerHTML =
       document.getElementById('intro').innerHTML +
-      '<br><span style="font-size:12px;color:#64748b">عدد الأسطر: ' + TOTAL + ' — صيغة التسجيل: ' + (MIME || 'افتراضي المتصفح') + ' — نسخة الصفحة 7</span>';
+      '<br><span style="font-size:12px;color:#64748b">عدد الأسطر: ' + TOTAL + ' — صيغة التسجيل: ' + (MIME || 'افتراضي المتصفح') + ' — نسخة الصفحة 8</span>';
   }).catch(function(e){
     console.error(e); warnNoDB(); render(); updateProgress(); applyFilter();
   });
