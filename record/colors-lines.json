@@ -1,0 +1,346 @@
+[
+ {
+  "id": "colors_01",
+  "ids": [
+   "colors_01"
+  ],
+  "section": "colors",
+  "text": "أَبْيَض"
+ },
+ {
+  "id": "colors_02",
+  "ids": [
+   "colors_02"
+  ],
+  "section": "colors",
+  "text": "أَسْوَد"
+ },
+ {
+  "id": "colors_03",
+  "ids": [
+   "colors_03"
+  ],
+  "section": "colors",
+  "text": "أَخْضَر"
+ },
+ {
+  "id": "colors_04",
+  "ids": [
+   "colors_04"
+  ],
+  "section": "colors",
+  "text": "أَزْرَق"
+ },
+ {
+  "id": "colors_05",
+  "ids": [
+   "colors_05"
+  ],
+  "section": "colors",
+  "text": "أَحْمَر"
+ },
+ {
+  "id": "colors_06",
+  "ids": [
+   "colors_06"
+  ],
+  "section": "colors",
+  "text": "أَصْفَر"
+ },
+ {
+  "id": "colors_07",
+  "ids": [
+   "colors_07"
+  ],
+  "section": "colors",
+  "text": "بُنِّيّ"
+ },
+ {
+  "id": "colors_08",
+  "ids": [
+   "colors_08"
+  ],
+  "section": "colors",
+  "text": "بُرْتُقَالِيّ"
+ },
+ {
+  "id": "colors_09",
+  "ids": [
+   "colors_09"
+  ],
+  "section": "colors",
+  "text": "رَمَادِيّ"
+ },
+ {
+  "id": "colors_10",
+  "ids": [
+   "colors_10"
+  ],
+  "section": "colors",
+  "text": "الْأَبْيَضَ"
+ },
+ {
+  "id": "colors_11",
+  "ids": [
+   "colors_11"
+  ],
+  "section": "colors",
+  "text": "الْأَسْوَدَ"
+ },
+ {
+  "id": "colors_12",
+  "ids": [
+   "colors_12"
+  ],
+  "section": "colors",
+  "text": "الْأَخْضَرَ"
+ },
+ {
+  "id": "colors_13",
+  "ids": [
+   "colors_13"
+  ],
+  "section": "colors",
+  "text": "الْأَزْرَقَ"
+ },
+ {
+  "id": "colors_14",
+  "ids": [
+   "colors_14"
+  ],
+  "section": "colors",
+  "text": "الْأَحْمَرَ"
+ },
+ {
+  "id": "colors_15",
+  "ids": [
+   "colors_15"
+  ],
+  "section": "colors",
+  "text": "الْأَصْفَرَ"
+ },
+ {
+  "id": "colors_16",
+  "ids": [
+   "colors_16"
+  ],
+  "section": "colors",
+  "text": "الْبُنِّيَّ"
+ },
+ {
+  "id": "colors_17",
+  "ids": [
+   "colors_17"
+  ],
+  "section": "colors",
+  "text": "الْبُرْتُقَالِيَّ"
+ },
+ {
+  "id": "colors_18",
+  "ids": [
+   "colors_18"
+  ],
+  "section": "colors",
+  "text": "الرَّمَادِيَّ"
+ },
+ {
+  "id": "colors_19",
+  "ids": [
+   "colors_19"
+  ],
+  "section": "colors",
+  "text": "اخْتَرِ اللَّوْنَ"
+ },
+ {
+  "id": "colors_20",
+  "ids": [
+   "colors_20"
+  ],
+  "section": "colors",
+  "text": "اخْتَرِ الشَّيْءَ"
+ },
+ {
+  "id": "colors_21",
+  "ids": [
+   "colors_21"
+  ],
+  "section": "colors",
+  "text": "مَا لَوْنُ"
+ },
+ {
+  "id": "colors_22",
+  "ids": [
+   "colors_22"
+  ],
+  "section": "colors",
+  "text": "أَيُّ شَيْءٍ لَوْنُهُ"
+ },
+ {
+  "id": "colors_23",
+  "ids": [
+   "colors_23"
+  ],
+  "section": "colors",
+  "text": "مَا هٰذَا اللَّوْنُ؟"
+ },
+ {
+  "id": "colors_24",
+  "ids": [
+   "colors_24"
+  ],
+  "section": "colors",
+  "text": "مَا لَوْنُ هٰذَا الشَّيْءِ؟"
+ },
+ {
+  "id": "colors_25",
+  "ids": [
+   "colors_25"
+  ],
+  "section": "colors",
+  "text": "مَنِ الْمُخْتَلِفُ؟"
+ },
+ {
+  "id": "colors_26",
+  "ids": [
+   "colors_26"
+  ],
+  "section": "colors",
+  "text": "اخْتَرِ الشَّيْءَ الْمُخْتَلِفَ فِي اللَّوْنِ"
+ },
+ {
+  "id": "colors_27",
+  "ids": [
+   "colors_27"
+  ],
+  "section": "colors",
+  "text": "التُّفَّاحَةِ"
+ },
+ {
+  "id": "colors_28",
+  "ids": [
+   "colors_28"
+  ],
+  "section": "colors",
+  "text": "الْفَرَاوْلَةِ"
+ },
+ {
+  "id": "colors_29",
+  "ids": [
+   "colors_29"
+  ],
+  "section": "colors",
+  "text": "الطَّمَاطِمِ"
+ },
+ {
+  "id": "colors_30",
+  "ids": [
+   "colors_30"
+  ],
+  "section": "colors",
+  "text": "الْكَرَزِ"
+ },
+ {
+  "id": "colors_31",
+  "ids": [
+   "colors_31"
+  ],
+  "section": "colors",
+  "text": "الْمَوْزِ"
+ },
+ {
+  "id": "colors_32",
+  "ids": [
+   "colors_32"
+  ],
+  "section": "colors",
+  "text": "اللَّيْمُونِ"
+ },
+ {
+  "id": "colors_33",
+  "ids": [
+   "colors_33"
+  ],
+  "section": "colors",
+  "text": "عَبَّادِ الشَّمْسِ"
+ },
+ {
+  "id": "colors_34",
+  "ids": [
+   "colors_34"
+  ],
+  "section": "colors",
+  "text": "الْفِلْفِلِ"
+ },
+ {
+  "id": "colors_35",
+  "ids": [
+   "colors_35"
+  ],
+  "section": "colors",
+  "text": "وَرَقَةِ الشَّجَرِ"
+ },
+ {
+  "id": "colors_36",
+  "ids": [
+   "colors_36"
+  ],
+  "section": "colors",
+  "text": "الْخِيَارِ"
+ },
+ {
+  "id": "colors_37",
+  "ids": [
+   "colors_37"
+  ],
+  "section": "colors",
+  "text": "الْبَازِلَّاءِ"
+ },
+ {
+  "id": "colors_38",
+  "ids": [
+   "colors_38"
+  ],
+  "section": "colors",
+  "text": "السَّمَاءِ"
+ },
+ {
+  "id": "colors_39",
+  "ids": [
+   "colors_39"
+  ],
+  "section": "colors",
+  "text": "التُّوتِ الْبَرِّيِّ"
+ },
+ {
+  "id": "colors_40",
+  "ids": [
+   "colors_40"
+  ],
+  "section": "colors",
+  "text": "الزَّهْرَةِ"
+ },
+ {
+  "id": "colors_41",
+  "ids": [
+   "colors_41"
+  ],
+  "section": "colors",
+  "text": "مَاءِ الْمَسْبَحِ"
+ },
+ {
+  "id": "colors_42",
+  "ids": [
+   "colors_42"
+  ],
+  "section": "colors",
+  "text": "أَخْلِطُ الْأَلْوَان"
+ },
+ {
+  "id": "colors_43",
+  "ids": [
+   "colors_43"
+  ],
+  "section": "colors",
+  "text": "اخْتَرْ لَوْنَيْنِ أَوْ أَكْثَرَ وَشَاهِدِ اللَّوْنَ الْجَدِيدَ"
+ }
+]
