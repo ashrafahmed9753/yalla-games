@@ -29,7 +29,9 @@
     font:inherit;font-size:14px;color:var(--muted)}
   .tabs button.on{background:var(--main);color:#fff;border-color:var(--main);font-weight:700}
   .sec{margin:14px 12px 6px;max-width:616px;margin-left:auto;margin-right:auto;font-size:14px;font-weight:800;color:var(--main);display:flex;justify-content:space-between;align-items:center}
-  .sec span{font-size:12px;font-weight:600;color:var(--muted)}
+  .sec span{font-size:12px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:6px}
+  .secmine{font:inherit;font-size:11px;font-weight:700;color:#166534;background:#dcfce7;border:1px solid #bbf7d0;
+    border-radius:99px;padding:3px 8px;line-height:1.2}
   .item{background:var(--card);margin:8px 12px;border-radius:16px;max-width:616px;margin-left:auto;margin-right:auto;padding:12px 12px 10px;
     box-shadow:0 1px 3px rgba(16,24,39,.08);border:1px solid var(--line)}
   .item.done{border-color:#bbf7d0;background:#f0fdf4}
@@ -80,7 +82,7 @@
   لقيت 111 سطر مسجّلين بصوتك قبل كده (المواصلات، أجزاء الجسم، الأفعال والصفات، المفرد والجمع) فشلتهم من القايمة.
   <br><br>
   <b>اقرأ النص كما هو، بالفصحى.</b> اضغط «سجّل» واقرأ، ثم «إيقاف». اسمع نفسك، ولو مش راضي اضغط «سجّل تاني».
-  <br><b>لقيت السطر ده متسجل بصوتك قبل كده؟</b> اضغط «🔊 صوت اللعبة» تسمع اللي شغال في اللعبة دلوقتي، ولو طلع صوتك اضغط «ده صوتي ✓» وهيخرج من القايمة ومن الـzip.
+  <br><b>لقيت السطر ده متسجل بصوتك قبل كده؟</b> اضغط «🔊 صوت اللعبة» تسمع اللي شغال في اللعبة دلوقتي، ولو طلع صوتك اضغط «ده صوتي ✓» وهيخرج من القايمة ومن الـzip. ولو القسم كله بصوتك، فيه زر «كله صوتي ✓» جنب اسم القسم بيشيله كله مرة واحدة.
   التسجيل بيتحفظ على الموبايل أول بأول، فلو قفلت الصفحة ورجعت مش بيضيع.
   في الآخر اضغط «نزّل كل التسجيلات» وابعتلي الملف.
 </div>
@@ -345,7 +347,7 @@
       var arr = bySec[sid]; if(!arr) return;
       var h = document.createElement('div');
       h.className = 'sec'; h.dataset.sec = sid;
-      h.innerHTML = '<div>' + SEC[sid] + '</div><span>' + arr.length + ' سطر</span>';
+      h.innerHTML = '<div>' + SEC[sid] + '</div><span>' + arr.length + ' سطر <button class="secmine" data-sec="' + sid + '">كله صوتي ✓</button></span>';
       host.appendChild(h);
       arr.forEach(function(l){
         var el = document.createElement('div');
@@ -360,18 +362,29 @@
         paint(el, l.id);
       });
     });
-    host.addEventListener('click', function(e){
-      var b = e.target.closest('button'); if(!b) return;
-      var el = b.closest('.item'); var id = el.dataset.id; var act = b.dataset.act;
-      if(act === 'rec'){ if(rec){ toast('فيه تسجيل شغال'); return; } startRec(id, el); }
-      else if(act === 'stop'){ stopRec(); }
-      else if(act === 'play'){ play(id); }
-      else if(act === 'hear'){ hearApp(id, el); }
-      else if(act === 'mine'){ setMine(id, true, el); }
-      else if(act === 'unmine'){ setMine(id, false, el); }
-      else if(act === 'del'){ del(id, el); }
-    });
   }
+
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    if(b.classList.contains('secmine')){
+      var sid = b.dataset.sec, n = 0;
+      LINES.forEach(function(l){
+        if(l.section === sid && !(state[l.id] && !state[l.id].mine)){ state[l.id] = {mine:true}; dbMinePut(l.id, true); n++; }
+      });
+      render(); updateProgress(); applyFilter();
+      toast('اتشال القسم كله: ' + n + ' سطر');
+      return;
+    }
+    var el = b.closest('.item'); if(!el) return;
+    var id = el.dataset.id, act = b.dataset.act;
+    if(act === 'rec'){ if(rec){ toast('فيه تسجيل شغال'); return; } startRec(id, el); }
+    else if(act === 'stop'){ stopRec(); }
+    else if(act === 'play'){ play(id); }
+    else if(act === 'hear'){ hearApp(id, el); }
+    else if(act === 'mine'){ setMine(id, true, el); }
+    else if(act === 'unmine'){ setMine(id, false, el); }
+    else if(act === 'del'){ del(id, el); }
+  });
 
   function applyFilter(){
     document.querySelectorAll('.item').forEach(function(el){
@@ -505,7 +518,7 @@
     render(); updateProgress(); applyFilter();
     document.getElementById('intro').innerHTML =
       document.getElementById('intro').innerHTML +
-      '<br><span style="font-size:12px;color:#64748b">عدد الأسطر: ' + TOTAL + ' — صيغة التسجيل: ' + (MIME || 'افتراضي المتصفح') + ' — نسخة الصفحة 6</span>';
+      '<br><span style="font-size:12px;color:#64748b">عدد الأسطر: ' + TOTAL + ' — صيغة التسجيل: ' + (MIME || 'افتراضي المتصفح') + ' — نسخة الصفحة 7</span>';
   }).catch(function(e){
     console.error(e); warnNoDB(); render(); updateProgress(); applyFilter();
   });
