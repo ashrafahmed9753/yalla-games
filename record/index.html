@@ -170,8 +170,16 @@
     YGK = crypto.subtle.importKey('raw', u, 'AES-GCM', false, ['decrypt']);
     return YGK;
   }
-  function hearApp(id){
+  function showPlayer(el, url){
+    var old = el.querySelector('.aud'); if(old) old.remove();
+    var a = document.createElement('audio');
+    a.className = 'aud'; a.controls = true; a.src = url; a.style.marginTop = '8px'; a.style.width = '100%';
+    el.appendChild(a);
+    a.play().catch(function(){});
+  }
+  function hearApp(id, el){
     if(curAudio){ try{ curAudio.pause(); }catch(e){} curAudio = null; }
+    if(el){ var old = el.querySelector('.aud'); if(old) old.remove(); }
     toast('بجيب صوت اللعبة…');
     var base = new URL('../audio/', location.href).href;
     fetch(base + id + '.enc').then(function(r){
@@ -186,7 +194,7 @@
       var url = URL.createObjectURL(new Blob([pt], {type:'audio/mpeg'}));
       curAudio = new Audio(url);
       curAudio.play().then(function(){ toast('ده الصوت اللي في اللعبة دلوقتي'); })
-        .catch(function(){ toast('اضغط تشغيل تاني'); });
+        .catch(function(){ if(el) showPlayer(el, url); toast('اضغط ▶︎ تحت السطر'); });
       curAudio.onended = function(){ URL.revokeObjectURL(url); };
     }).catch(function(){ toast('مش عارف أشغّل صوت اللعبة للسطر ده'); });
   }
@@ -356,7 +364,7 @@
       if(act === 'rec'){ if(rec){ toast('فيه تسجيل شغال'); return; } startRec(id, el); }
       else if(act === 'stop'){ stopRec(); }
       else if(act === 'play'){ play(id); }
-      else if(act === 'hear'){ hearApp(id); }
+      else if(act === 'hear'){ hearApp(id, el); }
       else if(act === 'mine'){ setMine(id, true, el); }
       else if(act === 'unmine'){ setMine(id, false, el); }
       else if(act === 'del'){ del(id, el); }
@@ -494,7 +502,7 @@
     render(); updateProgress(); applyFilter();
     document.getElementById('intro').innerHTML =
       document.getElementById('intro').innerHTML +
-      '<br><span style="font-size:12px;color:#64748b">عدد الأسطر: ' + TOTAL + ' — صيغة التسجيل: ' + (MIME || 'افتراضي المتصفح') + ' — نسخة الصفحة 4</span>';
+      '<br><span style="font-size:12px;color:#64748b">عدد الأسطر: ' + TOTAL + ' — صيغة التسجيل: ' + (MIME || 'افتراضي المتصفح') + ' — نسخة الصفحة 5</span>';
   }).catch(function(e){
     console.error(e); render(); updateProgress(); applyFilter();
   });
