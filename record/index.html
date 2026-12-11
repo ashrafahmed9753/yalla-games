@@ -112,18 +112,28 @@
 
   function openDB(){
     return new Promise(function(res, rej){
-      var r = indexedDB.open('yalla-record', 2);
+      var r = indexedDB.open('yalla-record');
       r.onupgradeneeded = function(){
         var db = r.result;
         if(!db.objectStoreNames.contains('clips')) db.createObjectStore('clips');
-        if(!db.objectStoreNames.contains('mine')) db.createObjectStore('mine');
       };
-      r.onsuccess = function(){ store = r.result; res(store); };
+      r.onsuccess = function(){ store = r.result; clearTimeout(window.__dbTimer); res(store); };
       r.onerror = function(){ rej(r.error); };
+      r.onblocked = function(){ rej(new Error('blocked')); };
     });
   }
-  function dbPut(id, rec){
-    return new Promise(function(res){
+  function warnNoDB(){
+    if(document.getElementById('dbwarn')) return;
+    var intro = document.getElementById('intro');
+    if(!intro) return;
+    var d = document.createElement('div');
+    d.id = 'dbwarn';
+    d.style.cssText = 'margin:10px auto;max-width:616px;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.6';
+    d.textContent = 'تحذير: التخزين على المتصفح مش شغّال، فالتسجيلات مش هتتحفظ لو قفلت الصفحة. اقفل أي تاب تاني للصفحة دي، وافتحها في وضع عادي (مش تصفح متخفي)، وجرّب تاني.';
+    intro.parentNode.insertBefore(d, intro.nextSibling);
+  }
+  window.__dbTimer = setTimeout(function(){ if(!store) warnNoDB(); }, 4000);
+  function dbPut(id, rec){    return new Promise(function(res){
       if(!store) return res();
       var t = store.transaction('clips','readwrite');
       t.objectStore('clips').put(rec, id);
@@ -143,19 +153,11 @@
     });
   }
 
-  function dbAllMine(){
-    return new Promise(function(res){
-      if(!store || !store.objectStoreNames.contains('mine')) return res([]);
-      var out = [], t = store.transaction('mine','readonly'), q = t.objectStore('mine').openCursor();
-      q.onsuccess = function(e){ var c = e.target.result; if(c){ out.push(c.key); c.continue(); } else { res(out); } };
-      q.onerror = function(){ res([]); };
-    });
-  }
   function dbMinePut(id, on){
     return new Promise(function(res){
-      if(!store || !store.objectStoreNames.contains('mine')) return res();
-      var t = store.transaction('mine','readwrite');
-      if(on) t.objectStore('mine').put(1, id); else t.objectStore('mine').delete(id);
+      if(!store || !store.objectStoreNames.contains('clips')) return res();
+      var t = store.transaction('clips','readwrite');
+      if(on) t.objectStore('clips').put({mine:true}, id); else t.objectStore('clips').delete(id);
       t.oncomplete = function(){ res(); }; t.onerror = function(){ res(); };
     });
   }
@@ -252,7 +254,7 @@
         if(blob.size < 800){
           toast('التسجيل قصير جدًّا، جرّب تاني');
         } else {
-          state[id] = {dur: Date.now()-t0, ext: ext, mime: mime};
+          state[id] = {dur: Date.now()-t0, ext: ext, mime: mime, blob: blob};
           dbPut(id, {blob: blob, ext: ext, mime: mime, dur: Date.now()-t0}).then(function(){
             if(el){ el.classList.add('done'); paint(el, id); }
             updateProgress(); applyFilter();
@@ -448,12 +450,12 @@
     var btn = this; btn.disabled = true; btn.textContent = 'جاري التحضير…';
     dbAll().then(function(all){
       var files = [], manifest = [];
-      var order = LINES.filter(function(l){ return all[l.id]; });
+      var order = LINES.filter(function(l){ return (state[l.id] && state[l.id].blob) || (all[l.id] && all[l.id].blob); });
       var i = 0;
       function step(){
         if(i >= order.length){ finish(files, manifest); return; }
         var l = order[i++];
-        var v = all[l.id];
+        var v = (state[l.id] && state[l.id].blob) ? state[l.id] : all[l.id];
         var name = l.id + '.' + v.ext;
         v.blob.arrayBuffer().then(function(buf){
           files.push({name: name, data: new Uint8Array(buf)});
@@ -468,7 +470,7 @@
           recordedAt: new Date().toISOString(),
           count: manifest.length, totalLines: TOTAL,
           alreadyMine: Object.keys(state).filter(function(k){ return state[k] && state[k].mine; }),
-          missing: LINES.filter(function(l){ return !all[l.id]; }).map(function(l){ return l.id; }),
+          missing: LINES.filter(function(l){ return !(state[l.id] && state[l.id].blob) && !all[l.id]; }).map(function(l){ return l.id; }),
           lines: manifest
         };
         files.push({name:'manifest.json', data: enc(JSON.stringify(meta, null, 1))});
@@ -491,20 +493,21 @@
     });
   });
 
+  render(); updateProgress(); applyFilter();
   openDB().then(function(){
-    return Promise.all([dbAll(), dbAllMine()]);
-  }).then(function(res){
-    var all = res[0], mine = res[1];
+    return dbAll();
+  }).then(function(all){
     Object.keys(all).forEach(function(id){
-      state[id] = {dur: all[id].dur, ext: all[id].ext, mime: all[id].mime};
+      if(all[id] && all[id].mine){ if(!state[id]) state[id] = {mine:true}; }
+      else state[id] = {dur: all[id].dur, ext: all[id].ext, mime: all[id].mime, blob: all[id].blob};
     });
-    mine.forEach(function(id){ if(!state[id]) state[id] = {mine:true}; });
+    render(); updateProgress(); applyFilter();
     render(); updateProgress(); applyFilter();
     document.getElementById('intro').innerHTML =
       document.getElementById('intro').innerHTML +
-      '<br><span style="font-size:12px;color:#64748b">عدد الأسطر: ' + TOTAL + ' — صيغة التسجيل: ' + (MIME || 'افتراضي المتصفح') + ' — نسخة الصفحة 5</span>';
+      '<br><span style="font-size:12px;color:#64748b">عدد الأسطر: ' + TOTAL + ' — صيغة التسجيل: ' + (MIME || 'افتراضي المتصفح') + ' — نسخة الصفحة 6</span>';
   }).catch(function(e){
-    console.error(e); render(); updateProgress(); applyFilter();
+    console.error(e); warnNoDB(); render(); updateProgress(); applyFilter();
   });
 
   window.addEventListener('beforeunload', function(e){
