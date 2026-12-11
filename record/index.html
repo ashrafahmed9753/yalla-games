@@ -102,7 +102,7 @@
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="lines.js?v=7"></script>
+<script src="lines.js?v=8"></script>
 <script>
 (function(){
   var LINES = window.YG_LINES.lines, SEC = {}, ORDER = [], TILES = window.YG_LINES.tiles || [];
@@ -540,7 +540,7 @@
     render(); updateProgress(); applyFilter();
     document.getElementById('intro').innerHTML =
       document.getElementById('intro').innerHTML +
-      '<br><span style="font-size:12px;color:#64748b">عدد الأسطر: ' + TOTAL + ' — صيغة التسجيل: ' + (MIME || 'افتراضي المتصفح') + ' — نسخة الصفحة 11</span>';
+      '<br><span style="font-size:12px;color:#64748b">عدد الأسطر: ' + TOTAL + ' — صيغة التسجيل: ' + (MIME || 'افتراضي المتصفح') + ' — نسخة الصفحة 12</span>';
   }).catch(function(e){
     console.error(e); warnNoDB(); render(); updateProgress(); applyFilter();
   });
