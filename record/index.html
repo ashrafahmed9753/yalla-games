@@ -30,6 +30,8 @@
   .tabs button.on{background:var(--main);color:#fff;border-color:var(--main);font-weight:700}
   .sec{margin:14px 12px 6px;max-width:616px;margin-left:auto;margin-right:auto;font-size:14px;font-weight:800;color:var(--main);display:flex;justify-content:space-between;align-items:center}
   .sec span{font-size:12px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:6px}
+  .sec.secdone{color:#64748b}
+  .zero{font-size:11.5px;font-weight:600;color:#64748b}
   .secmine{font:inherit;font-size:11px;font-weight:700;color:#166534;background:#dcfce7;border:1px solid #bbf7d0;
     border-radius:99px;padding:3px 8px;line-height:1.2}
   .item{background:var(--card);margin:8px 12px;border-radius:16px;max-width:616px;margin-left:auto;margin-right:auto;padding:12px 12px 10px;
@@ -79,7 +81,7 @@
 
 <div class="hint" id="intro">
   <b>الصفحة دي فيها الأسطر اللي لسه محتاجة تسجيل: <span id="iTot">—</span> سطر.</b>
-  وفيه <span id="iRec">—</span> سطر لقيتهم مسجّلين بصوتك قبل كده، فمش ظاهرين هنا.
+  من أصل <span id="iAll">—</span> سطر منطوق في اللعبة، و<span id="iRec">—</span> سطر مش محتاجين تسجيل (مسجّلين بصوتك أو اتأكد إنهم خلصوا)، فمش ظاهرين هنا. الأقسام بنفس ترتيب شاشة اللعبة.
   <br><br>
   <b>اقرأ النص كما هو، بالفصحى.</b> اضغط «سجّل» واقرأ، ثم «إيقاف». اسمع نفسك، ولو مش راضي اضغط «سجّل تاني».
   <br><b>لقيت السطر ده متسجل بصوتك قبل كده؟</b> اضغط «🔊 صوت اللعبة» تسمع اللي شغال في اللعبة دلوقتي، ولو طلع صوتك اضغط «ده صوتي ✓» وهيخرج من القايمة ومن الـzip. ولو القسم كله بصوتك، فيه زر «كله صوتي ✓» جنب اسم القسم بيشيله كله مرة واحدة.
@@ -100,16 +102,19 @@
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="lines.js?v=4"></script>
+<script src="lines.js?v=5"></script>
 <script>
 (function(){
-  var LINES = window.YG_LINES.lines, SEC = {}, ORDER = [];
-  window.YG_LINES.sections.forEach(function(s){ SEC[s.id] = s.name; ORDER.push(s.id); });
+  var LINES = window.YG_LINES.lines, SEC = {}, ORDER = [], TILES = window.YG_LINES.tiles || [];
+  TILES.forEach(function(t){ SEC[t.id] = t.name; ORDER.push(t.id); });
+  var TILE = {}; TILES.forEach(function(t){ TILE[t.id] = t; });
   var TOTAL = LINES.length;
+  var ALL = TILES.reduce(function(a,t){ return a + (t.total||0); }, 0);
+  var NOTNEEDED = TILES.reduce(function(a,t){ return a + (t.recorded||0); }, 0);
   document.getElementById('tot').textContent = TOTAL;
   var iTot = document.getElementById('iTot'); if(iTot) iTot.textContent = TOTAL;
-  var iRec = document.getElementById('iRec');
-  if(iRec){ var ar = window.YG_LINES.alreadyRecorded; iRec.textContent = (ar && ar.lines) ? ar.lines : '0'; }
+  var iAll = document.getElementById('iAll'); if(iAll) iAll.textContent = ALL;
+  var iRec = document.getElementById('iRec'); if(iRec) iRec.textContent = NOTNEEDED;
   document.getElementById('cnt').textContent = TOTAL ? '0' : '0';
 
   var state = {};      // id -> {dur, ext, mime}
@@ -347,11 +352,24 @@
     var bySec = {};
     LINES.forEach(function(l){ (bySec[l.section] = bySec[l.section] || []).push(l); });
     ORDER.forEach(function(sid){
-      var arr = bySec[sid]; if(!arr) return;
+      var t = TILE[sid] || {total:0, recorded:0, missing:0};
+      var arr = bySec[sid] || [];
       var h = document.createElement('div');
       h.className = 'sec'; h.dataset.sec = sid;
-      h.innerHTML = '<div>' + SEC[sid] + '</div><span>' + arr.length + ' سطر <button class="secmine" data-sec="' + sid + '">كله صوتي ✓</button></span>';
+      var info;
+      if(!t.total){
+        h.className = 'sec secdone';
+        info = '<span class="zero">مفيش كلام متسجّل في اللعبة للقسم ده — مش محتاج تسجيل</span>';
+      } else if(!t.missing){
+        h.className = 'sec secdone';
+        info = '<span class="zero">✓ كله متسجّل (' + t.total + ' سطر) — مش محتاج حاجة</span>';
+      } else {
+        info = '<span>' + t.missing + ' ناقص · ' + t.recorded + ' مسجّل من ' + t.total +
+               ' <button class="secmine" data-sec="' + sid + '">كله صوتي ✓</button></span>';
+      }
+      h.innerHTML = '<div>' + SEC[sid] + '</div>' + info;
       host.appendChild(h);
+      if(!arr.length) return;
       arr.forEach(function(l){
         var el = document.createElement('div');
         el.className = 'item'; el.dataset.id = l.id; el.dataset.sec = sid;
@@ -396,6 +414,7 @@
       el.style.display = show ? '' : 'none';
     });
     document.querySelectorAll('.sec').forEach(function(h){
+      if(h.classList.contains('secdone')){ h.style.display = ''; return; }
       var sec = h.dataset.sec, any = false;
       document.querySelectorAll('.item[data-sec="'+sec+'"]').forEach(function(el){
         if(el.style.display !== 'none') any = true;
@@ -521,7 +540,7 @@
     render(); updateProgress(); applyFilter();
     document.getElementById('intro').innerHTML =
       document.getElementById('intro').innerHTML +
-      '<br><span style="font-size:12px;color:#64748b">عدد الأسطر: ' + TOTAL + ' — صيغة التسجيل: ' + (MIME || 'افتراضي المتصفح') + ' — نسخة الصفحة 8</span>';
+      '<br><span style="font-size:12px;color:#64748b">عدد الأسطر: ' + TOTAL + ' — صيغة التسجيل: ' + (MIME || 'افتراضي المتصفح') + ' — نسخة الصفحة 9</span>';
   }).catch(function(e){
     console.error(e); warnNoDB(); render(); updateProgress(); applyFilter();
   });

@@ -107,7 +107,8 @@
 "w_cat"
 ],
 "section": "animals",
-"text": "قِطَّة"
+"text": "قِطَّة",
+"sec": "animals"
 },
 {
 "id": "nm_dog",
@@ -115,7 +116,8 @@
 "nm_dog"
 ],
 "section": "animals",
-"text": "كَلْب"
+"text": "كَلْب",
+"sec": "animals"
 },
 {
 "id": "nm_rabbit",
@@ -123,7 +125,8 @@
 "nm_rabbit"
 ],
 "section": "animals",
-"text": "أَرْنَب"
+"text": "أَرْنَب",
+"sec": "animals"
 },
 {
 "id": "nm_bird",
@@ -131,7 +134,8 @@
 "nm_bird"
 ],
 "section": "animals",
-"text": "عُصْفُور"
+"text": "عُصْفُور",
+"sec": "animals"
 },
 {
 "id": "nm_parrot",
@@ -139,7 +143,8 @@
 "nm_parrot"
 ],
 "section": "animals",
-"text": "بَبَّغَاء"
+"text": "بَبَّغَاء",
+"sec": "animals"
 },
 {
 "id": "nm_hamster",
@@ -147,7 +152,8 @@
 "nm_hamster"
 ],
 "section": "animals",
-"text": "هَامِسْتَر"
+"text": "هَامِسْتَر",
+"sec": "animals"
 },
 {
 "id": "nm_lion",
@@ -155,7 +161,8 @@
 "nm_lion"
 ],
 "section": "animals",
-"text": "أَسَد"
+"text": "أَسَد",
+"sec": "animals"
 },
 {
 "id": "nm_wolf",
@@ -163,7 +170,8 @@
 "nm_wolf"
 ],
 "section": "animals",
-"text": "ذِئْب"
+"text": "ذِئْب",
+"sec": "animals"
 },
 {
 "id": "nm_bear",
@@ -171,7 +179,8 @@
 "nm_bear"
 ],
 "section": "animals",
-"text": "دُبّ"
+"text": "دُبّ",
+"sec": "animals"
 },
 {
 "id": "nm_fox",
@@ -179,7 +188,8 @@
 "nm_fox"
 ],
 "section": "animals",
-"text": "ثَعْلَب"
+"text": "ثَعْلَب",
+"sec": "animals"
 },
 {
 "id": "nm_tiger",
@@ -187,7 +197,8 @@
 "nm_tiger"
 ],
 "section": "animals",
-"text": "نَمِر"
+"text": "نَمِر",
+"sec": "animals"
 },
 {
 "id": "nm_crocodile",
@@ -195,7 +206,8 @@
 "nm_crocodile"
 ],
 "section": "animals",
-"text": "تِمْسَاح"
+"text": "تِمْسَاح",
+"sec": "animals"
 },
 {
 "id": "nm_cow",
@@ -203,7 +215,8 @@
 "nm_cow"
 ],
 "section": "animals",
-"text": "بَقَرَة"
+"text": "بَقَرَة",
+"sec": "animals"
 },
 {
 "id": "nm_sheep",
@@ -211,7 +224,8 @@
 "nm_sheep"
 ],
 "section": "animals",
-"text": "خَرُوف"
+"text": "خَرُوف",
+"sec": "animals"
 },
 {
 "id": "nm_horse",
@@ -219,7 +233,8 @@
 "nm_horse"
 ],
 "section": "animals",
-"text": "حِصَان"
+"text": "حِصَان",
+"sec": "animals"
 },
 {
 "id": "nm_chicken",
@@ -227,7 +242,8 @@
 "nm_chicken"
 ],
 "section": "animals",
-"text": "دَجَاجَة"
+"text": "دَجَاجَة",
+"sec": "animals"
 },
 {
 "id": "nm_goat",
@@ -235,7 +251,8 @@
 "nm_goat"
 ],
 "section": "animals",
-"text": "مَاعِز"
+"text": "مَاعِز",
+"sec": "animals"
 },
 {
 "id": "nm_donkey",
@@ -243,7 +260,8 @@
 "nm_donkey"
 ],
 "section": "animals",
-"text": "حِمَار"
+"text": "حِمَار",
+"sec": "animals"
 },
 {
 "id": "li_names",
@@ -251,7 +269,8 @@
 "li_names"
 ],
 "section": "animals",
-"text": "اِلْمَسْ كُلَّ صُورَةٍ لِتَرَى اسْمَ الْحَيَوَانِ."
+"text": "اِلْمَسْ كُلَّ صُورَةٍ لِتَرَى اسْمَ الْحَيَوَانِ.",
+"sec": "animals"
 },
 {
 "id": "li_sounds",
@@ -259,7 +278,8 @@
 "li_sounds"
 ],
 "section": "animals",
-"text": "اِلْمَسْ كُلَّ حَيَوَانٍ لِتَسْمَعَ صَوْتَهُ."
+"text": "اِلْمَسْ كُلَّ حَيَوَانٍ لِتَسْمَعَ صَوْتَهُ.",
+"sec": "animals"
 },
 {
 "id": "li_groups",
@@ -267,7 +287,8 @@
 "li_groups"
 ],
 "section": "animals",
-"text": "الْحَيَوَانَاتُ ثَلَاثُ مَجْمُوعَاتٍ. اِلْمَسِ الْحَيَوَانَ الَّذِي تَسْمَعُ صَوْتَهُ."
+"text": "الْحَيَوَانَاتُ ثَلَاثُ مَجْمُوعَاتٍ. اِلْمَسِ الْحَيَوَانَ الَّذِي تَسْمَعُ صَوْتَهُ.",
+"sec": "animals"
 },
 {
 "id": "qn_name",
@@ -275,7 +296,8 @@
 "qn_name"
 ],
 "section": "animals",
-"text": "مَا اسْمُ هَذَا الْحَيَوَانِ؟"
+"text": "مَا اسْمُ هَذَا الْحَيَوَانِ؟",
+"sec": "animals"
 },
 {
 "id": "qn_pic",
@@ -283,7 +305,8 @@
 "qn_pic"
 ],
 "section": "animals",
-"text": "أَيْنَ صُورَةُ هَذَا الْحَيَوَانِ؟"
+"text": "أَيْنَ صُورَةُ هَذَا الْحَيَوَانِ؟",
+"sec": "animals"
 },
 {
 "id": "qn_odd",
@@ -291,7 +314,8 @@
 "qn_odd"
 ],
 "section": "animals",
-"text": "اِخْتَرِ الْحَيَوَانَ الَّذِي لَيْسَ مِنَ الْمَجْمُوعَةِ."
+"text": "اِخْتَرِ الْحَيَوَانَ الَّذِي لَيْسَ مِنَ الْمَجْمُوعَةِ.",
+"sec": "animals"
 },
 {
 "id": "qn_match",
@@ -299,7 +323,8 @@
 "qn_match"
 ],
 "section": "animals",
-"text": "اِلْمَسِ الْحَيَوَانَ الْكَبِيرَ ثُمَّ اِلْمَسِ اسْمَ صَغِيرِهِ."
+"text": "اِلْمَسِ الْحَيَوَانَ الْكَبِيرَ ثُمَّ اِلْمَسِ اسْمَ صَغِيرِهِ.",
+"sec": "animals"
 },
 {
 "id": "qn_home",
@@ -307,7 +332,8 @@
 "qn_home"
 ],
 "section": "animals",
-"text": "أَيْنَ يَعِيشُ هَذَا الْحَيَوَانُ؟"
+"text": "أَيْنَ يَعِيشُ هَذَا الْحَيَوَانُ؟",
+"sec": "animals"
 },
 {
 "id": "qn_food",
@@ -315,7 +341,8 @@
 "qn_food"
 ],
 "section": "animals",
-"text": "مَاذَا يَأْكُلُ هَذَا الْحَيَوَانُ؟"
+"text": "مَاذَا يَأْكُلُ هَذَا الْحَيَوَانُ؟",
+"sec": "animals"
 },
 {
 "id": "qn_group",
@@ -323,7 +350,8 @@
 "qn_group"
 ],
 "section": "animals",
-"text": "مَا مَجْمُوعَةُ هَذَا الْحَيَوَانِ؟"
+"text": "مَا مَجْمُوعَةُ هَذَا الْحَيَوَانِ؟",
+"sec": "animals"
 },
 {
 "id": "qn_hear",
@@ -331,7 +359,8 @@
 "qn_hear"
 ],
 "section": "animals",
-"text": "اِسْتَمِعْ، مَنْ يُصْدِرُ هَذَا الصَّوْتَ؟"
+"text": "اِسْتَمِعْ، مَنْ يُصْدِرُ هَذَا الصَّوْتَ؟",
+"sec": "animals"
 },
 {
 "id": "qn_tap",
@@ -339,7 +368,8 @@
 "qn_tap"
 ],
 "section": "animals",
-"text": "اِلْمَسِ الصَّوْتَ الَّذِي يُصْدِرُهُ هَذَا الْحَيَوَانُ."
+"text": "اِلْمَسِ الصَّوْتَ الَّذِي يُصْدِرُهُ هَذَا الْحَيَوَانُ.",
+"sec": "animals"
 },
 {
 "id": "bp_head",
@@ -347,7 +377,8 @@
 "bp_head"
 ],
 "section": "body",
-"text": "الرَّأْس"
+"text": "الرَّأْس",
+"sec": "body"
 },
 {
 "id": "bp_eye",
@@ -355,7 +386,8 @@
 "bp_eye"
 ],
 "section": "body",
-"text": "الْعَيْن"
+"text": "الْعَيْن",
+"sec": "body"
 },
 {
 "id": "bp_ear",
@@ -364,7 +396,8 @@
 "sn_ear"
 ],
 "section": "body",
-"text": "الْأُذُن"
+"text": "الْأُذُن",
+"sec": "body"
 },
 {
 "id": "bp_nose",
@@ -372,7 +405,8 @@
 "bp_nose"
 ],
 "section": "body",
-"text": "الْأَنْف"
+"text": "الْأَنْف",
+"sec": "body"
 },
 {
 "id": "bp_mouth",
@@ -380,7 +414,8 @@
 "bp_mouth"
 ],
 "section": "body",
-"text": "الْفَم"
+"text": "الْفَم",
+"sec": "body"
 },
 {
 "id": "bp_hand",
@@ -388,7 +423,8 @@
 "bp_hand"
 ],
 "section": "body",
-"text": "الْيَد"
+"text": "الْيَد",
+"sec": "body"
 },
 {
 "id": "bp_finger",
@@ -396,7 +432,8 @@
 "bp_finger"
 ],
 "section": "body",
-"text": "الْإِصْبَع"
+"text": "الْإِصْبَع",
+"sec": "body"
 },
 {
 "id": "bp_belly",
@@ -404,7 +441,8 @@
 "bp_belly"
 ],
 "section": "body",
-"text": "الْبَطْن"
+"text": "الْبَطْن",
+"sec": "body"
 },
 {
 "id": "bp_foot",
@@ -412,7 +450,8 @@
 "bp_foot"
 ],
 "section": "body",
-"text": "الْقَدَم"
+"text": "الْقَدَم",
+"sec": "body"
 },
 {
 "id": "bp_where",
@@ -420,7 +459,8 @@
 "bp_where"
 ],
 "section": "body",
-"text": "أَيْنَ؟"
+"text": "أَيْنَ؟",
+"sec": "body"
 },
 {
 "id": "bp_g_touch",
@@ -428,7 +468,8 @@
 "bp_g_touch"
 ],
 "section": "body",
-"text": "اِلْمَسِ الْجُزْءَ الصَّحِيحَ."
+"text": "اِلْمَسِ الْجُزْءَ الصَّحِيحَ.",
+"sec": "body"
 },
 {
 "id": "bp_g_drag",
@@ -436,7 +477,8 @@
 "bp_g_drag"
 ],
 "section": "body",
-"text": "اِسْحَبْ كُلَّ جُزْءٍ إِلَى مَكَانِهِ."
+"text": "اِسْحَبْ كُلَّ جُزْءٍ إِلَى مَكَانِهِ.",
+"sec": "body"
 },
 {
 "id": "bp_g_memory",
@@ -444,7 +486,8 @@
 "bp_g_memory"
 ],
 "section": "body",
-"text": "اِقْلِبِ الْبِطَاقَاتِ وَاعْثُرْ عَلَى الصُّوَرِ الْمُتَشَابِهَةِ."
+"text": "اِقْلِبِ الْبِطَاقَاتِ وَاعْثُرْ عَلَى الصُّوَرِ الْمُتَشَابِهَةِ.",
+"sec": "body"
 },
 {
 "id": "bp_g_match",
@@ -452,7 +495,8 @@
 "bp_g_match"
 ],
 "section": "body",
-"text": "وَصِّلْ كُلَّ صُورَةٍ بِاسْمِهَا."
+"text": "وَصِّلْ كُلَّ صُورَةٍ بِاسْمِهَا.",
+"sec": "body"
 },
 {
 "id": "bp_g_face",
@@ -460,7 +504,8 @@
 "bp_g_face"
 ],
 "section": "body",
-"text": "رَكِّبِ الْوَجْهَ: ضَعْ كُلَّ جُزْءٍ فِي مَكَانِهِ."
+"text": "رَكِّبِ الْوَجْهَ: ضَعْ كُلَّ جُزْءٍ فِي مَكَانِهِ.",
+"sec": "body"
 },
 {
 "id": "bp_use_see",
@@ -468,7 +513,8 @@
 "bp_use_see"
 ],
 "section": "body",
-"text": "بِمَاذَا نَرَى؟"
+"text": "بِمَاذَا نَرَى؟",
+"sec": "body"
 },
 {
 "id": "bp_use_hear",
@@ -476,7 +522,8 @@
 "bp_use_hear"
 ],
 "section": "body",
-"text": "بِمَاذَا نَسْمَعُ؟"
+"text": "بِمَاذَا نَسْمَعُ؟",
+"sec": "body"
 },
 {
 "id": "bp_use_smell",
@@ -484,7 +531,8 @@
 "bp_use_smell"
 ],
 "section": "body",
-"text": "بِمَاذَا نَشُمُّ؟"
+"text": "بِمَاذَا نَشُمُّ؟",
+"sec": "body"
 },
 {
 "id": "bp_use_eat",
@@ -492,7 +540,8 @@
 "bp_use_eat"
 ],
 "section": "body",
-"text": "بِمَاذَا نَأْكُلُ؟"
+"text": "بِمَاذَا نَأْكُلُ؟",
+"sec": "body"
 },
 {
 "id": "bp_use_walk",
@@ -500,7 +549,8 @@
 "bp_use_walk"
 ],
 "section": "body",
-"text": "بِمَاذَا نَمْشِي؟"
+"text": "بِمَاذَا نَمْشِي؟",
+"sec": "body"
 },
 {
 "id": "bp_use_hold",
@@ -508,7 +558,8 @@
 "bp_use_hold"
 ],
 "section": "body",
-"text": "بِمَاذَا نُمْسِكُ؟"
+"text": "بِمَاذَا نُمْسِكُ؟",
+"sec": "body"
 },
 {
 "id": "bp_g_tf",
@@ -517,7 +568,8 @@
 "tr_q_tf"
 ],
 "section": "body",
-"text": "صَحِيحٌ أَمْ خَطَأٌ؟"
+"text": "صَحِيحٌ أَمْ خَطَأٌ؟",
+"sec": "body"
 },
 {
 "id": "bp_tf_1",
@@ -525,7 +577,8 @@
 "bp_tf_1"
 ],
 "section": "body",
-"text": "هَذِهِ عَيْنٌ."
+"text": "هَذِهِ عَيْنٌ.",
+"sec": "body"
 },
 {
 "id": "bp_tf_2",
@@ -533,7 +586,8 @@
 "bp_tf_2"
 ],
 "section": "body",
-"text": "هَذِهِ أُذُنٌ."
+"text": "هَذِهِ أُذُنٌ.",
+"sec": "body"
 },
 {
 "id": "bp_tf_3",
@@ -541,7 +595,8 @@
 "bp_tf_3"
 ],
 "section": "body",
-"text": "نَمْشِي بِالْقَدَمَيْنِ."
+"text": "نَمْشِي بِالْقَدَمَيْنِ.",
+"sec": "body"
 },
 {
 "id": "bp_tf_4",
@@ -549,7 +604,8 @@
 "bp_tf_4"
 ],
 "section": "body",
-"text": "هَذَا بَطْنٌ."
+"text": "هَذَا بَطْنٌ.",
+"sec": "body"
 },
 {
 "id": "bp_tf_5",
@@ -557,7 +613,8 @@
 "bp_tf_5"
 ],
 "section": "body",
-"text": "نَسْمَعُ بِالْأُذُنِ."
+"text": "نَسْمَعُ بِالْأُذُنِ.",
+"sec": "body"
 },
 {
 "id": "bp_tf_6",
@@ -565,7 +622,8 @@
 "bp_tf_6"
 ],
 "section": "body",
-"text": "نُمْسِكُ بِالْقَدَمِ."
+"text": "نُمْسِكُ بِالْقَدَمِ.",
+"sec": "body"
 },
 {
 "id": "bp_odd_face",
@@ -573,7 +631,8 @@
 "bp_odd_face"
 ],
 "section": "body",
-"text": "أَيُّ صُورَةٍ لَيْسَتْ مِنَ الْوَجْهِ؟"
+"text": "أَيُّ صُورَةٍ لَيْسَتْ مِنَ الْوَجْهِ؟",
+"sec": "body"
 },
 {
 "id": "bp_odd_body",
@@ -581,7 +640,8 @@
 "bp_odd_body"
 ],
 "section": "body",
-"text": "أَيُّ صُورَةٍ لَيْسَتْ مِنَ الْجِسْمِ؟"
+"text": "أَيُّ صُورَةٍ لَيْسَتْ مِنَ الْجِسْمِ؟",
+"sec": "body"
 },
 {
 "id": "n_summer",
@@ -590,7 +650,8 @@
 "cl_s_summer"
 ],
 "section": "seasons",
-"text": "الصَّيْف"
+"text": "الصَّيْف",
+"sec": "seasons"
 },
 {
 "id": "n_winter",
@@ -599,7 +660,8 @@
 "cl_s_winter"
 ],
 "section": "seasons",
-"text": "الشِّتَاء"
+"text": "الشِّتَاء",
+"sec": "seasons"
 },
 {
 "id": "n_spring",
@@ -608,7 +670,8 @@
 "cl_s_spring"
 ],
 "section": "seasons",
-"text": "الرَّبِيع"
+"text": "الرَّبِيع",
+"sec": "seasons"
 },
 {
 "id": "n_autumn",
@@ -617,7 +680,8 @@
 "cl_s_autumn"
 ],
 "section": "seasons",
-"text": "الْخَرِيف"
+"text": "الْخَرِيف",
+"sec": "seasons"
 },
 {
 "id": "s_which",
@@ -625,7 +689,8 @@
 "s_which"
 ],
 "section": "seasons",
-"text": "أَيُّ فَصْلٍ هَذَا؟"
+"text": "أَيُّ فَصْلٍ هَذَا؟",
+"sec": "seasons"
 },
 {
 "id": "s_match",
@@ -633,7 +698,8 @@
 "s_match"
 ],
 "section": "seasons",
-"text": "وَصِّلْ كُلَّ صُورَةٍ بِالْفَصْلِ الَّذِي تَنْتَمِي إِلَيْهِ."
+"text": "وَصِّلْ كُلَّ صُورَةٍ بِالْفَصْلِ الَّذِي تَنْتَمِي إِلَيْهِ.",
+"sec": "seasons"
 },
 {
 "id": "s_odd",
@@ -641,7 +707,8 @@
 "s_odd"
 ],
 "section": "seasons",
-"text": "أَيُّ صُورَةٍ لَيْسَتْ مِنَ الْفَصْلِ؟"
+"text": "أَيُّ صُورَةٍ لَيْسَتْ مِنَ الْفَصْلِ؟",
+"sec": "seasons"
 },
 {
 "id": "s_wear",
@@ -650,7 +717,8 @@
 "cl_q_wear"
 ],
 "section": "seasons",
-"text": "مَاذَا نَلْبَسُ فِي"
+"text": "مَاذَا نَلْبَسُ فِي",
+"sec": "seasons"
 },
 {
 "id": "s_sort",
@@ -658,7 +726,8 @@
 "s_sort"
 ],
 "section": "seasons",
-"text": "ضَعْ كُلَّ صُورَةٍ فِي صُنْدُوقِ فَصْلِهَا."
+"text": "ضَعْ كُلَّ صُورَةٍ فِي صُنْدُوقِ فَصْلِهَا.",
+"sec": "seasons"
 },
 {
 "id": "tf_1",
@@ -666,7 +735,8 @@
 "tf_1"
 ],
 "section": "seasons",
-"text": "هَذَا فَصْلُ الشِّتَاءِ."
+"text": "هَذَا فَصْلُ الشِّتَاءِ.",
+"sec": "seasons"
 },
 {
 "id": "tf_2",
@@ -674,7 +744,8 @@
 "tf_2"
 ],
 "section": "seasons",
-"text": "الْآيْسْ كْرِيمُ نَأْكُلُهُ فِي الشِّتَاءِ."
+"text": "الْآيْسْ كْرِيمُ نَأْكُلُهُ فِي الشِّتَاءِ.",
+"sec": "seasons"
 },
 {
 "id": "tf_3",
@@ -682,7 +753,8 @@
 "tf_3"
 ],
 "section": "seasons",
-"text": "الْوَرْدُ يَظْهَرُ فِي الرَّبِيعِ."
+"text": "الْوَرْدُ يَظْهَرُ فِي الرَّبِيعِ.",
+"sec": "seasons"
 },
 {
 "id": "tf_4",
@@ -690,7 +762,8 @@
 "tf_4"
 ],
 "section": "seasons",
-"text": "الْجَاكِيتُ نَلْبَسُهُ فِي الصَّيْفِ."
+"text": "الْجَاكِيتُ نَلْبَسُهُ فِي الصَّيْفِ.",
+"sec": "seasons"
 },
 {
 "id": "tf_5",
@@ -698,7 +771,8 @@
 "tf_5"
 ],
 "section": "seasons",
-"text": "هَذَا فَصْلُ الرَّبِيعِ."
+"text": "هَذَا فَصْلُ الرَّبِيعِ.",
+"sec": "seasons"
 },
 {
 "id": "tf_6",
@@ -706,7 +780,8 @@
 "tf_6"
 ],
 "section": "seasons",
-"text": "الْمِرْوَحَةُ نَحْتَاجُهَا فِي الصَّيْفِ."
+"text": "الْمِرْوَحَةُ نَحْتَاجُهَا فِي الصَّيْفِ.",
+"sec": "seasons"
 },
 {
 "id": "i_fan",
@@ -714,7 +789,8 @@
 "i_fan"
 ],
 "section": "seasons",
-"text": "مِرْوَحَة"
+"text": "مِرْوَحَة",
+"sec": "seasons"
 },
 {
 "id": "i_flower",
@@ -722,7 +798,8 @@
 "i_flower"
 ],
 "section": "seasons",
-"text": "وَرْدَة"
+"text": "وَرْدَة",
+"sec": "seasons"
 },
 {
 "id": "i_leaf",
@@ -730,7 +807,8 @@
 "i_leaf"
 ],
 "section": "seasons",
-"text": "وَرَقَة شَجَر"
+"text": "وَرَقَة شَجَر",
+"sec": "seasons"
 },
 {
 "id": "i_butterfly",
@@ -738,7 +816,8 @@
 "i_butterfly"
 ],
 "section": "seasons",
-"text": "فَرَاشَة"
+"text": "فَرَاشَة",
+"sec": "seasons"
 },
 {
 "id": "i_raincloud",
@@ -746,7 +825,8 @@
 "i_raincloud"
 ],
 "section": "seasons",
-"text": "سَحَابَة مَطَر"
+"text": "سَحَابَة مَطَر",
+"sec": "seasons"
 },
 {
 "id": "i_jacket",
@@ -754,7 +834,8 @@
 "i_jacket"
 ],
 "section": "seasons",
-"text": "سُتْرَة"
+"text": "سُتْرَة",
+"sec": "seasons"
 },
 {
 "id": "i_watermelon",
@@ -762,7 +843,8 @@
 "i_watermelon"
 ],
 "section": "seasons",
-"text": "بَطِّيخ"
+"text": "بَطِّيخ",
+"sec": "seasons"
 },
 {
 "id": "i_beanie",
@@ -771,7 +853,8 @@
 "cl_beanie"
 ],
 "section": "seasons",
-"text": "قُبَّعَة صُوفِيَّة"
+"text": "قُبَّعَة صُوفِيَّة",
+"sec": "seasons"
 },
 {
 "id": "i_bigsun",
@@ -779,7 +862,8 @@
 "i_bigsun"
 ],
 "section": "seasons",
-"text": "الشَّمْس"
+"text": "الشَّمْس",
+"sec": "seasons"
 },
 {
 "id": "i_icecream",
@@ -787,7 +871,8 @@
 "i_icecream"
 ],
 "section": "seasons",
-"text": "آيْسْ كْرِيم"
+"text": "آيْسْ كْرِيم",
+"sec": "seasons"
 },
 {
 "id": "i_flipflops",
@@ -795,7 +880,8 @@
 "i_flipflops"
 ],
 "section": "seasons",
-"text": "شِبْشِب"
+"text": "شِبْشِب",
+"sec": "seasons"
 },
 {
 "id": "i_pumpkin",
@@ -803,7 +889,8 @@
 "i_pumpkin"
 ],
 "section": "seasons",
-"text": "قَرْع"
+"text": "قَرْع",
+"sec": "seasons"
 },
 {
 "id": "i_snowman",
@@ -811,7 +898,8 @@
 "i_snowman"
 ],
 "section": "seasons",
-"text": "رَجُل الثَّلْج"
+"text": "رَجُل الثَّلْج",
+"sec": "seasons"
 },
 {
 "id": "i_sprout",
@@ -819,7 +907,8 @@
 "i_sprout"
 ],
 "section": "seasons",
-"text": "نَبْتَة"
+"text": "نَبْتَة",
+"sec": "seasons"
 },
 {
 "id": "i_sunglasses",
@@ -827,7 +916,8 @@
 "i_sunglasses"
 ],
 "section": "seasons",
-"text": "نَظَّارَة شَمْس"
+"text": "نَظَّارَة شَمْس",
+"sec": "seasons"
 },
 {
 "id": "i_umbrella",
@@ -835,7 +925,8 @@
 "i_umbrella"
 ],
 "section": "seasons",
-"text": "مِظَلَّة"
+"text": "مِظَلَّة",
+"sec": "seasons"
 },
 {
 "id": "i_shorts",
@@ -844,7 +935,8 @@
 "cl_shorts"
 ],
 "section": "seasons",
-"text": "سِرْوَال قَصِير"
+"text": "سِرْوَال قَصِير",
+"sec": "seasons"
 },
 {
 "id": "i_scarfO",
@@ -853,1263 +945,1421 @@
 "cl_scarf"
 ],
 "section": "seasons",
-"text": "وِشَاح"
+"text": "وِشَاح",
+"sec": "seasons"
 },
 {
 "id": "cl_coat",
 "ids": [
 "cl_coat"
 ],
-"section": "clothes",
-"text": "مِعْطَف"
+"section": "seasons",
+"text": "مِعْطَف",
+"sec": "clothes"
 },
 {
 "id": "cl_coat_acc",
 "ids": [
 "cl_coat_acc"
 ],
-"section": "clothes",
-"text": "الْمِعْطَفَ"
+"section": "seasons",
+"text": "الْمِعْطَفَ",
+"sec": "clothes"
 },
 {
 "id": "cl_scarf_acc",
 "ids": [
 "cl_scarf_acc"
 ],
-"section": "clothes",
-"text": "الْوِشَاحَ"
+"section": "seasons",
+"text": "الْوِشَاحَ",
+"sec": "clothes"
 },
 {
 "id": "cl_beanie_acc",
 "ids": [
 "cl_beanie_acc"
 ],
-"section": "clothes",
-"text": "الْقُبَّعَةَ الصُّوفِيَّةَ"
+"section": "seasons",
+"text": "الْقُبَّعَةَ الصُّوفِيَّةَ",
+"sec": "clothes"
 },
 {
 "id": "cl_gloves",
 "ids": [
 "cl_gloves"
 ],
-"section": "clothes",
-"text": "قُفَّازَات"
+"section": "seasons",
+"text": "قُفَّازَات",
+"sec": "clothes"
 },
 {
 "id": "cl_gloves_acc",
 "ids": [
 "cl_gloves_acc"
 ],
-"section": "clothes",
-"text": "الْقُفَّازَاتَ"
+"section": "seasons",
+"text": "الْقُفَّازَاتَ",
+"sec": "clothes"
 },
 {
 "id": "cl_boots",
 "ids": [
 "cl_boots"
 ],
-"section": "clothes",
-"text": "حِذَاء طَوِيل"
+"section": "seasons",
+"text": "حِذَاء طَوِيل",
+"sec": "clothes"
 },
 {
 "id": "cl_boots_acc",
 "ids": [
 "cl_boots_acc"
 ],
-"section": "clothes",
-"text": "الْحِذَاءَ الطَّوِيلَ"
+"section": "seasons",
+"text": "الْحِذَاءَ الطَّوِيلَ",
+"sec": "clothes"
 },
 {
 "id": "cl_tshirt",
 "ids": [
 "cl_tshirt"
 ],
-"section": "clothes",
-"text": "قَمِيص"
+"section": "seasons",
+"text": "قَمِيص",
+"sec": "clothes"
 },
 {
 "id": "cl_tshirt_acc",
 "ids": [
 "cl_tshirt_acc"
 ],
-"section": "clothes",
-"text": "الْقَمِيصَ"
+"section": "seasons",
+"text": "الْقَمِيصَ",
+"sec": "clothes"
 },
 {
 "id": "cl_shorts_acc",
 "ids": [
 "cl_shorts_acc"
 ],
-"section": "clothes",
-"text": "السِّرْوَالَ الْقَصِيرَ"
+"section": "seasons",
+"text": "السِّرْوَالَ الْقَصِيرَ",
+"sec": "clothes"
 },
 {
 "id": "cl_sandals",
 "ids": [
 "cl_sandals"
 ],
-"section": "clothes",
-"text": "صَنْدَل"
+"section": "seasons",
+"text": "صَنْدَل",
+"sec": "clothes"
 },
 {
 "id": "cl_sandals_acc",
 "ids": [
 "cl_sandals_acc"
 ],
-"section": "clothes",
-"text": "الصَّنْدَلَ"
+"section": "seasons",
+"text": "الصَّنْدَلَ",
+"sec": "clothes"
 },
 {
 "id": "cl_sunglasses",
 "ids": [
 "cl_sunglasses"
 ],
-"section": "clothes",
-"text": "نَظَّارَة شَمْسِيَّة"
+"section": "seasons",
+"text": "نَظَّارَة شَمْسِيَّة",
+"sec": "clothes"
 },
 {
 "id": "cl_sunglasses_acc",
 "ids": [
 "cl_sunglasses_acc"
 ],
-"section": "clothes",
-"text": "النَّظَّارَةَ الشَّمْسِيَّةَ"
+"section": "seasons",
+"text": "النَّظَّارَةَ الشَّمْسِيَّةَ",
+"sec": "clothes"
 },
 {
 "id": "cl_sunhat",
 "ids": [
 "cl_sunhat"
 ],
-"section": "clothes",
-"text": "قُبَّعَة مِنَ الشَّمْسِ"
+"section": "seasons",
+"text": "قُبَّعَة مِنَ الشَّمْسِ",
+"sec": "clothes"
 },
 {
 "id": "cl_sunhat_acc",
 "ids": [
 "cl_sunhat_acc"
 ],
-"section": "clothes",
-"text": "الْقُبَّعَةَ مِنَ الشَّمْسِ"
+"section": "seasons",
+"text": "الْقُبَّعَةَ مِنَ الشَّمْسِ",
+"sec": "clothes"
 },
 {
 "id": "cl_lightjacket",
 "ids": [
 "cl_lightjacket"
 ],
-"section": "clothes",
-"text": "سُتْرَة خَفِيفَة"
+"section": "seasons",
+"text": "سُتْرَة خَفِيفَة",
+"sec": "clothes"
 },
 {
 "id": "cl_lightjacket_acc",
 "ids": [
 "cl_lightjacket_acc"
 ],
-"section": "clothes",
-"text": "السُّتْرَةَ الْخَفِيفَةَ"
+"section": "seasons",
+"text": "السُّتْرَةَ الْخَفِيفَةَ",
+"sec": "clothes"
 },
 {
 "id": "cl_longshirt",
 "ids": [
 "cl_longshirt"
 ],
-"section": "clothes",
-"text": "قَمِيص طَوِيل الْأَكْمَام"
+"section": "seasons",
+"text": "قَمِيص طَوِيل الْأَكْمَام",
+"sec": "clothes"
 },
 {
 "id": "cl_longshirt_acc",
 "ids": [
 "cl_longshirt_acc"
 ],
-"section": "clothes",
-"text": "الْقَمِيصَ طَوِيلَ الْأَكْمَامِ"
+"section": "seasons",
+"text": "الْقَمِيصَ طَوِيلَ الْأَكْمَامِ",
+"sec": "clothes"
 },
 {
 "id": "cl_dress",
 "ids": [
 "cl_dress"
 ],
-"section": "clothes",
-"text": "فُسْتَان خَفِيف"
+"section": "seasons",
+"text": "فُسْتَان خَفِيف",
+"sec": "clothes"
 },
 {
 "id": "cl_dress_acc",
 "ids": [
 "cl_dress_acc"
 ],
-"section": "clothes",
-"text": "الْفُسْتَانَ الْخَفِيفَ"
+"section": "seasons",
+"text": "الْفُسْتَانَ الْخَفِيفَ",
+"sec": "clothes"
 },
 {
 "id": "cl_sweater",
 "ids": [
 "cl_sweater"
 ],
-"section": "clothes",
-"text": "كَنْزَة"
+"section": "seasons",
+"text": "كَنْزَة",
+"sec": "clothes"
 },
 {
 "id": "cl_sweater_acc",
 "ids": [
 "cl_sweater_acc"
 ],
-"section": "clothes",
-"text": "الْكَنْزَةَ"
+"section": "seasons",
+"text": "الْكَنْزَةَ",
+"sec": "clothes"
 },
 {
 "id": "cl_lightcoat",
 "ids": [
 "cl_lightcoat"
 ],
-"section": "clothes",
-"text": "مِعْطَف خَفِيف"
+"section": "seasons",
+"text": "مِعْطَف خَفِيف",
+"sec": "clothes"
 },
 {
 "id": "cl_lightcoat_acc",
 "ids": [
 "cl_lightcoat_acc"
 ],
-"section": "clothes",
-"text": "الْمِعْطَفَ الْخَفِيفَ"
+"section": "seasons",
+"text": "الْمِعْطَفَ الْخَفِيفَ",
+"sec": "clothes"
 },
 {
 "id": "cl_w_cold",
 "ids": [
 "cl_w_cold"
 ],
-"section": "clothes",
-"text": "الْبَارِد"
+"section": "seasons",
+"text": "الْبَارِد",
+"sec": "clothes"
 },
 {
 "id": "cl_w_hot",
 "ids": [
 "cl_w_hot"
 ],
-"section": "clothes",
-"text": "الْحَارّ"
+"section": "seasons",
+"text": "الْحَارّ",
+"sec": "clothes"
 },
 {
 "id": "cl_w_mild",
 "ids": [
 "cl_w_mild"
 ],
-"section": "clothes",
-"text": "الْمُعْتَدِل"
+"section": "seasons",
+"text": "الْمُعْتَدِل",
+"sec": "clothes"
 },
 {
 "id": "cl_q_which",
 "ids": [
 "cl_q_which"
 ],
-"section": "clothes",
-"text": "لِأَيِّ فَصْلٍ نَلْبَسُ هَذَا؟"
+"section": "seasons",
+"text": "لِأَيِّ فَصْلٍ نَلْبَسُ هَذَا؟",
+"sec": "clothes"
 },
 {
 "id": "cl_q_odd",
 "ids": [
 "cl_q_odd"
 ],
-"section": "clothes",
-"text": "مَنِ الْمُخْتَلِفُ؟"
+"section": "seasons",
+"text": "مَنِ الْمُخْتَلِفُ؟",
+"sec": "clothes"
 },
 {
 "id": "cl_q_odd_sub",
 "ids": [
 "cl_q_odd_sub"
 ],
-"section": "clothes",
-"text": "اِخْتَرِ اللِّبَاسَ الَّذِي لَا يُنَاسِبُ الْبَاقِيَ."
+"section": "seasons",
+"text": "اِخْتَرِ اللِّبَاسَ الَّذِي لَا يُنَاسِبُ الْبَاقِيَ.",
+"sec": "clothes"
 },
 {
 "id": "cl_q_match",
 "ids": [
 "cl_q_match"
 ],
-"section": "clothes",
-"text": "وَصِّلْ كُلَّ لِبَاسٍ بِفَصْلِهِ."
+"section": "seasons",
+"text": "وَصِّلْ كُلَّ لِبَاسٍ بِفَصْلِهِ.",
+"sec": "clothes"
 },
 {
 "id": "cl_q_count",
 "ids": [
 "cl_q_count"
 ],
-"section": "clothes",
-"text": "كَمْ لِبَاسًا يُنَاسِبُ فَصْلَ"
+"section": "seasons",
+"text": "كَمْ لِبَاسًا يُنَاسِبُ فَصْلَ",
+"sec": "clothes"
 },
 {
 "id": "cl_q_better",
 "ids": [
 "cl_q_better"
 ],
-"section": "clothes",
-"text": "أَيُّ اللِّبَاسَيْنِ أَنْسَبُ"
+"section": "seasons",
+"text": "أَيُّ اللِّبَاسَيْنِ أَنْسَبُ",
+"sec": "clothes"
 },
 {
 "id": "cl_q_weather",
 "ids": [
 "cl_q_weather"
 ],
-"section": "clothes",
-"text": "مَاذَا نَلْبَسُ فِي هَذَا الْجَوِّ؟"
+"section": "seasons",
+"text": "مَاذَا نَلْبَسُ فِي هَذَا الْجَوِّ؟",
+"sec": "clothes"
 },
 {
 "id": "cal_day_1",
 "ids": [
 "cal_day_1"
 ],
-"section": "calendar",
-"text": "الْأَحَد"
+"section": "times",
+"text": "الْأَحَد",
+"sec": "calendar"
 },
 {
 "id": "cal_day_2",
 "ids": [
 "cal_day_2"
 ],
-"section": "calendar",
-"text": "الِاثْنَيْن"
+"section": "times",
+"text": "الِاثْنَيْن",
+"sec": "calendar"
 },
 {
 "id": "cal_day_3",
 "ids": [
 "cal_day_3"
 ],
-"section": "calendar",
-"text": "الثُّلَاثَاء"
+"section": "times",
+"text": "الثُّلَاثَاء",
+"sec": "calendar"
 },
 {
 "id": "cal_day_4",
 "ids": [
 "cal_day_4"
 ],
-"section": "calendar",
-"text": "الْأَرْبِعَاء"
+"section": "times",
+"text": "الْأَرْبِعَاء",
+"sec": "calendar"
 },
 {
 "id": "cal_day_5",
 "ids": [
 "cal_day_5"
 ],
-"section": "calendar",
-"text": "الْخَمِيس"
+"section": "times",
+"text": "الْخَمِيس",
+"sec": "calendar"
 },
 {
 "id": "cal_day_6",
 "ids": [
 "cal_day_6"
 ],
-"section": "calendar",
-"text": "الْجُمُعَة"
+"section": "times",
+"text": "الْجُمُعَة",
+"sec": "calendar"
 },
 {
 "id": "cal_day_7",
 "ids": [
 "cal_day_7"
 ],
-"section": "calendar",
-"text": "السَّبْت"
+"section": "times",
+"text": "السَّبْت",
+"sec": "calendar"
 },
 {
 "id": "cal_h_1",
 "ids": [
 "cal_h_1"
 ],
-"section": "calendar",
-"text": "مُحَرَّم"
+"section": "times",
+"text": "مُحَرَّم",
+"sec": "calendar"
 },
 {
 "id": "cal_h_2",
 "ids": [
 "cal_h_2"
 ],
-"section": "calendar",
-"text": "صَفَر"
+"section": "times",
+"text": "صَفَر",
+"sec": "calendar"
 },
 {
 "id": "cal_h_3",
 "ids": [
 "cal_h_3"
 ],
-"section": "calendar",
-"text": "رَبِيع الْأَوَّل"
+"section": "times",
+"text": "رَبِيع الْأَوَّل",
+"sec": "calendar"
 },
 {
 "id": "cal_h_4",
 "ids": [
 "cal_h_4"
 ],
-"section": "calendar",
-"text": "رَبِيع الْآخِر"
+"section": "times",
+"text": "رَبِيع الْآخِر",
+"sec": "calendar"
 },
 {
 "id": "cal_h_5",
 "ids": [
 "cal_h_5"
 ],
-"section": "calendar",
-"text": "جُمَادَى الْأُولَى"
+"section": "times",
+"text": "جُمَادَى الْأُولَى",
+"sec": "calendar"
 },
 {
 "id": "cal_h_6",
 "ids": [
 "cal_h_6"
 ],
-"section": "calendar",
-"text": "جُمَادَى الْآخِرَة"
+"section": "times",
+"text": "جُمَادَى الْآخِرَة",
+"sec": "calendar"
 },
 {
 "id": "cal_h_7",
 "ids": [
 "cal_h_7"
 ],
-"section": "calendar",
-"text": "رَجَب"
+"section": "times",
+"text": "رَجَب",
+"sec": "calendar"
 },
 {
 "id": "cal_h_8",
 "ids": [
 "cal_h_8"
 ],
-"section": "calendar",
-"text": "شَعْبَان"
+"section": "times",
+"text": "شَعْبَان",
+"sec": "calendar"
 },
 {
 "id": "cal_h_9",
 "ids": [
 "cal_h_9"
 ],
-"section": "calendar",
-"text": "رَمَضَان"
+"section": "times",
+"text": "رَمَضَان",
+"sec": "calendar"
 },
 {
 "id": "cal_h_10",
 "ids": [
 "cal_h_10"
 ],
-"section": "calendar",
-"text": "شَوَّال"
+"section": "times",
+"text": "شَوَّال",
+"sec": "calendar"
 },
 {
 "id": "cal_h_11",
 "ids": [
 "cal_h_11"
 ],
-"section": "calendar",
-"text": "ذُو الْقَعْدَة"
+"section": "times",
+"text": "ذُو الْقَعْدَة",
+"sec": "calendar"
 },
 {
 "id": "cal_h_12",
 "ids": [
 "cal_h_12"
 ],
-"section": "calendar",
-"text": "ذُو الْحَجَّة"
+"section": "times",
+"text": "ذُو الْحَجَّة",
+"sec": "calendar"
 },
 {
 "id": "cal_g_1",
 "ids": [
 "cal_g_1"
 ],
-"section": "calendar",
-"text": "يَنَايِر"
+"section": "times",
+"text": "يَنَايِر",
+"sec": "calendar"
 },
 {
 "id": "cal_g_2",
 "ids": [
 "cal_g_2"
 ],
-"section": "calendar",
-"text": "فِبْرَايِر"
+"section": "times",
+"text": "فِبْرَايِر",
+"sec": "calendar"
 },
 {
 "id": "cal_g_3",
 "ids": [
 "cal_g_3"
 ],
-"section": "calendar",
-"text": "مَارِس"
+"section": "times",
+"text": "مَارِس",
+"sec": "calendar"
 },
 {
 "id": "cal_g_4",
 "ids": [
 "cal_g_4"
 ],
-"section": "calendar",
-"text": "أَبْرِيل"
+"section": "times",
+"text": "أَبْرِيل",
+"sec": "calendar"
 },
 {
 "id": "cal_g_5",
 "ids": [
 "cal_g_5"
 ],
-"section": "calendar",
-"text": "مَايُو"
+"section": "times",
+"text": "مَايُو",
+"sec": "calendar"
 },
 {
 "id": "cal_g_6",
 "ids": [
 "cal_g_6"
 ],
-"section": "calendar",
-"text": "يُونْيُو"
+"section": "times",
+"text": "يُونْيُو",
+"sec": "calendar"
 },
 {
 "id": "cal_g_7",
 "ids": [
 "cal_g_7"
 ],
-"section": "calendar",
-"text": "يُولْيُو"
+"section": "times",
+"text": "يُولْيُو",
+"sec": "calendar"
 },
 {
 "id": "cal_g_8",
 "ids": [
 "cal_g_8"
 ],
-"section": "calendar",
-"text": "أَغُسْطُس"
+"section": "times",
+"text": "أَغُسْطُس",
+"sec": "calendar"
 },
 {
 "id": "cal_g_9",
 "ids": [
 "cal_g_9"
 ],
-"section": "calendar",
-"text": "سِبْتَمْبِر"
+"section": "times",
+"text": "سِبْتَمْبِر",
+"sec": "calendar"
 },
 {
 "id": "cal_g_10",
 "ids": [
 "cal_g_10"
 ],
-"section": "calendar",
-"text": "أُكْتُوبِر"
+"section": "times",
+"text": "أُكْتُوبِر",
+"sec": "calendar"
 },
 {
 "id": "cal_g_11",
 "ids": [
 "cal_g_11"
 ],
-"section": "calendar",
-"text": "نُوفَمْبِر"
+"section": "times",
+"text": "نُوفَمْبِر",
+"sec": "calendar"
 },
 {
 "id": "cal_g_12",
 "ids": [
 "cal_g_12"
 ],
-"section": "calendar",
-"text": "دِيسَمْبِر"
+"section": "times",
+"text": "دِيسَمْبِر",
+"sec": "calendar"
 },
 {
 "id": "cal_ord_1",
 "ids": [
 "cal_ord_1"
 ],
-"section": "calendar",
-"text": "الْأَوَّل"
+"section": "times",
+"text": "الْأَوَّل",
+"sec": "calendar"
 },
 {
 "id": "cal_ord_2",
 "ids": [
 "cal_ord_2"
 ],
-"section": "calendar",
-"text": "الثَّانِي"
+"section": "times",
+"text": "الثَّانِي",
+"sec": "calendar"
 },
 {
 "id": "cal_ord_3",
 "ids": [
 "cal_ord_3"
 ],
-"section": "calendar",
-"text": "الثَّالِث"
+"section": "times",
+"text": "الثَّالِث",
+"sec": "calendar"
 },
 {
 "id": "cal_ord_4",
 "ids": [
 "cal_ord_4"
 ],
-"section": "calendar",
-"text": "الرَّابِع"
+"section": "times",
+"text": "الرَّابِع",
+"sec": "calendar"
 },
 {
 "id": "cal_ord_5",
 "ids": [
 "cal_ord_5"
 ],
-"section": "calendar",
-"text": "الْخَامِس"
+"section": "times",
+"text": "الْخَامِس",
+"sec": "calendar"
 },
 {
 "id": "cal_ord_6",
 "ids": [
 "cal_ord_6"
 ],
-"section": "calendar",
-"text": "السَّادِس"
+"section": "times",
+"text": "السَّادِس",
+"sec": "calendar"
 },
 {
 "id": "cal_ord_7",
 "ids": [
 "cal_ord_7"
 ],
-"section": "calendar",
-"text": "السَّابِع"
+"section": "times",
+"text": "السَّابِع",
+"sec": "calendar"
 },
 {
 "id": "cal_ord_8",
 "ids": [
 "cal_ord_8"
 ],
-"section": "calendar",
-"text": "الثَّامِن"
+"section": "times",
+"text": "الثَّامِن",
+"sec": "calendar"
 },
 {
 "id": "cal_ord_9",
 "ids": [
 "cal_ord_9"
 ],
-"section": "calendar",
-"text": "التَّاسِع"
+"section": "times",
+"text": "التَّاسِع",
+"sec": "calendar"
 },
 {
 "id": "cal_ord_10",
 "ids": [
 "cal_ord_10"
 ],
-"section": "calendar",
-"text": "الْعَاشِر"
+"section": "times",
+"text": "الْعَاشِر",
+"sec": "calendar"
 },
 {
 "id": "cal_ord_11",
 "ids": [
 "cal_ord_11"
 ],
-"section": "calendar",
-"text": "الْحَادِي عَشَرَ"
+"section": "times",
+"text": "الْحَادِي عَشَرَ",
+"sec": "calendar"
 },
 {
 "id": "cal_ord_12",
 "ids": [
 "cal_ord_12"
 ],
-"section": "calendar",
-"text": "الثَّانِي عَشَرَ"
+"section": "times",
+"text": "الثَّانِي عَشَرَ",
+"sec": "calendar"
 },
 {
 "id": "cal_q_after",
 "ids": [
 "cal_q_after"
 ],
-"section": "calendar",
-"text": "مَاذَا يَأْتِي بَعْدَ"
+"section": "times",
+"text": "مَاذَا يَأْتِي بَعْدَ",
+"sec": "calendar"
 },
 {
 "id": "cal_q_before",
 "ids": [
 "cal_q_before"
 ],
-"section": "calendar",
-"text": "مَاذَا يَأْتِي قَبْلَ"
+"section": "times",
+"text": "مَاذَا يَأْتِي قَبْلَ",
+"sec": "calendar"
 },
 {
 "id": "cal_q_days_off",
 "ids": [
 "cal_q_days_off"
 ],
-"section": "calendar",
-"text": "كَمْ يَوْمَ عُطْلَةٍ فِي الْأُسْبُوعِ؟"
+"section": "times",
+"text": "كَمْ يَوْمَ عُطْلَةٍ فِي الْأُسْبُوعِ؟",
+"sec": "calendar"
 },
 {
 "id": "cal_q_days_school",
 "ids": [
 "cal_q_days_school"
 ],
-"section": "calendar",
-"text": "كَمْ يَوْمَ دِرَاسَةٍ فِي الْأُسْبُوعِ؟"
+"section": "times",
+"text": "كَمْ يَوْمَ دِرَاسَةٍ فِي الْأُسْبُوعِ؟",
+"sec": "calendar"
 },
 {
 "id": "cal_q_days_week",
 "ids": [
 "cal_q_days_week"
 ],
-"section": "calendar",
-"text": "كَمْ يَوْمًا فِي الْأُسْبُوعِ؟"
+"section": "times",
+"text": "كَمْ يَوْمًا فِي الْأُسْبُوعِ؟",
+"sec": "calendar"
 },
 {
 "id": "cal_q_halfyear",
 "ids": [
 "cal_q_halfyear"
 ],
-"section": "calendar",
-"text": "نِصْفُ السَّنَةِ كَمْ شَهْرًا؟"
+"section": "times",
+"text": "نِصْفُ السَّنَةِ كَمْ شَهْرًا؟",
+"sec": "calendar"
 },
 {
 "id": "cal_q_matchmap_a",
 "ids": [
 "cal_q_matchmap_a"
 ],
-"section": "calendar",
-"text": "هَذِهِ السَّنَةُ يَبْدَأُ شَهْرُ"
+"section": "times",
+"text": "هَذِهِ السَّنَةُ يَبْدَأُ شَهْرُ",
+"sec": "calendar"
 },
 {
 "id": "cal_q_matchmap_b",
 "ids": [
 "cal_q_matchmap_b"
 ],
-"section": "calendar",
-"text": "فِي شَهْرِ"
+"section": "times",
+"text": "فِي شَهْرِ",
+"sec": "calendar"
 },
 {
 "id": "cal_q_missing",
 "ids": [
 "cal_q_missing"
 ],
-"section": "calendar",
-"text": "الْيَوْمُ الْمَفْقُود"
+"section": "times",
+"text": "الْيَوْمُ الْمَفْقُود",
+"sec": "calendar"
 },
 {
 "id": "cal_q_months_year",
 "ids": [
 "cal_q_months_year"
 ],
-"section": "calendar",
-"text": "كَمْ شَهْرًا فِي السَّنَةِ؟"
+"section": "times",
+"text": "كَمْ شَهْرًا فِي السَّنَةِ؟",
+"sec": "calendar"
 },
 {
 "id": "cal_q_notweekend",
 "ids": [
 "cal_q_notweekend"
 ],
-"section": "calendar",
-"text": "أَيُّ يَوْمٍ لَيْسَ مِنَ الْعُطْلَةِ؟"
+"section": "times",
+"text": "أَيُّ يَوْمٍ لَيْسَ مِنَ الْعُطْلَةِ؟",
+"sec": "calendar"
 },
 {
 "id": "cal_q_order",
 "ids": [
 "cal_q_order"
 ],
-"section": "calendar",
-"text": "رَتِّبْ بِالتَّرْتِيبِ"
+"section": "times",
+"text": "رَتِّبْ بِالتَّرْتِيبِ",
+"sec": "calendar"
 },
 {
 "id": "cal_q_ordnum",
 "ids": [
 "cal_q_ordnum"
 ],
-"section": "calendar",
-"text": "كَمْ فِي التَّرْتِيبِ؟"
+"section": "times",
+"text": "كَمْ فِي التَّرْتِيبِ؟",
+"sec": "calendar"
 },
 {
 "id": "cal_q_tf_a",
 "ids": [
 "cal_q_tf_a"
 ],
-"section": "calendar",
-"text": "بَعْدَ"
+"section": "times",
+"text": "بَعْدَ",
+"sec": "calendar"
 },
 {
 "id": "cal_q_tf_b",
 "ids": [
 "cal_q_tf_b"
 ],
-"section": "calendar",
-"text": "يَأْتِي"
+"section": "times",
+"text": "يَأْتِي",
+"sec": "calendar"
 },
 {
 "id": "cal_q_weekend",
 "ids": [
 "cal_q_weekend"
 ],
-"section": "calendar",
-"text": "أَيُّ يَوْمٍ مِنَ الْعُطْلَةِ؟"
+"section": "times",
+"text": "أَيُّ يَوْمٍ مِنَ الْعُطْلَةِ؟",
+"sec": "calendar"
 },
 {
 "id": "cal_q_whichmonth",
 "ids": [
 "cal_q_whichmonth"
 ],
-"section": "calendar",
-"text": "أَيُّ شَهْرٍ هَذَا؟"
+"section": "times",
+"text": "أَيُّ شَهْرٍ هَذَا؟",
+"sec": "calendar"
 },
 {
 "id": "sn_sight",
 "ids": [
 "sn_sight"
 ],
-"section": "senses",
-"text": "الْبَصَر"
+"section": "body",
+"text": "الْبَصَر",
+"sec": "senses"
 },
 {
 "id": "sn_sight_g",
 "ids": [
 "sn_sight_g"
 ],
-"section": "senses",
-"text": "الْبَصَرِ"
+"section": "body",
+"text": "الْبَصَرِ",
+"sec": "senses"
 },
 {
 "id": "sn_hearing",
 "ids": [
 "sn_hearing"
 ],
-"section": "senses",
-"text": "السَّمْع"
+"section": "body",
+"text": "السَّمْع",
+"sec": "senses"
 },
 {
 "id": "sn_hearing_g",
 "ids": [
 "sn_hearing_g"
 ],
-"section": "senses",
-"text": "السَّمْعِ"
+"section": "body",
+"text": "السَّمْعِ",
+"sec": "senses"
 },
 {
 "id": "sn_smell",
 "ids": [
 "sn_smell"
 ],
-"section": "senses",
-"text": "الشَّمّ"
+"section": "body",
+"text": "الشَّمّ",
+"sec": "senses"
 },
 {
 "id": "sn_smell_g",
 "ids": [
 "sn_smell_g"
 ],
-"section": "senses",
-"text": "الشَّمِّ"
+"section": "body",
+"text": "الشَّمِّ",
+"sec": "senses"
 },
 {
 "id": "sn_taste",
 "ids": [
 "sn_taste"
 ],
-"section": "senses",
-"text": "التَّذَوُّق"
+"section": "body",
+"text": "التَّذَوُّق",
+"sec": "senses"
 },
 {
 "id": "sn_taste_g",
 "ids": [
 "sn_taste_g"
 ],
-"section": "senses",
-"text": "التَّذَوُّقِ"
+"section": "body",
+"text": "التَّذَوُّقِ",
+"sec": "senses"
 },
 {
 "id": "sn_touch",
 "ids": [
 "sn_touch"
 ],
-"section": "senses",
-"text": "اللَّمْس"
+"section": "body",
+"text": "اللَّمْس",
+"sec": "senses"
 },
 {
 "id": "sn_touch_g",
 "ids": [
 "sn_touch_g"
 ],
-"section": "senses",
-"text": "اللَّمْسِ"
+"section": "body",
+"text": "اللَّمْسِ",
+"sec": "senses"
 },
 {
 "id": "sn_tongue",
 "ids": [
 "sn_tongue"
 ],
-"section": "senses",
-"text": "اللِّسَان"
+"section": "body",
+"text": "اللِّسَان",
+"sec": "senses"
 },
 {
 "id": "sn_v_see",
 "ids": [
 "sn_v_see"
 ],
-"section": "senses",
-"text": "نَرَى"
+"section": "body",
+"text": "نَرَى",
+"sec": "senses"
 },
 {
 "id": "sn_v_hear",
 "ids": [
 "sn_v_hear"
 ],
-"section": "senses",
-"text": "نَسْمَع"
+"section": "body",
+"text": "نَسْمَع",
+"sec": "senses"
 },
 {
 "id": "sn_v_smell",
 "ids": [
 "sn_v_smell"
 ],
-"section": "senses",
-"text": "نَشُمّ"
+"section": "body",
+"text": "نَشُمّ",
+"sec": "senses"
 },
 {
 "id": "sn_v_taste",
 "ids": [
 "sn_v_taste"
 ],
-"section": "senses",
-"text": "نَتَذَوَّق"
+"section": "body",
+"text": "نَتَذَوَّق",
+"sec": "senses"
 },
 {
 "id": "sn_v_touch",
 "ids": [
 "sn_v_touch"
 ],
-"section": "senses",
-"text": "نَلْمِس"
+"section": "body",
+"text": "نَلْمِس",
+"sec": "senses"
 },
 {
 "id": "sn_p_see",
 "ids": [
 "sn_p_see"
 ],
-"section": "senses",
-"text": "بِأَعْيُنِنَا"
+"section": "body",
+"text": "بِأَعْيُنِنَا",
+"sec": "senses"
 },
 {
 "id": "sn_p_hear",
 "ids": [
 "sn_p_hear"
 ],
-"section": "senses",
-"text": "بِآذَانِنَا"
+"section": "body",
+"text": "بِآذَانِنَا",
+"sec": "senses"
 },
 {
 "id": "sn_p_smell",
 "ids": [
 "sn_p_smell"
 ],
-"section": "senses",
-"text": "بِأَنْفِنَا"
+"section": "body",
+"text": "بِأَنْفِنَا",
+"sec": "senses"
 },
 {
 "id": "sn_p_taste",
 "ids": [
 "sn_p_taste"
 ],
-"section": "senses",
-"text": "بِلِسَانِنَا"
+"section": "body",
+"text": "بِلِسَانِنَا",
+"sec": "senses"
 },
 {
 "id": "sn_p_touch",
 "ids": [
 "sn_p_touch"
 ],
-"section": "senses",
-"text": "بِأَيْدِينَا"
+"section": "body",
+"text": "بِأَيْدِينَا",
+"sec": "senses"
 },
 {
 "id": "sn_w_azan",
 "ids": [
 "sn_w_azan"
 ],
-"section": "senses",
-"text": "الْأَذَان"
+"section": "body",
+"text": "الْأَذَان",
+"sec": "senses"
 },
 {
 "id": "sn_w_ball",
 "ids": [
 "sn_w_ball"
 ],
-"section": "senses",
-"text": "الْكُرَة"
+"section": "body",
+"text": "الْكُرَة",
+"sec": "senses"
 },
 {
 "id": "sn_w_bird",
 "ids": [
 "sn_w_bird"
 ],
-"section": "senses",
-"text": "صَوْت الْعُصْفُور"
+"section": "body",
+"text": "صَوْت الْعُصْفُور",
+"sec": "senses"
 },
 {
 "id": "sn_w_bread",
 "ids": [
 "sn_w_bread"
 ],
-"section": "senses",
-"text": "الْخُبْز"
+"section": "body",
+"text": "الْخُبْز",
+"sec": "senses"
 },
 {
 "id": "sn_w_breadsmell",
 "ids": [
 "sn_w_breadsmell"
 ],
-"section": "senses",
-"text": "رَائِحَة الْخُبْز"
+"section": "body",
+"text": "رَائِحَة الْخُبْز",
+"sec": "senses"
 },
 {
 "id": "sn_w_bukhoor",
 "ids": [
 "sn_w_bukhoor"
 ],
-"section": "senses",
-"text": "الْبُخُور"
+"section": "body",
+"text": "الْبُخُور",
+"sec": "senses"
 },
 {
 "id": "sn_w_cotton",
 "ids": [
 "sn_w_cotton"
 ],
-"section": "senses",
-"text": "الْقُطْن"
+"section": "body",
+"text": "الْقُطْن",
+"sec": "senses"
 },
 {
 "id": "sn_w_honey",
 "ids": [
 "sn_w_honey"
 ],
-"section": "senses",
-"text": "الْعَسَل"
+"section": "body",
+"text": "الْعَسَل",
+"sec": "senses"
 },
 {
 "id": "sn_w_lemon",
 "ids": [
 "sn_w_lemon"
 ],
-"section": "senses",
-"text": "اللَّيْمُون"
+"section": "body",
+"text": "اللَّيْمُون",
+"sec": "senses"
 },
 {
 "id": "sn_w_perfume",
 "ids": [
 "sn_w_perfume"
 ],
-"section": "senses",
-"text": "الْعِطْر"
+"section": "body",
+"text": "الْعِطْر",
+"sec": "senses"
 },
 {
 "id": "sn_w_pic",
 "ids": [
 "sn_w_pic"
 ],
-"section": "senses",
-"text": "الصُّورَة"
+"section": "body",
+"text": "الصُّورَة",
+"sec": "senses"
 },
 {
 "id": "sn_w_rosesmell",
 "ids": [
 "sn_w_rosesmell"
 ],
-"section": "senses",
-"text": "رَائِحَة الْوَرْد"
+"section": "body",
+"text": "رَائِحَة الْوَرْد",
+"sec": "senses"
 },
 {
 "id": "sn_w_sand",
 "ids": [
 "sn_w_sand"
 ],
-"section": "senses",
-"text": "الرَّمْل"
+"section": "body",
+"text": "الرَّمْل",
+"sec": "senses"
 },
 {
 "id": "sn_w_snow",
 "ids": [
 "sn_w_snow"
 ],
-"section": "senses",
-"text": "الثَّلْج"
+"section": "body",
+"text": "الثَّلْج",
+"sec": "senses"
 },
 {
 "id": "sn_w_song",
 "ids": [
 "sn_w_song"
 ],
-"section": "senses",
-"text": "الْأُغْنِيَة"
+"section": "body",
+"text": "الْأُغْنِيَة",
+"sec": "senses"
 },
 {
 "id": "sn_w_tv",
 "ids": [
 "sn_w_tv"
 ],
-"section": "senses",
-"text": "التِّلْفَاز"
+"section": "body",
+"text": "التِّلْفَاز",
+"sec": "senses"
 },
 {
 "id": "sn_q_intro",
 "ids": [
 "sn_q_intro"
 ],
-"section": "senses",
-"text": "اِضْغَطْ عَلَى كُلِّ حَاسَّةٍ."
+"section": "body",
+"text": "اِضْغَطْ عَلَى كُلِّ حَاسَّةٍ.",
+"sec": "senses"
 },
 {
 "id": "sn_q_which",
 "ids": [
 "sn_q_which"
 ],
-"section": "senses",
-"text": "بِمَاذَا؟"
+"section": "body",
+"text": "بِمَاذَا؟",
+"sec": "senses"
 },
 {
 "id": "sn_q_do",
 "ids": [
 "sn_q_do"
 ],
-"section": "senses",
-"text": "مَاذَا نَفْعَلُ؟"
+"section": "body",
+"text": "مَاذَا نَفْعَلُ؟",
+"sec": "senses"
 },
 {
 "id": "sn_q_not",
 "ids": [
 "sn_q_not"
 ],
-"section": "senses",
-"text": "مَا الَّذِي لَا نُدْرِكُهُ بِحَاسَّةِ"
+"section": "body",
+"text": "مَا الَّذِي لَا نُدْرِكُهُ بِحَاسَّةِ",
+"sec": "senses"
 },
 {
 "id": "sn_q_use_a",
 "ids": [
 "sn_q_use_a"
 ],
-"section": "senses",
-"text": "حَاسَّة"
+"section": "body",
+"text": "حَاسَّة",
+"sec": "senses"
 },
 {
 "id": "sn_q_use_b",
 "ids": [
 "sn_q_use_b"
 ],
-"section": "senses",
-"text": "نَسْتَعْمِلُ فِيهَا"
+"section": "body",
+"text": "نَسْتَعْمِلُ فِيهَا",
+"sec": "senses"
 },
 {
 "id": "sn_q_perceive_a",
 "ids": [
 "sn_q_perceive_a"
 ],
-"section": "senses",
-"text": "بِحَاسَّةِ"
+"section": "body",
+"text": "بِحَاسَّةِ",
+"sec": "senses"
 },
 {
 "id": "sn_q_perceive_b",
 "ids": [
 "sn_q_perceive_b"
 ],
-"section": "senses",
-"text": "نُدْرِكُ"
+"section": "body",
+"text": "نُدْرِكُ",
+"sec": "senses"
 },
 {
 "id": "lb_banana",
 "ids": [
 "lb_banana"
 ],
-"section": "letters_words",
-"text": "مَوْز"
+"section": "letters",
+"text": "مَوْز",
+"sec": "letters_words"
 },
 {
 "id": "lb_moon",
 "ids": [
 "lb_moon"
 ],
-"section": "letters_words",
-"text": "قَمَر"
+"section": "letters",
+"text": "قَمَر",
+"sec": "letters_words"
 },
 {
 "id": "lb_elephant",
 "ids": [
 "lb_elephant"
 ],
-"section": "letters_words",
-"text": "فِيل"
+"section": "letters",
+"text": "فِيل",
+"sec": "letters_words"
 },
 {
 "id": "lb_s1",
 "ids": [
 "lb_s1"
 ],
-"section": "letters_words",
-"text": "الشَّمْسُ سَاطِعَةٌ."
+"section": "letters",
+"text": "الشَّمْسُ سَاطِعَةٌ.",
+"sec": "letters_words"
 },
 {
 "id": "lb_s2",
 "ids": [
 "lb_s2"
 ],
-"section": "letters_words",
-"text": "الْقَمَرُ جَمِيلٌ."
+"section": "letters",
+"text": "الْقَمَرُ جَمِيلٌ.",
+"sec": "letters_words"
 },
 {
 "id": "lb_s3",
 "ids": [
 "lb_s3"
 ],
-"section": "letters_words",
-"text": "السَّمَكَةُ تَسْبَحُ."
+"section": "letters",
+"text": "السَّمَكَةُ تَسْبَحُ.",
+"sec": "letters_words"
 },
 {
 "id": "lb_s4",
 "ids": [
 "lb_s4"
 ],
-"section": "letters_words",
-"text": "الْبَطَّةُ تَمْشِي."
+"section": "letters",
+"text": "الْبَطَّةُ تَمْشِي.",
+"sec": "letters_words"
 },
 {
 "id": "lb_s5",
 "ids": [
 "lb_s5"
 ],
-"section": "letters_words",
-"text": "الْأَسَدُ قَوِيٌّ."
+"section": "letters",
+"text": "الْأَسَدُ قَوِيٌّ.",
+"sec": "letters_words"
 },
 {
 "id": "lb_s6",
 "ids": [
 "lb_s6"
 ],
-"section": "letters_words",
-"text": "الْفِيلُ كَبِيرٌ."
+"section": "letters",
+"text": "الْفِيلُ كَبِيرٌ.",
+"sec": "letters_words"
 },
 {
 "id": "lb_s7",
 "ids": [
 "lb_s7"
 ],
-"section": "letters_words",
-"text": "النَّحْلَةُ تَطِيرُ."
+"section": "letters",
+"text": "النَّحْلَةُ تَطِيرُ.",
+"sec": "letters_words"
 },
 {
 "id": "lb_s8",
 "ids": [
 "lb_s8"
 ],
-"section": "letters_words",
-"text": "الْوَرْدَةُ حَمْرَاءُ."
+"section": "letters",
+"text": "الْوَرْدَةُ حَمْرَاءُ.",
+"sec": "letters_words"
 },
 {
 "id": "lb_q_word",
 "ids": [
 "lb_q_word"
 ],
-"section": "letters_words",
-"text": "كَوِّنِ الْكَلِمَةَ."
+"section": "letters",
+"text": "كَوِّنِ الْكَلِمَةَ.",
+"sec": "letters_words"
 },
 {
 "id": "lb_sub_word",
 "ids": [
 "lb_sub_word"
 ],
-"section": "letters_words",
-"text": "اِضْغَطْ عَلَى الْحُرُوفِ بِالتَّرْتِيبِ."
+"section": "letters",
+"text": "اِضْغَطْ عَلَى الْحُرُوفِ بِالتَّرْتِيبِ.",
+"sec": "letters_words"
 },
 {
 "id": "lb_q_sent",
 "ids": [
 "lb_q_sent"
 ],
-"section": "letters_words",
-"text": "كَوِّنِ الْجُمْلَةَ."
+"section": "letters",
+"text": "كَوِّنِ الْجُمْلَةَ.",
+"sec": "letters_words"
 },
 {
 "id": "lb_sub_sent",
 "ids": [
 "lb_sub_sent"
 ],
-"section": "letters_words",
-"text": "اِضْغَطْ عَلَى الْكَلِمَاتِ بِالتَّرْتِيبِ."
+"section": "letters",
+"text": "اِضْغَطْ عَلَى الْكَلِمَاتِ بِالتَّرْتِيبِ.",
+"sec": "letters_words"
 },
 {
 "id": "lg_vb_eat",
@@ -2117,7 +2367,8 @@
 "lg_vb_eat"
 ],
 "section": "lang",
-"text": "يَأْكُلُ"
+"text": "يَأْكُلُ",
+"sec": "lang"
 },
 {
 "id": "lg_vb_drink",
@@ -2125,7 +2376,8 @@
 "lg_vb_drink"
 ],
 "section": "lang",
-"text": "يَشْرَبُ"
+"text": "يَشْرَبُ",
+"sec": "lang"
 },
 {
 "id": "lg_vb_play",
@@ -2133,7 +2385,8 @@
 "lg_vb_play"
 ],
 "section": "lang",
-"text": "يَلْعَبُ"
+"text": "يَلْعَبُ",
+"sec": "lang"
 },
 {
 "id": "lg_vb_sleep",
@@ -2141,7 +2394,8 @@
 "lg_vb_sleep"
 ],
 "section": "lang",
-"text": "يَنَامُ"
+"text": "يَنَامُ",
+"sec": "lang"
 },
 {
 "id": "lg_vb_hands",
@@ -2149,7 +2403,8 @@
 "lg_vb_hands"
 ],
 "section": "lang",
-"text": "يَغْسِلُ يَدَيْهِ"
+"text": "يَغْسِلُ يَدَيْهِ",
+"sec": "lang"
 },
 {
 "id": "lg_vb_teeth",
@@ -2157,7 +2412,8 @@
 "lg_vb_teeth"
 ],
 "section": "lang",
-"text": "يَغْسِلُ أَسْنَانَهُ"
+"text": "يَغْسِلُ أَسْنَانَهُ",
+"sec": "lang"
 },
 {
 "id": "lg_vb_face",
@@ -2165,7 +2421,8 @@
 "lg_vb_face"
 ],
 "section": "lang",
-"text": "يَغْسِلُ وَجْهَهُ"
+"text": "يَغْسِلُ وَجْهَهُ",
+"sec": "lang"
 },
 {
 "id": "lg_vb_throw",
@@ -2173,7 +2430,8 @@
 "lg_vb_throw"
 ],
 "section": "lang",
-"text": "يُلْقِي"
+"text": "يُلْقِي",
+"sec": "lang"
 },
 {
 "id": "lg_vb_take",
@@ -2181,7 +2439,8 @@
 "lg_vb_take"
 ],
 "section": "lang",
-"text": "يَأْخُذُ"
+"text": "يَأْخُذُ",
+"sec": "lang"
 },
 {
 "id": "lg_vb_give",
@@ -2189,7 +2448,8 @@
 "lg_vb_give"
 ],
 "section": "lang",
-"text": "يُعْطِي"
+"text": "يُعْطِي",
+"sec": "lang"
 },
 {
 "id": "lg_vb_shake",
@@ -2197,7 +2457,8 @@
 "lg_vb_shake"
 ],
 "section": "lang",
-"text": "يُسَلِّمُ"
+"text": "يُسَلِّمُ",
+"sec": "lang"
 },
 {
 "id": "lg_aj_hot",
@@ -2205,7 +2466,8 @@
 "lg_aj_hot"
 ],
 "section": "lang",
-"text": "سَاخِنٌ"
+"text": "سَاخِنٌ",
+"sec": "lang"
 },
 {
 "id": "lg_aj_cold",
@@ -2213,7 +2475,8 @@
 "lg_aj_cold"
 ],
 "section": "lang",
-"text": "بَارِدٌ"
+"text": "بَارِدٌ",
+"sec": "lang"
 },
 {
 "id": "lg_aj_tall",
@@ -2221,7 +2484,8 @@
 "lg_aj_tall"
 ],
 "section": "lang",
-"text": "طَوِيلٌ"
+"text": "طَوِيلٌ",
+"sec": "lang"
 },
 {
 "id": "lg_aj_short",
@@ -2229,7 +2493,8 @@
 "lg_aj_short"
 ],
 "section": "lang",
-"text": "قَصِيرٌ"
+"text": "قَصِيرٌ",
+"sec": "lang"
 },
 {
 "id": "lg_aj_thick",
@@ -2237,7 +2502,8 @@
 "lg_aj_thick"
 ],
 "section": "lang",
-"text": "سَمِيكٌ"
+"text": "سَمِيكٌ",
+"sec": "lang"
 },
 {
 "id": "lg_aj_thin",
@@ -2245,7 +2511,8 @@
 "lg_aj_thin"
 ],
 "section": "lang",
-"text": "رَفِيعٌ"
+"text": "رَفِيعٌ",
+"sec": "lang"
 },
 {
 "id": "lg_aj_new",
@@ -2253,7 +2520,8 @@
 "lg_aj_new"
 ],
 "section": "lang",
-"text": "جَدِيدٌ"
+"text": "جَدِيدٌ",
+"sec": "lang"
 },
 {
 "id": "lg_aj_old",
@@ -2261,7 +2529,8 @@
 "lg_aj_old"
 ],
 "section": "lang",
-"text": "قَدِيمٌ"
+"text": "قَدِيمٌ",
+"sec": "lang"
 },
 {
 "id": "lg_aj_clean",
@@ -2269,7 +2538,8 @@
 "lg_aj_clean"
 ],
 "section": "lang",
-"text": "نَظِيفٌ"
+"text": "نَظِيفٌ",
+"sec": "lang"
 },
 {
 "id": "lg_aj_dirty",
@@ -2277,7 +2547,8 @@
 "lg_aj_dirty"
 ],
 "section": "lang",
-"text": "مُتَّسِخٌ"
+"text": "مُتَّسِخٌ",
+"sec": "lang"
 },
 {
 "id": "lg_fl_happy",
@@ -2285,7 +2556,8 @@
 "lg_fl_happy"
 ],
 "section": "lang",
-"text": "سَعِيدٌ"
+"text": "سَعِيدٌ",
+"sec": "lang"
 },
 {
 "id": "lg_fl_sad",
@@ -2293,7 +2565,8 @@
 "lg_fl_sad"
 ],
 "section": "lang",
-"text": "حَزِينٌ"
+"text": "حَزِينٌ",
+"sec": "lang"
 },
 {
 "id": "lg_fl_angry",
@@ -2301,7 +2574,8 @@
 "lg_fl_angry"
 ],
 "section": "lang",
-"text": "غَاضِبٌ"
+"text": "غَاضِبٌ",
+"sec": "lang"
 },
 {
 "id": "lg_fl_scared",
@@ -2309,7 +2583,8 @@
 "lg_fl_scared"
 ],
 "section": "lang",
-"text": "خَائِفٌ"
+"text": "خَائِفٌ",
+"sec": "lang"
 },
 {
 "id": "lg_fl_sleepy",
@@ -2317,7 +2592,8 @@
 "lg_fl_sleepy"
 ],
 "section": "lang",
-"text": "نَاعِسٌ"
+"text": "نَاعِسٌ",
+"sec": "lang"
 },
 {
 "id": "lg_fl_shy",
@@ -2325,7 +2601,8 @@
 "lg_fl_shy"
 ],
 "section": "lang",
-"text": "خَجُولٌ"
+"text": "خَجُولٌ",
+"sec": "lang"
 },
 {
 "id": "lg_fl_hurt",
@@ -2333,7 +2610,8 @@
 "lg_fl_hurt"
 ],
 "section": "lang",
-"text": "مُتَأَلِّمٌ"
+"text": "مُتَأَلِّمٌ",
+"sec": "lang"
 },
 {
 "id": "lg_rl_lock",
@@ -2341,7 +2619,8 @@
 "lg_rl_lock"
 ],
 "section": "lang",
-"text": "الْمِفْتَاحُ وَالْقُفْلُ"
+"text": "الْمِفْتَاحُ وَالْقُفْلُ",
+"sec": "lang"
 },
 {
 "id": "lg_rl_teeth",
@@ -2349,7 +2628,8 @@
 "lg_rl_teeth"
 ],
 "section": "lang",
-"text": "فُرْشَاةُ الْأَسْنَانِ وَالْأَسْنَانُ"
+"text": "فُرْشَاةُ الْأَسْنَانِ وَالْأَسْنَانُ",
+"sec": "lang"
 },
 {
 "id": "lg_rl_foot",
@@ -2357,7 +2637,8 @@
 "lg_rl_foot"
 ],
 "section": "lang",
-"text": "الْحِذَاءُ وَالْقَدَمُ"
+"text": "الْحِذَاءُ وَالْقَدَمُ",
+"sec": "lang"
 },
 {
 "id": "lg_rl_notebook",
@@ -2365,7 +2646,8 @@
 "lg_rl_notebook"
 ],
 "section": "lang",
-"text": "الْقَلَمُ وَالدَّفْتَرُ"
+"text": "الْقَلَمُ وَالدَّفْتَرُ",
+"sec": "lang"
 },
 {
 "id": "lg_rl_rain",
@@ -2373,7 +2655,8 @@
 "lg_rl_rain"
 ],
 "section": "lang",
-"text": "الْمِظَلَّةُ وَالْمَطَرُ"
+"text": "الْمِظَلَّةُ وَالْمَطَرُ",
+"sec": "lang"
 },
 {
 "id": "lg_rl_food",
@@ -2381,7 +2664,8 @@
 "lg_rl_food"
 ],
 "section": "lang",
-"text": "الْمِلْعَقَةُ وَالطَّعَامُ"
+"text": "الْمِلْعَقَةُ وَالطَّعَامُ",
+"sec": "lang"
 },
 {
 "id": "pl_book_0",
@@ -2389,7 +2673,8 @@
 "pl_book_0"
 ],
 "section": "plural",
-"text": "كِتَابٌ"
+"text": "كِتَابٌ",
+"sec": "plural"
 },
 {
 "id": "pl_book_1",
@@ -2397,7 +2682,8 @@
 "pl_book_1"
 ],
 "section": "plural",
-"text": "كِتَابَانِ"
+"text": "كِتَابَانِ",
+"sec": "plural"
 },
 {
 "id": "pl_book_2",
@@ -2405,7 +2691,8 @@
 "pl_book_2"
 ],
 "section": "plural",
-"text": "كُتُبٌ"
+"text": "كُتُبٌ",
+"sec": "plural"
 },
 {
 "id": "pl_pencil_0",
@@ -2413,7 +2700,8 @@
 "pl_pencil_0"
 ],
 "section": "plural",
-"text": "قَلَمٌ"
+"text": "قَلَمٌ",
+"sec": "plural"
 },
 {
 "id": "pl_pencil_1",
@@ -2421,7 +2709,8 @@
 "pl_pencil_1"
 ],
 "section": "plural",
-"text": "قَلَمَانِ"
+"text": "قَلَمَانِ",
+"sec": "plural"
 },
 {
 "id": "pl_pencil_2",
@@ -2429,7 +2718,8 @@
 "pl_pencil_2"
 ],
 "section": "plural",
-"text": "أَقْلَامٌ"
+"text": "أَقْلَامٌ",
+"sec": "plural"
 },
 {
 "id": "pl_house_0",
@@ -2437,7 +2727,8 @@
 "pl_house_0"
 ],
 "section": "plural",
-"text": "بَيْتٌ"
+"text": "بَيْتٌ",
+"sec": "plural"
 },
 {
 "id": "pl_house_1",
@@ -2445,7 +2736,8 @@
 "pl_house_1"
 ],
 "section": "plural",
-"text": "بَيْتَانِ"
+"text": "بَيْتَانِ",
+"sec": "plural"
 },
 {
 "id": "pl_house_2",
@@ -2453,7 +2745,8 @@
 "pl_house_2"
 ],
 "section": "plural",
-"text": "بُيُوتٌ"
+"text": "بُيُوتٌ",
+"sec": "plural"
 },
 {
 "id": "pl_bird_0",
@@ -2461,7 +2754,8 @@
 "pl_bird_0"
 ],
 "section": "plural",
-"text": "طَائِرٌ"
+"text": "طَائِرٌ",
+"sec": "plural"
 },
 {
 "id": "pl_bird_1",
@@ -2469,7 +2763,8 @@
 "pl_bird_1"
 ],
 "section": "plural",
-"text": "طَائِرَانِ"
+"text": "طَائِرَانِ",
+"sec": "plural"
 },
 {
 "id": "pl_bird_2",
@@ -2477,7 +2772,8 @@
 "pl_bird_2"
 ],
 "section": "plural",
-"text": "طُيُورٌ"
+"text": "طُيُورٌ",
+"sec": "plural"
 },
 {
 "id": "pl_key_0",
@@ -2485,7 +2781,8 @@
 "pl_key_0"
 ],
 "section": "plural",
-"text": "مِفْتَاحٌ"
+"text": "مِفْتَاحٌ",
+"sec": "plural"
 },
 {
 "id": "pl_key_1",
@@ -2493,7 +2790,8 @@
 "pl_key_1"
 ],
 "section": "plural",
-"text": "مِفْتَاحَانِ"
+"text": "مِفْتَاحَانِ",
+"sec": "plural"
 },
 {
 "id": "pl_key_2",
@@ -2501,7 +2799,8 @@
 "pl_key_2"
 ],
 "section": "plural",
-"text": "مَفَاتِيحُ"
+"text": "مَفَاتِيحُ",
+"sec": "plural"
 },
 {
 "id": "pl_ball_0",
@@ -2509,7 +2808,8 @@
 "pl_ball_0"
 ],
 "section": "plural",
-"text": "كُرَةٌ"
+"text": "كُرَةٌ",
+"sec": "plural"
 },
 {
 "id": "pl_ball_1",
@@ -2517,7 +2817,8 @@
 "pl_ball_1"
 ],
 "section": "plural",
-"text": "كُرَتَانِ"
+"text": "كُرَتَانِ",
+"sec": "plural"
 },
 {
 "id": "pl_ball_2",
@@ -2525,7 +2826,8 @@
 "pl_ball_2"
 ],
 "section": "plural",
-"text": "كُرَاتٌ"
+"text": "كُرَاتٌ",
+"sec": "plural"
 },
 {
 "id": "pl_car_0",
@@ -2533,7 +2835,8 @@
 "pl_car_0"
 ],
 "section": "plural",
-"text": "سَيَّارَةٌ"
+"text": "سَيَّارَةٌ",
+"sec": "plural"
 },
 {
 "id": "pl_car_1",
@@ -2541,7 +2844,8 @@
 "pl_car_1"
 ],
 "section": "plural",
-"text": "سَيَّارَتَانِ"
+"text": "سَيَّارَتَانِ",
+"sec": "plural"
 },
 {
 "id": "pl_car_2",
@@ -2549,7 +2853,8 @@
 "pl_car_2"
 ],
 "section": "plural",
-"text": "سَيَّارَاتٌ"
+"text": "سَيَّارَاتٌ",
+"sec": "plural"
 },
 {
 "id": "pl_tree_0",
@@ -2557,7 +2862,8 @@
 "pl_tree_0"
 ],
 "section": "plural",
-"text": "شَجَرَةٌ"
+"text": "شَجَرَةٌ",
+"sec": "plural"
 },
 {
 "id": "pl_tree_1",
@@ -2565,7 +2871,8 @@
 "pl_tree_1"
 ],
 "section": "plural",
-"text": "شَجَرَتَانِ"
+"text": "شَجَرَتَانِ",
+"sec": "plural"
 },
 {
 "id": "pl_tree_2",
@@ -2573,7 +2880,8 @@
 "pl_tree_2"
 ],
 "section": "plural",
-"text": "أَشْجَارٌ"
+"text": "أَشْجَارٌ",
+"sec": "plural"
 },
 {
 "id": "pl_rose_0",
@@ -2581,7 +2889,8 @@
 "pl_rose_0"
 ],
 "section": "plural",
-"text": "وَرْدَةٌ"
+"text": "وَرْدَةٌ",
+"sec": "plural"
 },
 {
 "id": "pl_rose_1",
@@ -2589,7 +2898,8 @@
 "pl_rose_1"
 ],
 "section": "plural",
-"text": "وَرْدَتَانِ"
+"text": "وَرْدَتَانِ",
+"sec": "plural"
 },
 {
 "id": "pl_rose_2",
@@ -2597,7 +2907,8 @@
 "pl_rose_2"
 ],
 "section": "plural",
-"text": "وُرُودٌ"
+"text": "وُرُودٌ",
+"sec": "plural"
 },
 {
 "id": "pl_star_0",
@@ -2605,7 +2916,8 @@
 "pl_star_0"
 ],
 "section": "plural",
-"text": "نَجْمَةٌ"
+"text": "نَجْمَةٌ",
+"sec": "plural"
 },
 {
 "id": "pl_star_1",
@@ -2613,7 +2925,8 @@
 "pl_star_1"
 ],
 "section": "plural",
-"text": "نَجْمَتَانِ"
+"text": "نَجْمَتَانِ",
+"sec": "plural"
 },
 {
 "id": "pl_star_2",
@@ -2621,7 +2934,8 @@
 "pl_star_2"
 ],
 "section": "plural",
-"text": "نُجُومٌ"
+"text": "نُجُومٌ",
+"sec": "plural"
 },
 {
 "id": "pl_cat_0",
@@ -2629,7 +2943,8 @@
 "pl_cat_0"
 ],
 "section": "plural",
-"text": "قِطَّةٌ"
+"text": "قِطَّةٌ",
+"sec": "plural"
 },
 {
 "id": "pl_cat_1",
@@ -2637,7 +2952,8 @@
 "pl_cat_1"
 ],
 "section": "plural",
-"text": "قِطَّتَانِ"
+"text": "قِطَّتَانِ",
+"sec": "plural"
 },
 {
 "id": "pl_cat_2",
@@ -2645,7 +2961,8 @@
 "pl_cat_2"
 ],
 "section": "plural",
-"text": "قِطَطٌ"
+"text": "قِطَطٌ",
+"sec": "plural"
 },
 {
 "id": "pl_fish_0",
@@ -2653,7 +2970,8 @@
 "pl_fish_0"
 ],
 "section": "plural",
-"text": "سَمَكَةٌ"
+"text": "سَمَكَةٌ",
+"sec": "plural"
 },
 {
 "id": "pl_fish_1",
@@ -2661,7 +2979,8 @@
 "pl_fish_1"
 ],
 "section": "plural",
-"text": "سَمَكَتَانِ"
+"text": "سَمَكَتَانِ",
+"sec": "plural"
 },
 {
 "id": "pl_fish_2",
@@ -2669,7 +2988,8 @@
 "pl_fish_2"
 ],
 "section": "plural",
-"text": "أَسْمَاكٌ"
+"text": "أَسْمَاكٌ",
+"sec": "plural"
 },
 {
 "id": "shape_tri",
@@ -2677,7 +2997,8 @@
 "shape_tri"
 ],
 "section": "shapes",
-"text": "مُثَلَّث"
+"text": "مُثَلَّث",
+"sec": "shapes"
 },
 {
 "id": "shape_sq",
@@ -2685,7 +3006,8 @@
 "shape_sq"
 ],
 "section": "shapes",
-"text": "مُرَبَّع"
+"text": "مُرَبَّع",
+"sec": "shapes"
 },
 {
 "id": "shape_circ",
@@ -2693,7 +3015,8 @@
 "shape_circ"
 ],
 "section": "shapes",
-"text": "دَائِرَة"
+"text": "دَائِرَة",
+"sec": "shapes"
 },
 {
 "id": "shape_rect",
@@ -2701,7 +3024,8 @@
 "shape_rect"
 ],
 "section": "shapes",
-"text": "مُسْتَطِيل"
+"text": "مُسْتَطِيل",
+"sec": "shapes"
 },
 {
 "id": "shape_pent",
@@ -2709,7 +3033,8 @@
 "shape_pent"
 ],
 "section": "shapes",
-"text": "شَكْل خُمَاسِيّ"
+"text": "شَكْل خُمَاسِيّ",
+"sec": "shapes"
 },
 {
 "id": "shq_name",
@@ -2717,7 +3042,8 @@
 "shq_name"
 ],
 "section": "shapes",
-"text": "مَا اسْمُ هَذَا الشَّكْلِ؟"
+"text": "مَا اسْمُ هَذَا الشَّكْلِ؟",
+"sec": "shapes"
 },
 {
 "id": "shq_whatshape",
@@ -2725,7 +3051,8 @@
 "shq_whatshape"
 ],
 "section": "shapes",
-"text": "مَا شَكْلُ هَذَا الشَّيْءِ؟"
+"text": "مَا شَكْلُ هَذَا الشَّيْءِ؟",
+"sec": "shapes"
 },
 {
 "id": "shq_sides",
@@ -2733,7 +3060,8 @@
 "shq_sides"
 ],
 "section": "shapes",
-"text": "كَمْ ضِلْعًا لِهَذَا الشَّكْلِ؟"
+"text": "كَمْ ضِلْعًا لِهَذَا الشَّكْلِ؟",
+"sec": "shapes"
 },
 {
 "id": "shq_corners",
@@ -2741,7 +3069,8 @@
 "shq_corners"
 ],
 "section": "shapes",
-"text": "كَمْ رَأْسًا لِهَذَا الشَّكْلِ؟"
+"text": "كَمْ رَأْسًا لِهَذَا الشَّكْلِ؟",
+"sec": "shapes"
 },
 {
 "id": "shq_sides2",
@@ -2749,7 +3078,8 @@
 "shq_sides2"
 ],
 "section": "shapes",
-"text": "كَمْ ضِلْعًا فِي الشَّكْلَيْنِ مَعًا؟"
+"text": "كَمْ ضِلْعًا فِي الشَّكْلَيْنِ مَعًا؟",
+"sec": "shapes"
 },
 {
 "id": "shq_odd_shape",
@@ -2757,7 +3087,8 @@
 "shq_odd_shape"
 ],
 "section": "shapes",
-"text": "أَيُّ شَكْلٍ مُخْتَلِفٌ؟"
+"text": "أَيُّ شَكْلٍ مُخْتَلِفٌ؟",
+"sec": "shapes"
 },
 {
 "id": "shq_odd_photo",
@@ -2765,7 +3096,8 @@
 "shq_odd_photo"
 ],
 "section": "shapes",
-"text": "أَيُّ صُورَةٍ شَكْلُهَا مُخْتَلِفٌ؟"
+"text": "أَيُّ صُورَةٍ شَكْلُهَا مُخْتَلِفٌ؟",
+"sec": "shapes"
 },
 {
 "id": "shq_sort",
@@ -2773,7 +3105,8 @@
 "shq_sort"
 ],
 "section": "shapes",
-"text": "فَرِّزْ هَذَا الشَّيْءَ. إِلَى أَيِّ شَكْلٍ يَذْهَبُ؟"
+"text": "فَرِّزْ هَذَا الشَّيْءَ. إِلَى أَيِّ شَكْلٍ يَذْهَبُ؟",
+"sec": "shapes"
 },
 {
 "id": "shq_peri_sq",
@@ -2781,7 +3114,8 @@
 "shq_peri_sq"
 ],
 "section": "shapes",
-"text": "مَا مُحِيطُ هَذَا الْمُرَبَّعِ؟ الْمُحِيطُ هُوَ مَجْمُوعُ أَطْوَالِ كُلِّ الْأَضْلَاعِ."
+"text": "مَا مُحِيطُ هَذَا الْمُرَبَّعِ؟ الْمُحِيطُ هُوَ مَجْمُوعُ أَطْوَالِ كُلِّ الْأَضْلَاعِ.",
+"sec": "shapes"
 },
 {
 "id": "shq_peri_rect",
@@ -2789,7 +3123,8 @@
 "shq_peri_rect"
 ],
 "section": "shapes",
-"text": "مَا مُحِيطُ هَذَا الْمُسْتَطِيلِ؟ الْمُحِيطُ هُوَ مَجْمُوعُ أَطْوَالِ كُلِّ الْأَضْلَاعِ."
+"text": "مَا مُحِيطُ هَذَا الْمُسْتَطِيلِ؟ الْمُحِيطُ هُوَ مَجْمُوعُ أَطْوَالِ كُلِّ الْأَضْلَاعِ.",
+"sec": "shapes"
 },
 {
 "id": "shq_peri_tri",
@@ -2797,7 +3132,8 @@
 "shq_peri_tri"
 ],
 "section": "shapes",
-"text": "مَا مُحِيطُ هَذَا الْمُثَلَّثِ؟ الْمُحِيطُ هُوَ مَجْمُوعُ أَطْوَالِ كُلِّ الْأَضْلَاعِ."
+"text": "مَا مُحِيطُ هَذَا الْمُثَلَّثِ؟ الْمُحِيطُ هُوَ مَجْمُوعُ أَطْوَالِ كُلِّ الْأَضْلَاعِ.",
+"sec": "shapes"
 },
 {
 "id": "shq_ruler_read",
@@ -2805,7 +3141,8 @@
 "shq_ruler_read"
 ],
 "section": "shapes",
-"text": "كَمْ سَنْتِيمِتْرًا طُولُ الشَّرِيطِ؟ اِبْدَأْ مِنَ الصِّفْرِ."
+"text": "كَمْ سَنْتِيمِتْرًا طُولُ الشَّرِيطِ؟ اِبْدَأْ مِنَ الصِّفْرِ.",
+"sec": "shapes"
 },
 {
 "id": "shq_measure_two",
@@ -2813,7 +3150,8 @@
 "shq_measure_two"
 ],
 "section": "shapes",
-"text": "شَرِيطَانِ يَتَّصِلَانِ. كَمْ طُولُهُمَا مَعًا؟"
+"text": "شَرِيطَانِ يَتَّصِلَانِ. كَمْ طُولُهُمَا مَعًا؟",
+"sec": "shapes"
 },
 {
 "id": "shq_measure_hard",
@@ -2821,7 +3159,8 @@
 "shq_measure_hard"
 ],
 "section": "shapes",
-"text": "كَمْ سَنْتِيمِتْرًا طُولُ الشَّرِيطِ؟ الشَّرِيطُ لَا يَبْدَأُ مِنَ الصِّفْرِ. اِطْرَحِ الْبِدَايَةَ مِنَ النِّهَايَةِ."
+"text": "كَمْ سَنْتِيمِتْرًا طُولُ الشَّرِيطِ؟ الشَّرِيطُ لَا يَبْدَأُ مِنَ الصِّفْرِ. اِطْرَحِ الْبِدَايَةَ مِنَ النِّهَايَةِ.",
+"sec": "shapes"
 },
 {
 "id": "shq_compose_count",
@@ -2829,7 +3168,8 @@
 "shq_compose_count"
 ],
 "section": "shapes",
-"text": "كَمْ مُرَبَّعًا صَغِيرًا فِي هَذَا الشَّكْلِ؟"
+"text": "كَمْ مُرَبَّعًا صَغِيرًا فِي هَذَا الشَّكْلِ؟",
+"sec": "shapes"
 },
 {
 "id": "shq_cut1",
@@ -2837,7 +3177,8 @@
 "shq_cut1"
 ],
 "section": "shapes",
-"text": "قُطِعَ الْمُرَبَّعُ بِخَطٍّ وَاحِدٍ. كَمْ مُثَلَّثًا صَارَ؟"
+"text": "قُطِعَ الْمُرَبَّعُ بِخَطٍّ وَاحِدٍ. كَمْ مُثَلَّثًا صَارَ؟",
+"sec": "shapes"
 },
 {
 "id": "shq_cut2",
@@ -2845,7 +3186,8 @@
 "shq_cut2"
 ],
 "section": "shapes",
-"text": "قُطِعَ الْمُرَبَّعُ بِخَطَّيْنِ. كَمْ مُثَلَّثًا صَارَ؟"
+"text": "قُطِعَ الْمُرَبَّعُ بِخَطَّيْنِ. كَمْ مُثَلَّثًا صَارَ؟",
+"sec": "shapes"
 },
 {
 "id": "shq_tri4",
@@ -2853,7 +3195,8 @@
 "shq_tri4"
 ],
 "section": "shapes",
-"text": "كَمْ مُثَلَّثًا صَغِيرًا فِي هَذَا الْمُثَلَّثِ الْكَبِيرِ؟"
+"text": "كَمْ مُثَلَّثًا صَغِيرًا فِي هَذَا الْمُثَلَّثِ الْكَبِيرِ؟",
+"sec": "shapes"
 },
 {
 "id": "shq_threesq",
@@ -2861,7 +3204,8 @@
 "shq_threesq"
 ],
 "section": "shapes",
-"text": "ثَلَاثَةُ مُرَبَّعَاتٍ بِجَانِبِ بَعْضِهَا تَصْنَعُ أَيَّ شَكْلٍ؟"
+"text": "ثَلَاثَةُ مُرَبَّعَاتٍ بِجَانِبِ بَعْضِهَا تَصْنَعُ أَيَّ شَكْلٍ؟",
+"sec": "shapes"
 },
 {
 "id": "shq_build_1",
@@ -2869,7 +3213,8 @@
 "shq_build_1"
 ],
 "section": "shapes",
-"text": "مُثَلَّثَانِ يَصْنَعَانِ أَيَّ شَكْلٍ؟"
+"text": "مُثَلَّثَانِ يَصْنَعَانِ أَيَّ شَكْلٍ؟",
+"sec": "shapes"
 },
 {
 "id": "shq_build_2",
@@ -2877,7 +3222,8 @@
 "shq_build_2"
 ],
 "section": "shapes",
-"text": "مُرَبَّعَانِ بِجَانِبِ بَعْضِهِمَا يَصْنَعَانِ أَيَّ شَكْلٍ؟"
+"text": "مُرَبَّعَانِ بِجَانِبِ بَعْضِهِمَا يَصْنَعَانِ أَيَّ شَكْلٍ؟",
+"sec": "shapes"
 },
 {
 "id": "shq_build_3",
@@ -2885,7 +3231,8 @@
 "shq_build_3"
 ],
 "section": "shapes",
-"text": "مُرَبَّعٌ وَفَوْقَهُ مُثَلَّثٌ يَصْنَعَانِ أَيَّ شَكْلٍ؟"
+"text": "مُرَبَّعٌ وَفَوْقَهُ مُثَلَّثٌ يَصْنَعَانِ أَيَّ شَكْلٍ؟",
+"sec": "shapes"
 },
 {
 "id": "shq_build_4",
@@ -2893,7 +3240,8 @@
 "shq_build_4"
 ],
 "section": "shapes",
-"text": "الشَّكْلُ الْخُمَاسِيُّ يَنْقَسِمُ إِلَى كَمْ مُثَلَّثًا؟"
+"text": "الشَّكْلُ الْخُمَاسِيُّ يَنْقَسِمُ إِلَى كَمْ مُثَلَّثًا؟",
+"sec": "shapes"
 },
 {
 "id": "shq_build_5",
@@ -2901,7 +3249,8 @@
 "shq_build_5"
 ],
 "section": "shapes",
-"text": "الْهَرَمُ مِنْ كَمْ مُثَلَّثًا؟"
+"text": "الْهَرَمُ مِنْ كَمْ مُثَلَّثًا؟",
+"sec": "shapes"
 },
 {
 "id": "shq_build_6",
@@ -2909,7 +3258,8 @@
 "shq_build_6"
 ],
 "section": "shapes",
-"text": "الْمُكَعَّبُ لَهُ كَمْ مُرَبَّعًا؟"
+"text": "الْمُكَعَّبُ لَهُ كَمْ مُرَبَّعًا؟",
+"sec": "shapes"
 },
 {
 "id": "shq_build_7",
@@ -2917,7 +3267,8 @@
 "shq_build_7"
 ],
 "section": "shapes",
-"text": "الْعُلْبَةُ لَهَا كَمْ مُسْتَطِيلًا؟"
+"text": "الْعُلْبَةُ لَهَا كَمْ مُسْتَطِيلًا؟",
+"sec": "shapes"
 },
 {
 "id": "shq_build_8",
@@ -2925,7 +3276,8 @@
 "shq_build_8"
 ],
 "section": "shapes",
-"text": "مَا شَكْلُ سَقْفِ الْبَيْتِ؟"
+"text": "مَا شَكْلُ سَقْفِ الْبَيْتِ؟",
+"sec": "shapes"
 },
 {
 "id": "shq_build_9",
@@ -2933,7 +3285,8 @@
 "shq_build_9"
 ],
 "section": "shapes",
-"text": "مَا شَكْلُ بَابِ الْبَيْتِ؟"
+"text": "مَا شَكْلُ بَابِ الْبَيْتِ؟",
+"sec": "shapes"
 },
 {
 "id": "shq_build_10",
@@ -2941,7 +3294,8 @@
 "shq_build_10"
 ],
 "section": "shapes",
-"text": "مَا شَكْلُ النَّافِذَةِ الصَّغِيرَةِ فَوْقَ الْبَابِ؟"
+"text": "مَا شَكْلُ النَّافِذَةِ الصَّغِيرَةِ فَوْقَ الْبَابِ؟",
+"sec": "shapes"
 },
 {
 "id": "shq_rulerpick_2",
@@ -2949,7 +3303,8 @@
 "shq_rulerpick_2"
 ],
 "section": "shapes",
-"text": "أَيُّ شَرِيطٍ طُولُهُ سَنْتِيمِتْرَانِ؟"
+"text": "أَيُّ شَرِيطٍ طُولُهُ سَنْتِيمِتْرَانِ؟",
+"sec": "shapes"
 },
 {
 "id": "shq_rulerpick_3",
@@ -2957,7 +3312,8 @@
 "shq_rulerpick_3"
 ],
 "section": "shapes",
-"text": "أَيُّ شَرِيطٍ طُولُهُ ثَلَاثَةُ سَنْتِيمِتْرَاتٍ؟"
+"text": "أَيُّ شَرِيطٍ طُولُهُ ثَلَاثَةُ سَنْتِيمِتْرَاتٍ؟",
+"sec": "shapes"
 },
 {
 "id": "shq_rulerpick_4",
@@ -2965,7 +3321,8 @@
 "shq_rulerpick_4"
 ],
 "section": "shapes",
-"text": "أَيُّ شَرِيطٍ طُولُهُ أَرْبَعَةُ سَنْتِيمِتْرَاتٍ؟"
+"text": "أَيُّ شَرِيطٍ طُولُهُ أَرْبَعَةُ سَنْتِيمِتْرَاتٍ؟",
+"sec": "shapes"
 },
 {
 "id": "shq_rulerpick_5",
@@ -2973,7 +3330,8 @@
 "shq_rulerpick_5"
 ],
 "section": "shapes",
-"text": "أَيُّ شَرِيطٍ طُولُهُ خَمْسَةُ سَنْتِيمِتْرَاتٍ؟"
+"text": "أَيُّ شَرِيطٍ طُولُهُ خَمْسَةُ سَنْتِيمِتْرَاتٍ؟",
+"sec": "shapes"
 },
 {
 "id": "shq_rulerpick_6",
@@ -2981,7 +3339,8 @@
 "shq_rulerpick_6"
 ],
 "section": "shapes",
-"text": "أَيُّ شَرِيطٍ طُولُهُ سِتَّةُ سَنْتِيمِتْرَاتٍ؟"
+"text": "أَيُّ شَرِيطٍ طُولُهُ سِتَّةُ سَنْتِيمِتْرَاتٍ؟",
+"sec": "shapes"
 },
 {
 "id": "shq_rulerpick_7",
@@ -2989,7 +3348,8 @@
 "shq_rulerpick_7"
 ],
 "section": "shapes",
-"text": "أَيُّ شَرِيطٍ طُولُهُ سَبْعَةُ سَنْتِيمِتْرَاتٍ؟"
+"text": "أَيُّ شَرِيطٍ طُولُهُ سَبْعَةُ سَنْتِيمِتْرَاتٍ؟",
+"sec": "shapes"
 },
 {
 "id": "shq_rulerpick_8",
@@ -2997,7 +3357,8 @@
 "shq_rulerpick_8"
 ],
 "section": "shapes",
-"text": "أَيُّ شَرِيطٍ طُولُهُ ثَمَانِيَةُ سَنْتِيمِتْرَاتٍ؟"
+"text": "أَيُّ شَرِيطٍ طُولُهُ ثَمَانِيَةُ سَنْتِيمِتْرَاتٍ؟",
+"sec": "shapes"
 },
 {
 "id": "shq_rulerpick_9",
@@ -3005,7 +3366,8 @@
 "shq_rulerpick_9"
 ],
 "section": "shapes",
-"text": "أَيُّ شَرِيطٍ طُولُهُ تِسْعَةُ سَنْتِيمِتْرَاتٍ؟"
+"text": "أَيُّ شَرِيطٍ طُولُهُ تِسْعَةُ سَنْتِيمِتْرَاتٍ؟",
+"sec": "shapes"
 },
 {
 "id": "shq_thing_circ",
@@ -3013,7 +3375,8 @@
 "shq_thing_circ"
 ],
 "section": "shapes",
-"text": "أَيُّ شَيْءٍ عَلَى شَكْلِ الدَّائِرَةِ؟"
+"text": "أَيُّ شَيْءٍ عَلَى شَكْلِ الدَّائِرَةِ؟",
+"sec": "shapes"
 },
 {
 "id": "shq_thing_sq",
@@ -3021,7 +3384,8 @@
 "shq_thing_sq"
 ],
 "section": "shapes",
-"text": "أَيُّ شَيْءٍ عَلَى شَكْلِ الْمُرَبَّعِ؟"
+"text": "أَيُّ شَيْءٍ عَلَى شَكْلِ الْمُرَبَّعِ؟",
+"sec": "shapes"
 },
 {
 "id": "shq_thing_tri",
@@ -3029,7 +3393,8 @@
 "shq_thing_tri"
 ],
 "section": "shapes",
-"text": "أَيُّ شَيْءٍ عَلَى شَكْلِ الْمُثَلَّثِ؟"
+"text": "أَيُّ شَيْءٍ عَلَى شَكْلِ الْمُثَلَّثِ؟",
+"sec": "shapes"
 },
 {
 "id": "shq_thing_rect",
@@ -3037,7 +3402,8 @@
 "shq_thing_rect"
 ],
 "section": "shapes",
-"text": "أَيُّ شَيْءٍ عَلَى شَكْلِ الْمُسْتَطِيلِ؟"
+"text": "أَيُّ شَيْءٍ عَلَى شَكْلِ الْمُسْتَطِيلِ؟",
+"sec": "shapes"
 },
 {
 "id": "shq_thing_pent",
@@ -3045,7 +3411,8 @@
 "shq_thing_pent"
 ],
 "section": "shapes",
-"text": "أَيُّ شَيْءٍ عَلَى شَكْلِ الشَّكْلِ الْخُمَاسِيِّ؟"
+"text": "أَيُّ شَيْءٍ عَلَى شَكْلِ الشَّكْلِ الْخُمَاسِيِّ؟",
+"sec": "shapes"
 },
 {
 "id": "shq_where_circ",
@@ -3053,7 +3420,8 @@
 "shq_where_circ"
 ],
 "section": "shapes",
-"text": "أَيْنَ الدَّائِرَةُ؟"
+"text": "أَيْنَ الدَّائِرَةُ؟",
+"sec": "shapes"
 },
 {
 "id": "shq_where_sq",
@@ -3061,7 +3429,8 @@
 "shq_where_sq"
 ],
 "section": "shapes",
-"text": "أَيْنَ الْمُرَبَّعُ؟"
+"text": "أَيْنَ الْمُرَبَّعُ؟",
+"sec": "shapes"
 },
 {
 "id": "shq_where_tri",
@@ -3069,7 +3438,8 @@
 "shq_where_tri"
 ],
 "section": "shapes",
-"text": "أَيْنَ الْمُثَلَّثُ؟"
+"text": "أَيْنَ الْمُثَلَّثُ؟",
+"sec": "shapes"
 },
 {
 "id": "shq_where_rect",
@@ -3077,7 +3447,8 @@
 "shq_where_rect"
 ],
 "section": "shapes",
-"text": "أَيْنَ الْمُسْتَطِيلُ؟"
+"text": "أَيْنَ الْمُسْتَطِيلُ؟",
+"sec": "shapes"
 },
 {
 "id": "shq_where_pent",
@@ -3085,7 +3456,8 @@
 "shq_where_pent"
 ],
 "section": "shapes",
-"text": "أَيْنَ الشَّكْلُ الْخُمَاسِيُّ؟"
+"text": "أَيْنَ الشَّكْلُ الْخُمَاسِيُّ؟",
+"sec": "shapes"
 },
 {
 "id": "shq_who_circ",
@@ -3093,7 +3465,8 @@
 "shq_who_circ"
 ],
 "section": "shapes",
-"text": "أَيُّ شَكْلٍ لَهُ دَائِرَةٌ؟"
+"text": "أَيُّ شَكْلٍ لَهُ دَائِرَةٌ؟",
+"sec": "shapes"
 },
 {
 "id": "shq_who_sq",
@@ -3101,7 +3474,8 @@
 "shq_who_sq"
 ],
 "section": "shapes",
-"text": "أَيُّ شَكْلٍ لَهُ أَرْبَعَةُ أَضْلَاعٍ مُتَسَاوِيَةٍ؟"
+"text": "أَيُّ شَكْلٍ لَهُ أَرْبَعَةُ أَضْلَاعٍ مُتَسَاوِيَةٍ؟",
+"sec": "shapes"
 },
 {
 "id": "shq_who_tri",
@@ -3109,7 +3483,8 @@
 "shq_who_tri"
 ],
 "section": "shapes",
-"text": "أَيُّ شَكْلٍ لَهُ ثَلَاثَةُ أَضْلَاعٍ؟"
+"text": "أَيُّ شَكْلٍ لَهُ ثَلَاثَةُ أَضْلَاعٍ؟",
+"sec": "shapes"
 },
 {
 "id": "shq_who_rect",
@@ -3117,7 +3492,8 @@
 "shq_who_rect"
 ],
 "section": "shapes",
-"text": "أَيُّ شَكْلٍ لَهُ ضِلْعَانِ طَوِيلَانِ وَضِلْعَانِ قَصِيرَانِ؟"
+"text": "أَيُّ شَكْلٍ لَهُ ضِلْعَانِ طَوِيلَانِ وَضِلْعَانِ قَصِيرَانِ؟",
+"sec": "shapes"
 },
 {
 "id": "shq_who_pent",
@@ -3125,7 +3501,8 @@
 "shq_who_pent"
 ],
 "section": "shapes",
-"text": "أَيُّ شَكْلٍ لَهُ خَمْسَةُ أَضْلَاعٍ؟"
+"text": "أَيُّ شَكْلٍ لَهُ خَمْسَةُ أَضْلَاعٍ؟",
+"sec": "shapes"
 },
 {
 "id": "tr_nm_car",
@@ -3134,7 +3511,8 @@
 "w_car"
 ],
 "section": "transport",
-"text": "سَيَّارَة"
+"text": "سَيَّارَة",
+"sec": "transport"
 },
 {
 "id": "tr_nm_bus",
@@ -3142,7 +3520,8 @@
 "tr_nm_bus"
 ],
 "section": "transport",
-"text": "حَافِلَة"
+"text": "حَافِلَة",
+"sec": "transport"
 },
 {
 "id": "tr_nm_train",
@@ -3150,7 +3529,8 @@
 "tr_nm_train"
 ],
 "section": "transport",
-"text": "قِطَار"
+"text": "قِطَار",
+"sec": "transport"
 },
 {
 "id": "tr_nm_bicycle",
@@ -3158,7 +3538,8 @@
 "tr_nm_bicycle"
 ],
 "section": "transport",
-"text": "دَرَّاجَة"
+"text": "دَرَّاجَة",
+"sec": "transport"
 },
 {
 "id": "tr_nm_truck",
@@ -3166,7 +3547,8 @@
 "tr_nm_truck"
 ],
 "section": "transport",
-"text": "شَاحِنَة"
+"text": "شَاحِنَة",
+"sec": "transport"
 },
 {
 "id": "tr_nm_motorcycle",
@@ -3174,7 +3556,8 @@
 "tr_nm_motorcycle"
 ],
 "section": "transport",
-"text": "دَرَّاجَة نَارِيَّة"
+"text": "دَرَّاجَة نَارِيَّة",
+"sec": "transport"
 },
 {
 "id": "tr_nm_tram",
@@ -3182,7 +3565,8 @@
 "tr_nm_tram"
 ],
 "section": "transport",
-"text": "تْرَام"
+"text": "تْرَام",
+"sec": "transport"
 },
 {
 "id": "tr_nm_metro",
@@ -3190,7 +3574,8 @@
 "tr_nm_metro"
 ],
 "section": "transport",
-"text": "مِتْرُو"
+"text": "مِتْرُو",
+"sec": "transport"
 },
 {
 "id": "tr_nm_taxi",
@@ -3198,7 +3583,8 @@
 "tr_nm_taxi"
 ],
 "section": "transport",
-"text": "سَيَّارَة أُجْرَة"
+"text": "سَيَّارَة أُجْرَة",
+"sec": "transport"
 },
 {
 "id": "tr_nm_ambulance",
@@ -3206,7 +3592,8 @@
 "tr_nm_ambulance"
 ],
 "section": "transport",
-"text": "سَيَّارَة إِسْعَاف"
+"text": "سَيَّارَة إِسْعَاف",
+"sec": "transport"
 },
 {
 "id": "tr_nm_firetruck",
@@ -3214,7 +3601,8 @@
 "tr_nm_firetruck"
 ],
 "section": "transport",
-"text": "سَيَّارَة إِطْفَاء"
+"text": "سَيَّارَة إِطْفَاء",
+"sec": "transport"
 },
 {
 "id": "tr_nm_tractor",
@@ -3222,7 +3610,8 @@
 "tr_nm_tractor"
 ],
 "section": "transport",
-"text": "جَرَّار"
+"text": "جَرَّار",
+"sec": "transport"
 },
 {
 "id": "tr_nm_ship",
@@ -3230,7 +3619,8 @@
 "tr_nm_ship"
 ],
 "section": "transport",
-"text": "سَفِينَة"
+"text": "سَفِينَة",
+"sec": "transport"
 },
 {
 "id": "tr_nm_boat",
@@ -3238,7 +3628,8 @@
 "tr_nm_boat"
 ],
 "section": "transport",
-"text": "قَارِب"
+"text": "قَارِب",
+"sec": "transport"
 },
 {
 "id": "tr_nm_submarine",
@@ -3246,7 +3637,8 @@
 "tr_nm_submarine"
 ],
 "section": "transport",
-"text": "غَوَّاصَة"
+"text": "غَوَّاصَة",
+"sec": "transport"
 },
 {
 "id": "tr_nm_sailboat",
@@ -3254,7 +3646,8 @@
 "tr_nm_sailboat"
 ],
 "section": "transport",
-"text": "قَارِب شِرَاعِيّ"
+"text": "قَارِب شِرَاعِيّ",
+"sec": "transport"
 },
 {
 "id": "tr_nm_ferry",
@@ -3262,7 +3655,8 @@
 "tr_nm_ferry"
 ],
 "section": "transport",
-"text": "عَبَّارَة"
+"text": "عَبَّارَة",
+"sec": "transport"
 },
 {
 "id": "tr_nm_yacht",
@@ -3270,7 +3664,8 @@
 "tr_nm_yacht"
 ],
 "section": "transport",
-"text": "يَخْت"
+"text": "يَخْت",
+"sec": "transport"
 },
 {
 "id": "tr_nm_jetski",
@@ -3278,7 +3673,8 @@
 "tr_nm_jetski"
 ],
 "section": "transport",
-"text": "دَرَّاجَة مَائِيَّة"
+"text": "دَرَّاجَة مَائِيَّة",
+"sec": "transport"
 },
 {
 "id": "tr_nm_cargo",
@@ -3286,7 +3682,8 @@
 "tr_nm_cargo"
 ],
 "section": "transport",
-"text": "سَفِينَة شَحْن"
+"text": "سَفِينَة شَحْن",
+"sec": "transport"
 },
 {
 "id": "tr_nm_rowboat",
@@ -3294,7 +3691,8 @@
 "tr_nm_rowboat"
 ],
 "section": "transport",
-"text": "قَارِب تَجْدِيف"
+"text": "قَارِب تَجْدِيف",
+"sec": "transport"
 },
 {
 "id": "tr_nm_helicopter",
@@ -3302,7 +3700,8 @@
 "tr_nm_helicopter"
 ],
 "section": "transport",
-"text": "هِلِيكُوبْتَر"
+"text": "هِلِيكُوبْتَر",
+"sec": "transport"
 },
 {
 "id": "tr_nm_rescueheli",
@@ -3310,7 +3709,8 @@
 "tr_nm_rescueheli"
 ],
 "section": "transport",
-"text": "هِلِيكُوبْتَر إِنْقَاذ"
+"text": "هِلِيكُوبْتَر إِنْقَاذ",
+"sec": "transport"
 },
 {
 "id": "tr_nm_armyheli",
@@ -3318,7 +3718,8 @@
 "tr_nm_armyheli"
 ],
 "section": "transport",
-"text": "هِلِيكُوبْتَر عَسْكَرِيَّة"
+"text": "هِلِيكُوبْتَر عَسْكَرِيَّة",
+"sec": "transport"
 },
 {
 "id": "tr_nm_airliner",
@@ -3326,7 +3727,8 @@
 "tr_nm_airliner"
 ],
 "section": "transport",
-"text": "طَائِرَة رُكَّاب"
+"text": "طَائِرَة رُكَّاب",
+"sec": "transport"
 },
 {
 "id": "tr_nm_fighter",
@@ -3334,7 +3736,8 @@
 "tr_nm_fighter"
 ],
 "section": "transport",
-"text": "طَائِرَة حَرْبِيَّة"
+"text": "طَائِرَة حَرْبِيَّة",
+"sec": "transport"
 },
 {
 "id": "tr_nm_cargoplane",
@@ -3342,7 +3745,8 @@
 "tr_nm_cargoplane"
 ],
 "section": "transport",
-"text": "طَائِرَة شَحْن عَسْكَرِيَّة"
+"text": "طَائِرَة شَحْن عَسْكَرِيَّة",
+"sec": "transport"
 },
 {
 "id": "tr_nm_drone",
@@ -3350,7 +3754,8 @@
 "tr_nm_drone"
 ],
 "section": "transport",
-"text": "طَائِرَة بِدُونِ طَيَّار"
+"text": "طَائِرَة بِدُونِ طَيَّار",
+"sec": "transport"
 },
 {
 "id": "tr_nm_shuttle",
@@ -3358,7 +3763,8 @@
 "tr_nm_shuttle"
 ],
 "section": "transport",
-"text": "مَكُوك فَضَاء"
+"text": "مَكُوك فَضَاء",
+"sec": "transport"
 },
 {
 "id": "tr_nm_airship",
@@ -3366,7 +3772,8 @@
 "tr_nm_airship"
 ],
 "section": "transport",
-"text": "سَفِينَة هَوَائِيَّة"
+"text": "سَفِينَة هَوَائِيَّة",
+"sec": "transport"
 },
 {
 "id": "tr_li_names",
@@ -3374,7 +3781,8 @@
 "tr_li_names"
 ],
 "section": "transport",
-"text": "اِلْمَسْ كُلَّ صُورَةٍ لِتَرَى اسْمَ الْوَسِيلَةِ."
+"text": "اِلْمَسْ كُلَّ صُورَةٍ لِتَرَى اسْمَ الْوَسِيلَةِ.",
+"sec": "transport"
 },
 {
 "id": "tr_li_groups",
@@ -3382,7 +3790,8 @@
 "tr_li_groups"
 ],
 "section": "transport",
-"text": "وَسَائِلُ الْمُوَاصَلَاتِ ثَلَاثُ مَجْمُوعَاتٍ: بَرِّيَّةٌ وَبَحْرِيَّةٌ وَجَوِّيَّةٌ. اِلْمَسْ كُلَّ وَسِيلَةٍ لِتَسْمَعَ اسْمَهَا."
+"text": "وَسَائِلُ الْمُوَاصَلَاتِ ثَلَاثُ مَجْمُوعَاتٍ: بَرِّيَّةٌ وَبَحْرِيَّةٌ وَجَوِّيَّةٌ. اِلْمَسْ كُلَّ وَسِيلَةٍ لِتَسْمَعَ اسْمَهَا.",
+"sec": "transport"
 },
 {
 "id": "tr_q_name",
@@ -3390,7 +3799,8 @@
 "tr_q_name"
 ],
 "section": "transport",
-"text": "مَا اسْمُ هَذِهِ الْوَسِيلَةِ؟"
+"text": "مَا اسْمُ هَذِهِ الْوَسِيلَةِ؟",
+"sec": "transport"
 },
 {
 "id": "tr_q_pic",
@@ -3398,7 +3808,8 @@
 "tr_q_pic"
 ],
 "section": "transport",
-"text": "أَيْنَ صُورَةُ هَذِهِ الْوَسِيلَةِ؟"
+"text": "أَيْنَ صُورَةُ هَذِهِ الْوَسِيلَةِ؟",
+"sec": "transport"
 },
 {
 "id": "tr_q_group",
@@ -3406,7 +3817,8 @@
 "tr_q_group"
 ],
 "section": "transport",
-"text": "أَيْنَ تَسِيرُ وَسِيلَةُ الْمُوَاصَلَاتِ هَذِهِ؟"
+"text": "أَيْنَ تَسِيرُ وَسِيلَةُ الْمُوَاصَلَاتِ هَذِهِ؟",
+"sec": "transport"
 },
 {
 "id": "tr_q_odd",
@@ -3414,7 +3826,8 @@
 "tr_q_odd"
 ],
 "section": "transport",
-"text": "أَيُّ وَسِيلَةٍ مُخْتَلِفَةٌ؟"
+"text": "أَيُّ وَسِيلَةٍ مُخْتَلِفَةٌ؟",
+"sec": "transport"
 },
 {
 "id": "tr_q_mem",
@@ -3422,7 +3835,8 @@
 "tr_q_mem"
 ],
 "section": "transport",
-"text": "اِفْتَحْ بِطَاقَتَيْنِ وَطَابِقْ كُلَّ صُورَةٍ بِاسْمِهَا."
+"text": "اِفْتَحْ بِطَاقَتَيْنِ وَطَابِقْ كُلَّ صُورَةٍ بِاسْمِهَا.",
+"sec": "transport"
 },
 {
 "id": "tr_q_find_land",
@@ -3430,7 +3844,8 @@
 "tr_q_find_land"
 ],
 "section": "transport",
-"text": "أَيُّ وَسِيلَةٍ تَسِيرُ عَلَى الْأَرْضِ؟"
+"text": "أَيُّ وَسِيلَةٍ تَسِيرُ عَلَى الْأَرْضِ؟",
+"sec": "transport"
 },
 {
 "id": "tr_q_find_sea",
@@ -3438,7 +3853,8 @@
 "tr_q_find_sea"
 ],
 "section": "transport",
-"text": "أَيُّ وَسِيلَةٍ تَسِيرُ فِي الْبَحْرِ؟"
+"text": "أَيُّ وَسِيلَةٍ تَسِيرُ فِي الْبَحْرِ؟",
+"sec": "transport"
 },
 {
 "id": "tr_q_find_air",
@@ -3446,7 +3862,8 @@
 "tr_q_find_air"
 ],
 "section": "transport",
-"text": "أَيُّ وَسِيلَةٍ تُطِيرُ فِي الْجَوِّ؟"
+"text": "أَيُّ وَسِيلَةٍ تُطِيرُ فِي الْجَوِّ؟",
+"sec": "transport"
 },
 {
 "id": "fq_memory",
@@ -3454,7 +3871,8 @@
 "fq_memory"
 ],
 "section": "focus",
-"text": "اُنْظُرْ جَيِّدًا وَتَذَكَّرْ."
+"text": "اُنْظُرْ جَيِّدًا وَتَذَكَّرْ.",
+"sec": "focus"
 },
 {
 "id": "fq_recall",
@@ -3462,7 +3880,8 @@
 "fq_recall"
 ],
 "section": "focus",
-"text": "أَيْنَ الصُّوَرُ الَّتِي رَأَيْتَهَا؟"
+"text": "أَيْنَ الصُّوَرُ الَّتِي رَأَيْتَهَا؟",
+"sec": "focus"
 },
 {
 "id": "fq_gone",
@@ -3470,7 +3889,8 @@
 "fq_gone"
 ],
 "section": "focus",
-"text": "أَيُّ صُورَةٍ اخْتَفَتْ؟"
+"text": "أَيُّ صُورَةٍ اخْتَفَتْ؟",
+"sec": "focus"
 },
 {
 "id": "fq_changed",
@@ -3478,7 +3898,8 @@
 "fq_changed"
 ],
 "section": "focus",
-"text": "أَيُّ خَانَةٍ تَغَيَّرَتْ؟"
+"text": "أَيُّ خَانَةٍ تَغَيَّرَتْ؟",
+"sec": "focus"
 },
 {
 "id": "fq_odd",
@@ -3486,7 +3907,8 @@
 "fq_odd"
 ],
 "section": "focus",
-"text": "اِلْمَسِ الشَّكْلَ الْمُخْتَلِفَ."
+"text": "اِلْمَسِ الشَّكْلَ الْمُخْتَلِفَ.",
+"sec": "focus"
 },
 {
 "id": "fq_count",
@@ -3494,7 +3916,8 @@
 "fq_count"
 ],
 "section": "focus",
-"text": "عُدَّ مِثْلَ هَذَا الشَّكْلِ ثُمَّ اخْتَرِ الرَّقَمَ."
+"text": "عُدَّ مِثْلَ هَذَا الشَّكْلِ ثُمَّ اخْتَرِ الرَّقَمَ.",
+"sec": "focus"
 },
 {
 "id": "fq_pattern",
@@ -3502,7 +3925,8 @@
 "fq_pattern"
 ],
 "section": "focus",
-"text": "أَكْمِلِ النَّمَطَ."
+"text": "أَكْمِلِ النَّمَطَ.",
+"sec": "focus"
 },
 {
 "id": "fq_rule",
@@ -3510,7 +3934,8 @@
 "fq_rule"
 ],
 "section": "focus",
-"text": "اِكْتَشِفِ الْقَاعِدَةَ ثُمَّ اخْتَرْ مَا يَأْتِي بَعْدَ ذَلِكَ."
+"text": "اِكْتَشِفِ الْقَاعِدَةَ ثُمَّ اخْتَرْ مَا يَأْتِي بَعْدَ ذَلِكَ.",
+"sec": "focus"
 },
 {
 "id": "fq_wordpic",
@@ -3518,7 +3943,8 @@
 "fq_wordpic"
 ],
 "section": "focus",
-"text": "اِسْمَعِ الْكَلِمَةَ ثُمَّ اِلْمَسْ صُورَتَهَا."
+"text": "اِسْمَعِ الْكَلِمَةَ ثُمَّ اِلْمَسْ صُورَتَهَا.",
+"sec": "focus"
 },
 {
 "id": "fq_same",
@@ -3526,7 +3952,8 @@
 "fq_same"
 ],
 "section": "focus",
-"text": "اِلْمَسْ كُلَّ حَرْفٍ مِثْلِ الْحَرْفِ الْمَطْلُوبِ."
+"text": "اِلْمَسْ كُلَّ حَرْفٍ مِثْلِ الْحَرْفِ الْمَطْلُوبِ.",
+"sec": "focus"
 },
 {
 "id": "fq_howmany",
@@ -3534,7 +3961,8 @@
 "fq_howmany"
 ],
 "section": "focus",
-"text": "كَمْ مَرَّةً سَمِعْتَ الْكَلِمَةَ؟"
+"text": "كَمْ مَرَّةً سَمِعْتَ الْكَلِمَةَ؟",
+"sec": "focus"
 },
 {
 "id": "fq_diff",
@@ -3542,7 +3970,8 @@
 "fq_diff"
 ],
 "section": "focus",
-"text": "اِلْمَسِ الِاخْتِلَافَ فِي الصُّورَةِ السُّفْلَى."
+"text": "اِلْمَسِ الِاخْتِلَافَ فِي الصُّورَةِ السُّفْلَى.",
+"sec": "focus"
 },
 {
 "id": "fq_maze",
@@ -3550,7 +3979,8 @@
 "fq_maze"
 ],
 "section": "focus",
-"text": "سَاعِدِ الْأَرْنَبَ لِيَصِلَ إِلَى الْجَزَرَةِ."
+"text": "سَاعِدِ الْأَرْنَبَ لِيَصِلَ إِلَى الْجَزَرَةِ.",
+"sec": "focus"
 },
 {
 "id": "fq_seq3",
@@ -3558,7 +3988,8 @@
 "fq_seq3"
 ],
 "section": "focus",
-"text": "اِسْمَعِ الْكَلِمَاتِ الثَّلَاثَ، ثُمَّ اخْتَرِ الصَّفَّ الَّذِي تَرْتِيبُهُ مِثْلُ مَا سَمِعْتَ."
+"text": "اِسْمَعِ الْكَلِمَاتِ الثَّلَاثَ، ثُمَّ اخْتَرِ الصَّفَّ الَّذِي تَرْتِيبُهُ مِثْلُ مَا سَمِعْتَ.",
+"sec": "focus"
 },
 {
 "id": "fq_rev",
@@ -3566,7 +3997,8 @@
 "fq_rev"
 ],
 "section": "focus",
-"text": "اِسْمَعِ الْأَرْقَامَ ثُمَّ اِلْمَسْهَا مِنَ الْآخِرِ إِلَى الْأَوَّلِ."
+"text": "اِسْمَعِ الْأَرْقَامَ ثُمَّ اِلْمَسْهَا مِنَ الْآخِرِ إِلَى الْأَوَّلِ.",
+"sec": "focus"
 },
 {
 "id": "fq_order",
@@ -3574,7 +4006,8 @@
 "fq_order"
 ],
 "section": "focus",
-"text": "رَتِّبِ الصُّوَرَ بِحَسَبِ التَّرْتِيبِ."
+"text": "رَتِّبِ الصُّوَرَ بِحَسَبِ التَّرْتِيبِ.",
+"sec": "focus"
 },
 {
 "id": "fq_pos2",
@@ -3582,7 +4015,8 @@
 "fq_pos2"
 ],
 "section": "focus",
-"text": "مَا الصُّورَةُ الثَّانِيَةُ؟"
+"text": "مَا الصُّورَةُ الثَّانِيَةُ؟",
+"sec": "focus"
 },
 {
 "id": "fq_pos4",
@@ -3590,7 +4024,8 @@
 "fq_pos4"
 ],
 "section": "focus",
-"text": "مَا الصُّورَةُ الرَّابِعَةُ؟"
+"text": "مَا الصُّورَةُ الرَّابِعَةُ؟",
+"sec": "focus"
 },
 {
 "id": "fq_pos5",
@@ -3598,7 +4033,8 @@
 "fq_pos5"
 ],
 "section": "focus",
-"text": "مَا الصُّورَةُ الْخَامِسَةُ؟"
+"text": "مَا الصُّورَةُ الْخَامِسَةُ؟",
+"sec": "focus"
 },
 {
 "id": "fq_notin",
@@ -3606,7 +4042,8 @@
 "fq_notin"
 ],
 "section": "focus",
-"text": "مَا الصُّورَةُ الَّتِي لَمْ تَكُنْ بَيْنَ الصُّوَرِ؟"
+"text": "مَا الصُّورَةُ الَّتِي لَمْ تَكُنْ بَيْنَ الصُّوَرِ؟",
+"sec": "focus"
 },
 {
 "id": "fq_i_redtri",
@@ -3614,7 +4051,8 @@
 "fq_i_redtri"
 ],
 "section": "focus",
-"text": "اِلْمَسِ الْمُثَلَّثَ الْأَحْمَرَ."
+"text": "اِلْمَسِ الْمُثَلَّثَ الْأَحْمَرَ.",
+"sec": "focus"
 },
 {
 "id": "fq_i_bluecir",
@@ -3622,7 +4060,8 @@
 "fq_i_bluecir"
 ],
 "section": "focus",
-"text": "اِلْمَسِ الدَّائِرَةَ الزَّرْقَاءَ."
+"text": "اِلْمَسِ الدَّائِرَةَ الزَّرْقَاءَ.",
+"sec": "focus"
 },
 {
 "id": "fq_i_yelstar",
@@ -3630,7 +4069,8 @@
 "fq_i_yelstar"
 ],
 "section": "focus",
-"text": "اِلْمَسِ النَّجْمَةَ الصَّفْرَاءَ."
+"text": "اِلْمَسِ النَّجْمَةَ الصَّفْرَاءَ.",
+"sec": "focus"
 },
 {
 "id": "fq_i_grnsq",
@@ -3638,7 +4078,8 @@
 "fq_i_grnsq"
 ],
 "section": "focus",
-"text": "اِلْمَسِ الْمُرَبَّعَ الْأَخْضَرَ."
+"text": "اِلْمَسِ الْمُرَبَّعَ الْأَخْضَرَ.",
+"sec": "focus"
 },
 {
 "id": "fq_catch_cat",
@@ -3646,7 +4087,8 @@
 "fq_catch_cat"
 ],
 "section": "focus",
-"text": "اِضْغَطْ عَلَى الزِّرِّ كُلَّمَا سَمِعْتَ كَلِمَةَ قِطَّة."
+"text": "اِضْغَطْ عَلَى الزِّرِّ كُلَّمَا سَمِعْتَ كَلِمَةَ قِطَّة.",
+"sec": "focus"
 },
 {
 "id": "fq_catch_house",
@@ -3654,7 +4096,8 @@
 "fq_catch_house"
 ],
 "section": "focus",
-"text": "اِضْغَطْ عَلَى الزِّرِّ كُلَّمَا سَمِعْتَ كَلِمَةَ بَيْت."
+"text": "اِضْغَطْ عَلَى الزِّرِّ كُلَّمَا سَمِعْتَ كَلِمَةَ بَيْت.",
+"sec": "focus"
 },
 {
 "id": "fq_story",
@@ -3662,7 +4105,8 @@
 "fq_story"
 ],
 "section": "focus",
-"text": "ذَهَبَ سَالِمٌ إِلَى الْحَدِيقَةِ يَوْمَ الْجُمُعَةِ مَعَ أُخْتِهِ مَرْيَمَ. أَخَذَا مَعَهُمَا كُرَةً حَمْرَاءَ وَثَلَاثَ تُفَّاحَاتٍ. لَعِبَا بِالْكُرَةِ تَحْتَ شَجَرَةٍ كَبِيرَةٍ، ثُمَّ أَكَلَا تُفَّاحَتَيْنِ وَتَرَكَا الثَّالِثَةَ لِأُمِّهِمَا. وَعِنْدَ الْغُرُوبِ عَادَا إِلَى الْبَيْتِ."
+"text": "ذَهَبَ سَالِمٌ إِلَى الْحَدِيقَةِ يَوْمَ الْجُمُعَةِ مَعَ أُخْتِهِ مَرْيَمَ. أَخَذَا مَعَهُمَا كُرَةً حَمْرَاءَ وَثَلَاثَ تُفَّاحَاتٍ. لَعِبَا بِالْكُرَةِ تَحْتَ شَجَرَةٍ كَبِيرَةٍ، ثُمَّ أَكَلَا تُفَّاحَتَيْنِ وَتَرَكَا الثَّالِثَةَ لِأُمِّهِمَا. وَعِنْدَ الْغُرُوبِ عَادَا إِلَى الْبَيْتِ.",
+"sec": "focus"
 },
 {
 "id": "fq_story_q1",
@@ -3670,7 +4114,8 @@
 "fq_story_q1"
 ],
 "section": "focus",
-"text": "مَعَ مَنْ ذَهَبَ سَالِمٌ إِلَى الْحَدِيقَةِ؟"
+"text": "مَعَ مَنْ ذَهَبَ سَالِمٌ إِلَى الْحَدِيقَةِ؟",
+"sec": "focus"
 },
 {
 "id": "fq_story_q2",
@@ -3678,7 +4123,8 @@
 "fq_story_q2"
 ],
 "section": "focus",
-"text": "مَا لَوْنُ الْكُرَةِ؟"
+"text": "مَا لَوْنُ الْكُرَةِ؟",
+"sec": "focus"
 },
 {
 "id": "fq_story_q3",
@@ -3686,7 +4132,8 @@
 "fq_story_q3"
 ],
 "section": "focus",
-"text": "كَمْ تُفَّاحَةً أَكَلَا؟"
+"text": "كَمْ تُفَّاحَةً أَكَلَا؟",
+"sec": "focus"
 },
 {
 "id": "fq_story_q4",
@@ -3694,7 +4141,8 @@
 "fq_story_q4"
 ],
 "section": "focus",
-"text": "لِمَنْ تَرَكَا التُّفَّاحَةَ الْأَخِيرَةَ؟"
+"text": "لِمَنْ تَرَكَا التُّفَّاحَةَ الْأَخِيرَةَ؟",
+"sec": "focus"
 },
 {
 "id": "w_apple",
@@ -3702,7 +4150,8 @@
 "w_apple"
 ],
 "section": "focus",
-"text": "تُفَّاحَة"
+"text": "تُفَّاحَة",
+"sec": "focus"
 },
 {
 "id": "w_ball",
@@ -3710,7 +4159,8 @@
 "w_ball"
 ],
 "section": "focus",
-"text": "كُرَة"
+"text": "كُرَة",
+"sec": "focus"
 },
 {
 "id": "w_bell",
@@ -3718,7 +4168,8 @@
 "w_bell"
 ],
 "section": "focus",
-"text": "جَرَس"
+"text": "جَرَس",
+"sec": "focus"
 },
 {
 "id": "w_book",
@@ -3726,7 +4177,8 @@
 "w_book"
 ],
 "section": "focus",
-"text": "كِتَاب"
+"text": "كِتَاب",
+"sec": "focus"
 },
 {
 "id": "w_clock",
@@ -3734,7 +4186,8 @@
 "w_clock"
 ],
 "section": "focus",
-"text": "سَاعَة"
+"text": "سَاعَة",
+"sec": "focus"
 },
 {
 "id": "w_cup",
@@ -3742,7 +4195,8 @@
 "w_cup"
 ],
 "section": "focus",
-"text": "كُوب"
+"text": "كُوب",
+"sec": "focus"
 },
 {
 "id": "w_drum",
@@ -3750,7 +4204,8 @@
 "w_drum"
 ],
 "section": "focus",
-"text": "طَبْل"
+"text": "طَبْل",
+"sec": "focus"
 },
 {
 "id": "w_fish",
@@ -3758,7 +4213,8 @@
 "w_fish"
 ],
 "section": "focus",
-"text": "سَمَكَة"
+"text": "سَمَكَة",
+"sec": "focus"
 },
 {
 "id": "w_house",
@@ -3766,7 +4222,8 @@
 "w_house"
 ],
 "section": "focus",
-"text": "بَيْت"
+"text": "بَيْت",
+"sec": "focus"
 },
 {
 "id": "w_key",
@@ -3774,7 +4231,8 @@
 "w_key"
 ],
 "section": "focus",
-"text": "مِفْتَاح"
+"text": "مِفْتَاح",
+"sec": "focus"
 },
 {
 "id": "w_pen",
@@ -3782,7 +4240,8 @@
 "w_pen"
 ],
 "section": "focus",
-"text": "قَلَم"
+"text": "قَلَم",
+"sec": "focus"
 },
 {
 "id": "w_sun",
@@ -3790,7 +4249,8 @@
 "w_sun"
 ],
 "section": "focus",
-"text": "شَمْس"
+"text": "شَمْس",
+"sec": "focus"
 },
 {
 "id": "w_tree",
@@ -3798,7 +4258,8 @@
 "w_tree"
 ],
 "section": "focus",
-"text": "شَجَرَة"
+"text": "شَجَرَة",
+"sec": "focus"
 },
 {
 "id": "q_clock",
@@ -3806,7 +4267,8 @@
 "q_clock"
 ],
 "section": "clock",
-"text": "كَمِ السَّاعَةُ؟"
+"text": "كَمِ السَّاعَةُ؟",
+"sec": "clock"
 },
 {
 "id": "part_hour",
@@ -3814,7 +4276,8 @@
 "part_hour"
 ],
 "section": "clock",
-"text": "الْعَقْرَبُ الْقَصِيرُ الْأَحْمَرُ يَقُولُ كَمِ السَّاعَةُ."
+"text": "الْعَقْرَبُ الْقَصِيرُ الْأَحْمَرُ يَقُولُ كَمِ السَّاعَةُ.",
+"sec": "clock"
 },
 {
 "id": "part_minute",
@@ -3822,7 +4285,8 @@
 "part_minute"
 ],
 "section": "clock",
-"text": "الْعَقْرَبُ الطَّوِيلُ الْأَزْرَقُ يَقُولُ الدَّقَائِقَ."
+"text": "الْعَقْرَبُ الطَّوِيلُ الْأَزْرَقُ يَقُولُ الدَّقَائِقَ.",
+"sec": "clock"
 },
 {
 "id": "part_numbers",
@@ -3830,7 +4294,8 @@
 "part_numbers"
 ],
 "section": "clock",
-"text": "الْأَرْقَامُ مِنْ وَاحِدٍ إِلَى اثْنَيْ عَشَرَ حَوْلَ السَّاعَةِ."
+"text": "الْأَرْقَامُ مِنْ وَاحِدٍ إِلَى اثْنَيْ عَشَرَ حَوْلَ السَّاعَةِ.",
+"sec": "clock"
 },
 {
 "id": "part_center",
@@ -3838,7 +4303,8 @@
 "part_center"
 ],
 "section": "clock",
-"text": "النُّقْطَةُ السَّوْدَاءُ فِي الْمُنْتَصَفِ مَكَانُ تَثْبِيتِ الْعَقْرَبَيْنِ."
+"text": "النُّقْطَةُ السَّوْدَاءُ فِي الْمُنْتَصَفِ مَكَانُ تَثْبِيتِ الْعَقْرَبَيْنِ.",
+"sec": "clock"
 },
 {
 "id": "part_minutes",
@@ -3846,7 +4312,8 @@
 "part_minutes"
 ],
 "section": "clock",
-"text": "الْأَرْقَامُ الزَّرْقَاءُ الصَّغِيرَةُ هِيَ الدَّقَائِقُ، كُلُّ رَقَمٍ خَمْسُ دَقَائِقَ."
+"text": "الْأَرْقَامُ الزَّرْقَاءُ الصَّغِيرَةُ هِيَ الدَّقَائِقُ، كُلُّ رَقَمٍ خَمْسُ دَقَائِقَ.",
+"sec": "clock"
 },
 {
 "id": "g_hour",
@@ -3854,7 +4321,8 @@
 "g_hour"
 ],
 "section": "clock",
-"text": "السَّاعَة"
+"text": "السَّاعَة",
+"sec": "clock"
 },
 {
 "id": "g_exact",
@@ -3862,7 +4330,8 @@
 "g_exact"
 ],
 "section": "clock",
-"text": "تَمَامًا"
+"text": "تَمَامًا",
+"sec": "clock"
 },
 {
 "id": "g_half",
@@ -3870,7 +4339,8 @@
 "g_half"
 ],
 "section": "clock",
-"text": "وَالنِّصْف"
+"text": "وَالنِّصْف",
+"sec": "clock"
 },
 {
 "id": "g_quarter",
@@ -3878,7 +4348,8 @@
 "g_quarter"
 ],
 "section": "clock",
-"text": "وَالرُّبْع"
+"text": "وَالرُّبْع",
+"sec": "clock"
 },
 {
 "id": "g_minusq",
@@ -3886,7 +4357,8 @@
 "g_minusq"
 ],
 "section": "clock",
-"text": "إِلَّا رُبْعًا"
+"text": "إِلَّا رُبْعًا",
+"sec": "clock"
 },
 {
 "id": "g_and",
@@ -3894,7 +4366,8 @@
 "g_and"
 ],
 "section": "clock",
-"text": "وَ"
+"text": "وَ",
+"sec": "clock"
 },
 {
 "id": "g_min",
@@ -3902,7 +4375,8 @@
 "g_min"
 ],
 "section": "clock",
-"text": "دَقَائِق"
+"text": "دَقَائِق",
+"sec": "clock"
 },
 {
 "id": "q_phase",
@@ -3910,7 +4384,8 @@
 "q_phase"
 ],
 "section": "clock",
-"text": "أَيُّ وَقْتٍ مِنَ الْيَوْمِ هَذَا؟"
+"text": "أَيُّ وَقْتٍ مِنَ الْيَوْمِ هَذَا؟",
+"sec": "clock"
 },
 {
 "id": "q_act",
@@ -3918,7 +4393,8 @@
 "q_act"
 ],
 "section": "clock",
-"text": "مَتَى نَفْعَلُ ذَلِكَ؟"
+"text": "مَتَى نَفْعَلُ ذَلِكَ؟",
+"sec": "clock"
 },
 {
 "id": "q_next",
@@ -3926,7 +4402,8 @@
 "q_next"
 ],
 "section": "clock",
-"text": "مَاذَا يَأْتِي بَعْدَهُ؟"
+"text": "مَاذَا يَأْتِي بَعْدَهُ؟",
+"sec": "clock"
 },
 {
 "id": "q_dayafter",
@@ -3934,7 +4411,8 @@
 "q_dayafter"
 ],
 "section": "clock",
-"text": "مَا اسْمُ الْيَوْمِ الَّذِي بَعْدَهُ؟"
+"text": "مَا اسْمُ الْيَوْمِ الَّذِي بَعْدَهُ؟",
+"sec": "clock"
 },
 {
 "id": "q_daybefore",
@@ -3942,7 +4420,8 @@
 "q_daybefore"
 ],
 "section": "clock",
-"text": "مَا اسْمُ الْيَوْمِ الَّذِي قَبْلَهُ؟"
+"text": "مَا اسْمُ الْيَوْمِ الَّذِي قَبْلَهُ؟",
+"sec": "clock"
 },
 {
 "id": "q_tomorrow",
@@ -3950,7 +4429,8 @@
 "q_tomorrow"
 ],
 "section": "clock",
-"text": "مَا اسْمُ يَوْمِ غَدٍ؟"
+"text": "مَا اسْمُ يَوْمِ غَدٍ؟",
+"sec": "clock"
 },
 {
 "id": "q_yesterday",
@@ -3958,7 +4438,8 @@
 "q_yesterday"
 ],
 "section": "clock",
-"text": "مَا اسْمُ يَوْمِ أَمْسِ؟"
+"text": "مَا اسْمُ يَوْمِ أَمْسِ؟",
+"sec": "clock"
 },
 {
 "id": "ph_fajr",
@@ -3966,7 +4447,8 @@
 "ph_fajr"
 ],
 "section": "clock",
-"text": "الْفَجْر"
+"text": "الْفَجْر",
+"sec": "clock"
 },
 {
 "id": "ph_morning",
@@ -3974,7 +4456,8 @@
 "ph_morning"
 ],
 "section": "clock",
-"text": "الصَّبَاح"
+"text": "الصَّبَاح",
+"sec": "clock"
 },
 {
 "id": "ph_noon",
@@ -3982,7 +4465,8 @@
 "ph_noon"
 ],
 "section": "clock",
-"text": "الظُّهْر"
+"text": "الظُّهْر",
+"sec": "clock"
 },
 {
 "id": "ph_asr",
@@ -3990,7 +4474,8 @@
 "ph_asr"
 ],
 "section": "clock",
-"text": "الْعَصْر"
+"text": "الْعَصْر",
+"sec": "clock"
 },
 {
 "id": "ph_maghrib",
@@ -3998,7 +4483,8 @@
 "ph_maghrib"
 ],
 "section": "clock",
-"text": "الْمَغْرِب"
+"text": "الْمَغْرِب",
+"sec": "clock"
 },
 {
 "id": "ph_night",
@@ -4006,7 +4492,8 @@
 "ph_night"
 ],
 "section": "clock",
-"text": "اللَّيْل"
+"text": "اللَّيْل",
+"sec": "clock"
 },
 {
 "id": "q_count",
@@ -4014,7 +4501,8 @@
 "q_count"
 ],
 "section": "math",
-"text": "عُدَّ الصُّوَرَ وَاخْتَرِ الرَّقَمَ الصَّحِيحَ."
+"text": "عُدَّ الصُّوَرَ وَاخْتَرِ الرَّقَمَ الصَّحِيحَ.",
+"sec": "math"
 },
 {
 "id": "q_add",
@@ -4022,7 +4510,8 @@
 "q_add"
 ],
 "section": "math",
-"text": "اِجْمَعْ ثُمَّ اخْتَرِ الرَّقَمَ الصَّحِيحَ."
+"text": "اِجْمَعْ ثُمَّ اخْتَرِ الرَّقَمَ الصَّحِيحَ.",
+"sec": "math"
 },
 {
 "id": "q_sub",
@@ -4030,7 +4519,8 @@
 "q_sub"
 ],
 "section": "math",
-"text": "اِطْرَحْ ثُمَّ اخْتَرِ الرَّقَمَ الصَّحِيحَ."
+"text": "اِطْرَحْ ثُمَّ اخْتَرِ الرَّقَمَ الصَّحِيحَ.",
+"sec": "math"
 },
 {
 "id": "q_mul",
@@ -4038,7 +4528,8 @@
 "q_mul"
 ],
 "section": "math",
-"text": "اِضْرِبْ ثُمَّ اخْتَرِ الرَّقَمَ الصَّحِيحَ."
+"text": "اِضْرِبْ ثُمَّ اخْتَرِ الرَّقَمَ الصَّحِيحَ.",
+"sec": "math"
 },
 {
 "id": "q_div",
@@ -4046,7 +4537,8 @@
 "q_div"
 ],
 "section": "math",
-"text": "اِقْسِمْ ثُمَّ اخْتَرِ الرَّقَمَ الصَّحِيحَ."
+"text": "اِقْسِمْ ثُمَّ اخْتَرِ الرَّقَمَ الصَّحِيحَ.",
+"sec": "math"
 },
 {
 "id": "n_1",
@@ -4054,7 +4546,8 @@
 "n_1"
 ],
 "section": "math",
-"text": "الْوَاحِدَة"
+"text": "الْوَاحِدَة",
+"sec": "math"
 },
 {
 "id": "n_2",
@@ -4062,7 +4555,8 @@
 "n_2"
 ],
 "section": "math",
-"text": "الثَّانِيَة"
+"text": "الثَّانِيَة",
+"sec": "math"
 },
 {
 "id": "n_3",
@@ -4070,7 +4564,8 @@
 "n_3"
 ],
 "section": "math",
-"text": "الثَّالِثَة"
+"text": "الثَّالِثَة",
+"sec": "math"
 },
 {
 "id": "n_4",
@@ -4078,7 +4573,8 @@
 "n_4"
 ],
 "section": "math",
-"text": "الرَّابِعَة"
+"text": "الرَّابِعَة",
+"sec": "math"
 },
 {
 "id": "n_5",
@@ -4086,7 +4582,8 @@
 "n_5"
 ],
 "section": "math",
-"text": "الْخَامِسَة"
+"text": "الْخَامِسَة",
+"sec": "math"
 },
 {
 "id": "n_6",
@@ -4094,7 +4591,8 @@
 "n_6"
 ],
 "section": "math",
-"text": "السَّادِسَة"
+"text": "السَّادِسَة",
+"sec": "math"
 },
 {
 "id": "n_7",
@@ -4102,7 +4600,8 @@
 "n_7"
 ],
 "section": "math",
-"text": "السَّابِعَة"
+"text": "السَّابِعَة",
+"sec": "math"
 },
 {
 "id": "n_8",
@@ -4110,7 +4609,8 @@
 "n_8"
 ],
 "section": "math",
-"text": "الثَّامِنَة"
+"text": "الثَّامِنَة",
+"sec": "math"
 },
 {
 "id": "n_9",
@@ -4118,7 +4618,8 @@
 "n_9"
 ],
 "section": "math",
-"text": "التَّاسِعَة"
+"text": "التَّاسِعَة",
+"sec": "math"
 },
 {
 "id": "n_10",
@@ -4126,7 +4627,8 @@
 "n_10"
 ],
 "section": "math",
-"text": "الْعَاشِرَة"
+"text": "الْعَاشِرَة",
+"sec": "math"
 },
 {
 "id": "n_11",
@@ -4134,7 +4636,8 @@
 "n_11"
 ],
 "section": "math",
-"text": "الْحَادِيَة عَشْرَة"
+"text": "الْحَادِيَة عَشْرَة",
+"sec": "math"
 },
 {
 "id": "n_12",
@@ -4142,7 +4645,8 @@
 "n_12"
 ],
 "section": "math",
-"text": "الثَّانِيَة عَشْرَة"
+"text": "الثَّانِيَة عَشْرَة",
+"sec": "math"
 },
 {
 "id": "m_5",
@@ -4150,7 +4654,8 @@
 "m_5"
 ],
 "section": "math",
-"text": "خَمْسَة"
+"text": "خَمْسَة",
+"sec": "math"
 },
 {
 "id": "m_10",
@@ -4158,7 +4663,8 @@
 "m_10"
 ],
 "section": "math",
-"text": "عَشَرَة"
+"text": "عَشَرَة",
+"sec": "math"
 },
 {
 "id": "m_15",
@@ -4166,7 +4672,8 @@
 "m_15"
 ],
 "section": "math",
-"text": "خَمْسَة عَشَرَ"
+"text": "خَمْسَة عَشَرَ",
+"sec": "math"
 },
 {
 "id": "m_20",
@@ -4174,7 +4681,8 @@
 "m_20"
 ],
 "section": "math",
-"text": "عِشْرُونَ"
+"text": "عِشْرُونَ",
+"sec": "math"
 },
 {
 "id": "m_25",
@@ -4182,7 +4690,8 @@
 "m_25"
 ],
 "section": "math",
-"text": "خَمْسَة وَعِشْرُونَ"
+"text": "خَمْسَة وَعِشْرُونَ",
+"sec": "math"
 },
 {
 "id": "m_30",
@@ -4190,7 +4699,8 @@
 "m_30"
 ],
 "section": "math",
-"text": "ثَلَاثُونَ"
+"text": "ثَلَاثُونَ",
+"sec": "math"
 },
 {
 "id": "m_35",
@@ -4198,7 +4708,8 @@
 "m_35"
 ],
 "section": "math",
-"text": "خَمْسَة وَثَلَاثُونَ"
+"text": "خَمْسَة وَثَلَاثُونَ",
+"sec": "math"
 },
 {
 "id": "m_40",
@@ -4206,7 +4717,8 @@
 "m_40"
 ],
 "section": "math",
-"text": "أَرْبَعُونَ"
+"text": "أَرْبَعُونَ",
+"sec": "math"
 },
 {
 "id": "m_45",
@@ -4214,7 +4726,8 @@
 "m_45"
 ],
 "section": "math",
-"text": "خَمْسَة وَأَرْبَعُونَ"
+"text": "خَمْسَة وَأَرْبَعُونَ",
+"sec": "math"
 },
 {
 "id": "m_50",
@@ -4222,7 +4735,8 @@
 "m_50"
 ],
 "section": "math",
-"text": "خَمْسُونَ"
+"text": "خَمْسُونَ",
+"sec": "math"
 },
 {
 "id": "m_55",
@@ -4230,7 +4744,8 @@
 "m_55"
 ],
 "section": "math",
-"text": "خَمْسَة وَخَمْسُونَ"
+"text": "خَمْسَة وَخَمْسُونَ",
+"sec": "math"
 },
 {
 "id": "l01",
@@ -4238,7 +4753,8 @@
 "l01"
 ],
 "section": "letters",
-"text": "أَلِف"
+"text": "أَلِف",
+"sec": "letters"
 },
 {
 "id": "l02",
@@ -4246,7 +4762,8 @@
 "l02"
 ],
 "section": "letters",
-"text": "بَاء"
+"text": "بَاء",
+"sec": "letters"
 },
 {
 "id": "l03",
@@ -4254,7 +4771,8 @@
 "l03"
 ],
 "section": "letters",
-"text": "تَاء"
+"text": "تَاء",
+"sec": "letters"
 },
 {
 "id": "l04",
@@ -4262,7 +4780,8 @@
 "l04"
 ],
 "section": "letters",
-"text": "ثَاء"
+"text": "ثَاء",
+"sec": "letters"
 },
 {
 "id": "l05",
@@ -4270,7 +4789,8 @@
 "l05"
 ],
 "section": "letters",
-"text": "جِيم"
+"text": "جِيم",
+"sec": "letters"
 },
 {
 "id": "l06",
@@ -4278,7 +4798,8 @@
 "l06"
 ],
 "section": "letters",
-"text": "حَاء"
+"text": "حَاء",
+"sec": "letters"
 },
 {
 "id": "l07",
@@ -4286,7 +4807,8 @@
 "l07"
 ],
 "section": "letters",
-"text": "خَاء"
+"text": "خَاء",
+"sec": "letters"
 },
 {
 "id": "l08",
@@ -4294,7 +4816,8 @@
 "l08"
 ],
 "section": "letters",
-"text": "دَال"
+"text": "دَال",
+"sec": "letters"
 },
 {
 "id": "l09",
@@ -4302,7 +4825,8 @@
 "l09"
 ],
 "section": "letters",
-"text": "ذَال"
+"text": "ذَال",
+"sec": "letters"
 },
 {
 "id": "l10",
@@ -4310,7 +4834,8 @@
 "l10"
 ],
 "section": "letters",
-"text": "رَاء"
+"text": "رَاء",
+"sec": "letters"
 },
 {
 "id": "l11",
@@ -4318,7 +4843,8 @@
 "l11"
 ],
 "section": "letters",
-"text": "زَاي"
+"text": "زَاي",
+"sec": "letters"
 },
 {
 "id": "l12",
@@ -4326,7 +4852,8 @@
 "l12"
 ],
 "section": "letters",
-"text": "سِين"
+"text": "سِين",
+"sec": "letters"
 },
 {
 "id": "l13",
@@ -4334,7 +4861,8 @@
 "l13"
 ],
 "section": "letters",
-"text": "شِين"
+"text": "شِين",
+"sec": "letters"
 },
 {
 "id": "l14",
@@ -4342,7 +4870,8 @@
 "l14"
 ],
 "section": "letters",
-"text": "صَاد"
+"text": "صَاد",
+"sec": "letters"
 },
 {
 "id": "l15",
@@ -4350,7 +4879,8 @@
 "l15"
 ],
 "section": "letters",
-"text": "ضَاد"
+"text": "ضَاد",
+"sec": "letters"
 },
 {
 "id": "l16",
@@ -4358,7 +4888,8 @@
 "l16"
 ],
 "section": "letters",
-"text": "طَاء"
+"text": "طَاء",
+"sec": "letters"
 },
 {
 "id": "l17",
@@ -4366,7 +4897,8 @@
 "l17"
 ],
 "section": "letters",
-"text": "ظَاء"
+"text": "ظَاء",
+"sec": "letters"
 },
 {
 "id": "l18",
@@ -4374,7 +4906,8 @@
 "l18"
 ],
 "section": "letters",
-"text": "عَيْن"
+"text": "عَيْن",
+"sec": "letters"
 },
 {
 "id": "l19",
@@ -4382,7 +4915,8 @@
 "l19"
 ],
 "section": "letters",
-"text": "غَيْن"
+"text": "غَيْن",
+"sec": "letters"
 },
 {
 "id": "l20",
@@ -4390,7 +4924,8 @@
 "l20"
 ],
 "section": "letters",
-"text": "فَاء"
+"text": "فَاء",
+"sec": "letters"
 },
 {
 "id": "l21",
@@ -4398,7 +4933,8 @@
 "l21"
 ],
 "section": "letters",
-"text": "قَاف"
+"text": "قَاف",
+"sec": "letters"
 },
 {
 "id": "l22",
@@ -4406,7 +4942,8 @@
 "l22"
 ],
 "section": "letters",
-"text": "كَاف"
+"text": "كَاف",
+"sec": "letters"
 },
 {
 "id": "l23",
@@ -4414,7 +4951,8 @@
 "l23"
 ],
 "section": "letters",
-"text": "لَام"
+"text": "لَام",
+"sec": "letters"
 },
 {
 "id": "l24",
@@ -4422,7 +4960,8 @@
 "l24"
 ],
 "section": "letters",
-"text": "مِيم"
+"text": "مِيم",
+"sec": "letters"
 },
 {
 "id": "l25",
@@ -4430,7 +4969,8 @@
 "l25"
 ],
 "section": "letters",
-"text": "نُون"
+"text": "نُون",
+"sec": "letters"
 },
 {
 "id": "l26",
@@ -4438,7 +4978,8 @@
 "l26"
 ],
 "section": "letters",
-"text": "هَاء"
+"text": "هَاء",
+"sec": "letters"
 },
 {
 "id": "l27",
@@ -4446,7 +4987,8 @@
 "l27"
 ],
 "section": "letters",
-"text": "وَاو"
+"text": "وَاو",
+"sec": "letters"
 },
 {
 "id": "l28",
@@ -4454,7 +4996,8 @@
 "l28"
 ],
 "section": "letters",
-"text": "يَاء"
+"text": "يَاء",
+"sec": "letters"
 },
 {
 "id": "q_word",
@@ -4462,71 +5005,80 @@
 "q_word"
 ],
 "section": "letters",
-"text": "اِخْتَرِ الْكَلِمَةَ الَّتِي تَبْدَأُ بِهَذَا الْحَرْفِ."
+"text": "اِخْتَرِ الْكَلِمَةَ الَّتِي تَبْدَأُ بِهَذَا الْحَرْفِ.",
+"sec": "letters"
 },
 {
 "id": "p1",
 "ids": [
 "p1"
 ],
-"section": "general",
-"text": "بْرَافُو"
+"section": "shared",
+"text": "بْرَافُو",
+"sec": "general"
 },
 {
 "id": "p2",
 "ids": [
 "p2"
 ],
-"section": "general",
-"text": "شَاطِر"
+"section": "shared",
+"text": "شَاطِر",
+"sec": "general"
 },
 {
 "id": "p3",
 "ids": [
 "p3"
 ],
-"section": "general",
-"text": "مُمْتَاز"
+"section": "shared",
+"text": "مُمْتَاز",
+"sec": "general"
 },
 {
 "id": "p4",
 "ids": [
 "p4"
 ],
-"section": "general",
-"text": "أَحْسَنْت"
+"section": "shared",
+"text": "أَحْسَنْت",
+"sec": "general"
 },
 {
 "id": "p5",
 "ids": [
 "p5"
 ],
-"section": "general",
-"text": "يَا سَلَام"
+"section": "shared",
+"text": "يَا سَلَام",
+"sec": "general"
 },
 {
 "id": "p6",
 "ids": [
 "p6"
 ],
-"section": "general",
-"text": "أَحْسَن"
+"section": "shared",
+"text": "أَحْسَن",
+"sec": "general"
 },
 {
 "id": "pr_ahsan",
 "ids": [
 "pr_ahsan"
 ],
-"section": "general",
-"text": "أَحْسَنْت."
+"section": "shared",
+"text": "أَحْسَنْت.",
+"sec": "general"
 },
 {
 "id": "pr_raie",
 "ids": [
 "pr_raie"
 ],
-"section": "general",
-"text": "رَائِع."
+"section": "shared",
+"text": "رَائِع.",
+"sec": "general"
 },
 {
 "id": "rt_1",
@@ -4535,56 +5087,63 @@
 "r1",
 "r2"
 ],
-"section": "general",
-"text": "حَاوِلْ مَرَّةً أُخْرَى."
+"section": "shared",
+"text": "حَاوِلْ مَرَّةً أُخْرَى.",
+"sec": "general"
 },
 {
 "id": "rt_2",
 "ids": [
 "rt_2"
 ],
-"section": "general",
-"text": "قَرِيبٌ! حَاوِلْ مَرَّةً أُخْرَى."
+"section": "shared",
+"text": "قَرِيبٌ! حَاوِلْ مَرَّةً أُخْرَى.",
+"sec": "general"
 },
 {
 "id": "sh_true",
 "ids": [
 "sh_true"
 ],
-"section": "general",
-"text": "صَحِيح"
+"section": "shared",
+"text": "صَحِيح",
+"sec": "general"
 },
 {
 "id": "sh_false",
 "ids": [
 "sh_false"
 ],
-"section": "general",
-"text": "خَطَأ"
+"section": "shared",
+"text": "خَطَأ",
+"sec": "general"
 },
 {
 "id": "sh_next",
 "ids": [
 "sh_next"
 ],
-"section": "general",
-"text": "التَّالِي"
+"section": "shared",
+"text": "التَّالِي",
+"sec": "general"
 },
 {
 "id": "win",
 "ids": [
 "win"
 ],
-"section": "general",
-"text": "أَحْسَنْت، لَقَدْ أَنْهَيْتَ اللُّعْبَة."
+"section": "shared",
+"text": "أَحْسَنْت، لَقَدْ أَنْهَيْتَ اللُّعْبَة.",
+"sec": "general"
 },
 {
 "id": "win_fusha",
 "ids": [
 "win_fusha"
 ],
-"section": "general",
-"text": "أَحْسَنْت، انْتَهَيْنَا."
+"section": "shared",
+"text": "أَحْسَنْت، انْتَهَيْنَا.",
+"sec": "general"
 }
 ],
 "alreadyRecorded": {
@@ -4703,5 +5262,140 @@
 "tr_q_find_sea",
 "tr_q_find_air"
 ]
+},
+"tileMap": {
+"letters": [
+"letters",
+"letters_words"
+],
+"math": [
+"math"
+],
+"clock": [
+"clock"
+],
+"times": [
+"calendar"
+],
+"seasons": [
+"seasons",
+"clothes"
+],
+"body": [
+"body",
+"senses"
+],
+"animals": [
+"animals"
+],
+"sizes": [],
+"colors": [],
+"focus": [
+"focus"
+],
+"shapes": [
+"shapes"
+],
+"transport": [
+"transport"
+],
+"lang": [
+"lang"
+],
+"plural": [
+"plural"
+],
+"mc": [],
+"food": [],
+"zarf": [],
+"prof": [],
+"islamic": [],
+"problems": []
+},
+"tiles": [
+{
+"id": "letters",
+"name": "الحروف"
+},
+{
+"id": "math",
+"name": "الحساب"
+},
+{
+"id": "clock",
+"name": "الساعة"
+},
+{
+"id": "times",
+"name": "المواقيت"
+},
+{
+"id": "seasons",
+"name": "فصول السنة"
+},
+{
+"id": "body",
+"name": "أجزاء الجسم"
+},
+{
+"id": "animals",
+"name": "الحيوانات"
+},
+{
+"id": "sizes",
+"name": "الأحجام"
+},
+{
+"id": "colors",
+"name": "الألوان"
+},
+{
+"id": "focus",
+"name": "التركيز والانتباه"
+},
+{
+"id": "shapes",
+"name": "الأشكال الهندسية"
+},
+{
+"id": "transport",
+"name": "وسائل المواصلات"
+},
+{
+"id": "lang",
+"name": "أفعال وصفات"
+},
+{
+"id": "plural",
+"name": "المفرد والجمع"
+},
+{
+"id": "mc",
+"name": "المطابقة والتصنيف"
+},
+{
+"id": "food",
+"name": "الطَّعَامُ الْمُفِيدُ وَالضَّارُّ"
+},
+{
+"id": "zarf",
+"name": "ظَرْفُ الزَّمَانِ وَالْمَكَانِ"
+},
+{
+"id": "prof",
+"name": "الْمِهَنُ وَمُعِدَّاتُهَا"
+},
+{
+"id": "islamic",
+"name": "التَّرْبِيَةُ الإِسْلَامِيَّةُ"
+},
+{
+"id": "problems",
+"name": "حَلُّ الْمُشْكِلَاتِ"
+},
+{
+"id": "shared",
+"name": "أصوات مشتركة (تشجيع وتنقل)"
 }
+]
 }
