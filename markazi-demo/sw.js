@@ -5,11 +5,7 @@ const PRECACHE = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './icon-192.png',
-  './icon-512.png',
-  './icon-maskable-192.png',
-  './icon-maskable-512.png',
-  './apple-touch-icon.png'
+  './icon.svg'
 ];
 
 self.addEventListener('install', function (e) {
@@ -37,6 +33,8 @@ self.addEventListener('fetch', function (e) {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+
+  // صفحات: نحاول الشبكة الأول عشان التحديثات توصل، وبعدين الكاش لو مفيش نت
   if (req.mode === 'navigate') {
     e.respondWith(
       fetch(req).then(function (res) {
@@ -51,6 +49,8 @@ self.addEventListener('fetch', function (e) {
     );
     return;
   }
+
+  // ملفات ثابتة: الكاش الأول
   e.respondWith(
     caches.match(req, { ignoreSearch: true }).then(function (hit) {
       if (hit) return hit;
