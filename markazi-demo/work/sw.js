@@ -1,5 +1,5 @@
 /* مركزي - نسختي: عمل بدون إنترنت */
-const VERSION = 'markazi-work-1';
+const VERSION = 'markazi-work-2';
 const CACHE = 'markazi-work-' + VERSION;
 const PRECACHE = ['./', './index.html', './manifest.webmanifest', '../icon.svg'];
 
