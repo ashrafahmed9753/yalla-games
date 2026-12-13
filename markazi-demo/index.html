@@ -287,7 +287,7 @@ function renderManager(){
       '<td class="hide-sm">'+SHIFT(r.c.shift)+'</td>'+
       '<td class="num"><input class="allowinput" type="number" min="0" max="60" value="'+r.agreed+'" aria-label="عدد الجلسات المتفق عليها" onchange="setAllowance('+r.c.id+',this.value)"></td>'+
       '<td class="num ok"><bdi>'+r.done+'</bdi></td>'+
-      '<td class="num"><bdi>'+(r.agreed-r.done)+'</bdi></td>'+
+      '<td class="num"><bdi>'+(r.agreed-r.done-r.absent)+'</bdi></td>'+
       '<td class="num bad"><bdi>'+r.absent+'</bdi></td>'+
     '</tr>';
   }).join('');
@@ -304,12 +304,12 @@ function renderManager(){
       '<select onchange="setFilter(\'shift\',this.value)" aria-label="الشيفت"><option value="">كل الشيفتات</option><option value="morning"'+(F.shift==='morning'?' selected':'')+'>صباحي</option><option value="evening"'+(F.shift==='evening'?' selected':'')+'>مسائي</option></select>'+
       '<select onchange="setFilter(\'sp\',this.value)" aria-label="الأخصائي">'+spOpts+'</select>'+
       '<input class="wide" type="text" value="'+esc(F.q)+'" placeholder="بحث باسم الطفل" onchange="setFilter(\'q\',this.value)" aria-label="بحث باسم الطفل">'+
-      '<a class="btn primary" href="#/new" style="text-decoration:none">+ إضافة طفل</a>'+
+      '<div style="display:flex;gap:8px"><a class="btn primary" href="#/new" style="text-decoration:none;flex:1">+ إضافة طفل</a><button class="btn" type="button" style="flex:1" onclick="exportXlsx()">⤓ تصدير إكسل</button></div>'+
     '</div>'+
     '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap">'+
       '<div class="muted small">'+rows.length+' طفل في الجدول · عدد الجلسات المتفق عليها يتعدل من العمود</div>'+
     '</div>'+
-    '<div class="tablewrap"><table><thead><tr><th class="num hide-sm">#</th><th>الطفل</th><th class="hide-sm">الأخصائي</th><th class="hide-sm">الشيفت</th><th class="num">المتفق</th><th class="num">اتعمل</th><th class="num">الفاضل</th><th class="num">غياب</th></tr></thead>'+
+    '<div class="tablewrap"><table><thead><tr><th class="num hide-sm">#</th><th>الطفل</th><th class="hide-sm">الأخصائي</th><th class="hide-sm">الشيفت</th><th class="num">المتفق</th><th class="num">حضر</th><th class="num">الفاضل</th><th class="num">غياب</th></tr></thead>'+
     '<tbody>'+(bodyRows||'<tr><td colspan="8" style="text-align:center;padding:24px">ما في نتائج</td></tr>')+'</tbody>'+
     '<tfoot><tr><td class="hide-sm"></td><td>الإجمالي</td><td class="hide-sm"></td><td class="hide-sm"></td><td class="num"><bdi>'+t.agreed+'</bdi></td><td class="num"><bdi>'+t.done+'</bdi></td><td class="num"><bdi>'+(t.agreed-t.done)+'</bdi></td><td class="num"><bdi>'+t.absent+'</bdi></td></tr></tfoot>'+
     '</table></div><p class="hint">الجلسات والغياب محسوبة على شهر '+esc(arabicMonth(curMonth()))+' حتى اليوم.</p></div>';
@@ -335,8 +335,8 @@ function renderChild(id, isNew){
   }).join('');
   var strip=isNew?'':'<div class="stats" style="margin:10px 0 14px">'+
     '<div class="stat"><div class="k">المتفق</div><div class="v"><bdi>'+c.allowance+'</bdi></div></div>'+
-    '<div class="stat"><div class="k">اتعمل</div><div class="v"><bdi>'+e.done+'</bdi></div></div>'+
-    '<div class="stat"><div class="k">الفاضل</div><div class="v"><bdi>'+(c.allowance-e.done)+'</bdi></div></div>'+
+    '<div class="stat"><div class="k">حضر</div><div class="v"><bdi>'+e.done+'</bdi></div></div>'+
+    '<div class="stat"><div class="k">الفاضل</div><div class="v"><bdi>'+(c.allowance-e.done-e.absent)+'</bdi></div></div>'+
     '<div class="stat"><div class="k">غياب</div><div class="v"><bdi>'+e.absent+'</bdi></div></div></div>';
   var html='<div class="wrap">'+takeFlash()+
     '<div class="tabs"><a class="on" href="#/m">الأطفال</a><a href="#/staff">الأخصائيون</a></div>'+
@@ -395,7 +395,7 @@ function renderSpecialist(id){
   var kidRows=rows.map(function(r){
     return '<tr><td class="name"><a href="#/child/'+r.c.id+'">'+esc(r.c.name)+'</a></td><td class="hide-sm">'+SHIFT(r.c.shift)+'</td>'+
       '<td class="num"><bdi>'+r.agreed+'</bdi></td><td class="num ok"><bdi>'+r.done+'</bdi></td>'+
-      '<td class="num"><bdi>'+(r.agreed-r.done)+'</bdi></td><td class="num bad"><bdi>'+r.absent+'</bdi></td>'+
+      '<td class="num"><bdi>'+(r.agreed-r.done-r.absent)+'</bdi></td><td class="num bad"><bdi>'+r.absent+'</bdi></td>'+
       '<td class="num">'+(r.today==='present'?'<span class="pill ok">حضر</span>':r.today==='absent'?'<span class="pill bad">غاب</span>':'<span class="pill grey">ما تسجلش</span>')+'</td></tr>';
   }).join('');
   return '<div class="wrap">'+takeFlash()+tabsManager('staff')+
@@ -409,7 +409,7 @@ function renderSpecialist(id){
     '</div>'+
     '<div class="sec-title"><h2>أسبوعه</h2><span class="mini">آخر 7 أيام</span></div><div class="week">'+week+'</div>'+
     '<div class="sec-title"><h2>أطفاله</h2><span class="mini">'+rows.length+' طفل · '+todayMarked+' سُجّل اليوم</span></div>'+
-    '<div class="tablewrap"><table><thead><tr><th>الطفل</th><th class="hide-sm">الشيفت</th><th class="num">المتفق</th><th class="num">اتعمل</th><th class="num">الفاضل</th><th class="num">غياب</th><th class="num">اليوم</th></tr></thead>'+
+    '<div class="tablewrap"><table><thead><tr><th>الطفل</th><th class="hide-sm">الشيفت</th><th class="num">المتفق</th><th class="num">حضر</th><th class="num">الفاضل</th><th class="num">غياب</th><th class="num">اليوم</th></tr></thead>'+
     '<tbody>'+(kidRows||'<tr><td colspan="7" style="text-align:center;padding:24px">ما في أطفال مسندين لهذا الأخصائي</td></tr>')+'</tbody></table></div>'+
     '<p class="hint">الأرقام على شهر '+esc(arabicMonth(curMonth()))+' حتى اليوم.</p></div>';
 }
@@ -424,11 +424,11 @@ function renderMarking(spId){
   }).sort(function(a,b){ return a.c.name.localeCompare(b.c.name,'ar'); });
   var marked=rows.filter(function(r){ return r.today; }).length;
   var cards=rows.map(function(r){
-    var remaining=r.agreed-r.done, pctv=r.agreed>0?Math.min(100,Math.round(r.done/r.agreed*100)):0, rec=r.today;
+    var remaining=r.agreed-r.done-r.absent, pctv=r.agreed>0?Math.min(100,Math.round(r.done/r.agreed*100)):0, rec=r.today;
     var pill=remaining<=0?'<span class="pill warn">خلصت الباقة</span>':(r.absent>=3?'<span class="pill bad">غياب '+r.absent+'</span>':'<span class="pill grey">الفاضل '+remaining+'</span>');
     return '<div class="child '+(rec?'rec-'+rec:'')+'" data-child="'+r.c.id+'">'+
       '<div class="child-head"><span class="name">'+esc(r.c.name)+'</span>'+pill+'</div>'+
-      '<div class="counts"><span>المتفق <b><bdi>'+r.agreed+'</bdi></b></span><span>اتعمل <b><bdi>'+r.done+'</bdi></b></span><span>الفاضل <b><bdi>'+remaining+'</bdi></b></span><span class="bad">غياب <b><bdi>'+r.absent+'</bdi></b></span></div>'+
+      '<div class="counts"><span>المتفق <b><bdi>'+r.agreed+'</bdi></b></span><span>حضر <b><bdi>'+r.done+'</bdi></b></span><span>الفاضل <b><bdi>'+remaining+'</bdi></b></span><span class="bad">غياب <b><bdi>'+r.absent+'</bdi></b></span></div>'+
       '<div class="bar"><i class="'+(remaining<=0?'full':'')+'" style="width:'+pctv+'%"></i></div>'+
       '<div class="actions"><button class="btn ok '+(rec==='present'?'':'ghost')+'" onclick="mark('+r.c.id+',\'present\')">✓ حضر</button>'+
       '<button class="btn bad '+(rec==='absent'?'':'ghost')+'" onclick="mark('+r.c.id+',\'absent\')">✗ غاب</button></div>'+
@@ -460,6 +460,155 @@ function renderStaff(){
     '<div class="datebar"><span>'+esc(arabicMonth(m))+'</span><span class="tag">'+S.specialists.length+' أخصائي</span><span class="tag">'+activeKids+' طفل</span></div>'+
     '<p class="hint" style="margin:0 0 10px">اضغط على أي أخصائي تشوف صفحته كاملة: أطفاله وأسبوعه وحمله.</p>'+
     '<div class="sp-list">'+cards+'</div></div>';
+}
+
+
+/* ---------- تصدير إكسل ---------- */
+var CRC_TABLE = (function () {
+  var t = new Int32Array(256);
+  for (var n = 0; n < 256; n++) {
+    var c = n;
+    for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1;
+    t[n] = c;
+  }
+  return t;
+})();
+function crc32(bytes) {
+  var c = -1;
+  for (var i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+  return (c ^ -1) >>> 0;
+}
+function concatBytes(arrs) {
+  var len = 0;
+  arrs.forEach(function (a) { len += a.length; });
+  var out = new Uint8Array(len);
+  var p = 0;
+  arrs.forEach(function (a) { out.set(a, p); p += a.length; });
+  return out;
+}
+function zipStore(files) {
+  var enc = new TextEncoder();
+  var chunks = [];
+  var central = [];
+  var offset = 0;
+  files.forEach(function (f) {
+    var nameBytes = enc.encode(f.name);
+    var data = typeof f.data === 'string' ? enc.encode(f.data) : f.data;
+    var crc = crc32(data);
+    var local = new Uint8Array(30);
+    var dv = new DataView(local.buffer);
+    dv.setUint32(0, 0x04034b50, true);
+    dv.setUint16(4, 20, true);
+    dv.setUint16(6, 0x0800, true);
+    dv.setUint16(8, 0, true);
+    dv.setUint16(10, 0, true);
+    dv.setUint16(12, 0, true);
+    dv.setUint32(14, crc, true);
+    dv.setUint32(18, data.length, true);
+    dv.setUint32(22, data.length, true);
+    dv.setUint16(26, nameBytes.length, true);
+    dv.setUint16(28, 0, true);
+    chunks.push(local, nameBytes, data);
+    var cd = new Uint8Array(46);
+    var cv = new DataView(cd.buffer);
+    cv.setUint32(0, 0x02014b50, true);
+    cv.setUint16(4, 20, true);
+    cv.setUint16(6, 20, true);
+    cv.setUint16(8, 0x0800, true);
+    cv.setUint16(10, 0, true);
+    cv.setUint16(12, 0, true);
+    cv.setUint16(14, 0, true);
+    cv.setUint32(16, crc, true);
+    cv.setUint32(20, data.length, true);
+    cv.setUint32(24, data.length, true);
+    cv.setUint16(28, nameBytes.length, true);
+    cv.setUint16(30, 0, true);
+    cv.setUint16(32, 0, true);
+    cv.setUint16(34, 0, true);
+    cv.setUint16(36, 0, true);
+    cv.setUint32(38, 0, true);
+    cv.setUint32(42, offset, true);
+    central.push(cd, nameBytes);
+    offset += 30 + nameBytes.length + data.length;
+  });
+  var centralBytes = concatBytes(central);
+  var end = new Uint8Array(22);
+  var ev = new DataView(end.buffer);
+  ev.setUint32(0, 0x06054b50, true);
+  ev.setUint16(8, files.length, true);
+  ev.setUint16(10, files.length, true);
+  ev.setUint32(12, centralBytes.length, true);
+  ev.setUint32(16, offset, true);
+  return new Blob([concatBytes(chunks), centralBytes, end], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+}
+function colName(n) {
+  var s = '';
+  while (n > 0) { var r = (n - 1) % 26; s = String.fromCharCode(65 + r) + s; n = Math.floor((n - 1) / 26); }
+  return s;
+}
+function buildSheetXml(rows, widths) {
+  var body = rows.map(function (cells, ri) {
+    var r = ri + 1;
+    var style = ri === 0 ? ' s="1"' : '';
+    var cs = cells.map(function (val, ci) {
+      var ref = colName(ci + 1) + r;
+      if (typeof val === 'number' && isFinite(val)) return '<c r="' + ref + '"' + style + '><v>' + val + '</v></c>';
+      return '<c r="' + ref + '"' + style + ' t="inlineStr"><is><t xml:space="preserve">' + esc(val) + '</t></is></c>';
+    }).join('');
+    return '<row r="' + r + '">' + cs + '</row>';
+  }).join('');
+  var cols = (widths || []).map(function (w, i) {
+    return '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '" customWidth="1"/>';
+  }).join('');
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>' +
+    '<sheetViews><sheetView rightToLeft="1" workbookViewId="0" tabSelected="1"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>' +
+    '<cols>' + cols + '</cols><sheetData>' + body + '</sheetData></worksheet>';
+}
+var STYLES_XML = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+  '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts>' +
+  '<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFDDEEE9"/><bgColor indexed="64"/></patternFill></fill></fills>' +
+  '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>' +
+  '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+  '<cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs>' +
+  '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+function buildXlsxBlob(rows, sheetName, widths) {
+  var files = [
+    { name: '[Content_Types].xml', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>' },
+    { name: '_rels/.rels', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>' },
+    { name: 'xl/workbook.xml', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="' + esc(sheetName) + '" sheetId="1" r:id="rId1"/></sheets></workbook>' },
+    { name: 'xl/_rels/workbook.xml.rels', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>' },
+    { name: 'xl/styles.xml', data: STYLES_XML },
+    { name: 'xl/worksheets/sheet1.xml', data: buildSheetXml(rows, widths) }
+  ];
+  return zipStore(files);
+}
+function exportData() {
+  var rows = filteredChildren(), t = totalsOf(rows);
+  var data = [['#', 'الطفل', 'الأخصائي', 'الشيفت', 'المتفق', 'حضر', 'الفاضل', 'غياب']];
+  rows.forEach(function (r, i) {
+    data.push([i + 1, r.c.name, spNames(r.c) || 'بدون أخصائي', SHIFT(r.c.shift), r.agreed, r.done, r.agreed - r.done - r.absent, r.absent]);
+  });
+  data.push(['', 'الإجمالي', '', '', t.agreed, t.done, t.agreed - t.done - t.absent, t.absent]);
+  return { rows: data, name: 'جلسات ' + arabicMonth(curMonth()) };
+}
+function exportXlsxBlob() {
+  var d = exportData();
+  return buildXlsxBlob(d.rows, d.name, [5, 26, 22, 10, 9, 9, 9, 9]);
+}
+function exportXlsx() {
+  var blob = exportXlsxBlob();
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = 'markazi-' + todayStr() + '.xlsx';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(url); }, 3000);
 }
 
 /* ---------- أحداث ---------- */
