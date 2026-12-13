@@ -1,5 +1,5 @@
 /* مركزي - خدمة العمل بدون إنترنت للنسخة التجريبية */
-const VERSION = 'markazi-demo-1';
+const VERSION = 'markazi-demo-2';
 const CACHE = 'markazi-' + VERSION;
 const PRECACHE = [
   './',
