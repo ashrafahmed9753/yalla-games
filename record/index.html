@@ -102,7 +102,7 @@
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="lines.js?v=14"></script>
+<script src="lines.js?v=15"></script>
 <script>
 (function(){
   var LINES = window.YG_LINES.lines, SEC = {}, ORDER = [], TILES = window.YG_LINES.tiles || [];
@@ -392,8 +392,7 @@
       LINES.forEach(function(l){
         if(l.section === sid && !(state[l.id] && !state[l.id].mine)){ state[l.id] = {mine:true}; dbMinePut(l.id, true); n++; }
       });
-  function goHash(){ try{ if(!location.hash) return false; var hs=location.hash.replace('#','').replace('sec-',''); var he=document.getElementById('sec-'+hs); if(he){ he.scrollIntoView({block:'start'}); return true; } }catch(e){} return false; }
-  [250,700,1300,2000,3000].forEach(function(ms){ setTimeout(goHash,ms); });
+
       render(); updateProgress(); applyFilter();
       toast('اتشال القسم كله: ' + n + ' سطر');
       return;
@@ -542,7 +541,7 @@
     render(); updateProgress(); applyFilter();
     document.getElementById('intro').innerHTML =
       document.getElementById('intro').innerHTML +
-      '<br><span style="font-size:12px;color:#64748b">عدد الأسطر: ' + TOTAL + ' — صيغة التسجيل: ' + (MIME || 'افتراضي المتصفح') + ' — نسخة الصفحة 18</span>';
+      '<br><span style="font-size:12px;color:#64748b">عدد الأسطر: ' + TOTAL + ' — صيغة التسجيل: ' + (MIME || 'افتراضي المتصفح') + ' — نسخة الصفحة 19</span>';
   }).catch(function(e){
     console.error(e); warnNoDB(); render(); updateProgress(); applyFilter();
   });
@@ -551,6 +550,9 @@
     if(rec){ e.preventDefault(); e.returnValue = ''; }
   });
 })();
+</script>
+<script>
+(function(){var hs=(location.hash||'').replace('#','').replace('sec-','');if(!hs)return;var n=0;var t=setInterval(function(){var el=document.getElementById('sec-'+hs);if(el){el.scrollIntoView({block:'start'});clearInterval(t);}else if(++n>50){clearInterval(t);}},150);})();
 </script>
 </body>
 </html>
