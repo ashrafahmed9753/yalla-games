@@ -102,7 +102,7 @@
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="lines.js?v=12"></script>
+<script src="lines.js?v=13"></script>
 <script>
 (function(){
   var LINES = window.YG_LINES.lines, SEC = {}, ORDER = [], TILES = window.YG_LINES.tiles || [];
@@ -392,7 +392,8 @@
       LINES.forEach(function(l){
         if(l.section === sid && !(state[l.id] && !state[l.id].mine)){ state[l.id] = {mine:true}; dbMinePut(l.id, true); n++; }
       });
-  try{ if(location.hash){ var hs=location.hash.replace('#',''); var he=document.getElementById('sec-'+hs)||document.getElementById('sec-'+hs.replace('sec-','')); if(he) setTimeout(function(){he.scrollIntoView({block:'start'});},300); } }catch(e){}
+  function goHash(){ try{ if(!location.hash) return false; var hs=location.hash.replace('#','').replace('sec-',''); var he=document.getElementById('sec-'+hs); if(he){ he.scrollIntoView({block:'start'}); return true; } }catch(e){} return false; }
+  setTimeout(function(){ if(!goHash()) setTimeout(goHash,900); },400);
       render(); updateProgress(); applyFilter();
       toast('اتشال القسم كله: ' + n + ' سطر');
       return;
@@ -541,7 +542,7 @@
     render(); updateProgress(); applyFilter();
     document.getElementById('intro').innerHTML =
       document.getElementById('intro').innerHTML +
-      '<br><span style="font-size:12px;color:#64748b">عدد الأسطر: ' + TOTAL + ' — صيغة التسجيل: ' + (MIME || 'افتراضي المتصفح') + ' — نسخة الصفحة 16</span>';
+      '<br><span style="font-size:12px;color:#64748b">عدد الأسطر: ' + TOTAL + ' — صيغة التسجيل: ' + (MIME || 'افتراضي المتصفح') + ' — نسخة الصفحة 17</span>';
   }).catch(function(e){
     console.error(e); warnNoDB(); render(); updateProgress(); applyFilter();
   });
