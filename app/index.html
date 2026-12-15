@@ -42,7 +42,7 @@
 (function(){if(!('serviceWorker' in navigator))return;
 var hadCtl=!!navigator.serviceWorker.controller;
 navigator.serviceWorker.addEventListener('controllerchange',function(){if(hadCtl){hadCtl=false;location.reload()}});
-var BUILD='app13-59f8321c',VTRIES={};try{window.BUILD=BUILD}catch(e){}
+var BUILD='app18-59f8321c',VTRIES={};try{window.BUILD=BUILD}catch(e){}
 try{VTRIES=JSON.parse(sessionStorage.getItem('yg_vtry')||'{}')||{}}catch(e){VTRIES={}}
 function reloadFor(v){var t=VTRIES[v]||0;if(t>=2)return;VTRIES[v]=t+1;
 try{sessionStorage.setItem('yg_vtry',JSON.stringify(VTRIES))}catch(e){}
@@ -68,5 +68,35 @@ function start(){navigator.serviceWorker.getRegistration('./').then(function(r){
 window.addEventListener('load',function(){start();setTimeout(start,1500);try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}});
 window.addEventListener('online',start);document.addEventListener('visibilitychange',function(){if(!document.hidden)start()});
 })();
-</script></body>
+</script>  <script>
+    /* زر الرجوع: اللعبة بتحفظ الشاشات في الذاكرة، فكان زر الرجوع في المتصفح أو الجهاز
+       بيخرج من اللعبة كلها. الكود ده بيدّي المتصفح سجل، وبيحوّل الرجوع لنفس حركة
+       زر الرجوع اللي على الشاشة. على الرئيسية مفيش زر رجوع، فالرجوع بيخرج عادي. */
+    (function () {
+      var busy = 0;
+      function backButton() {
+        var bs = document.querySelectorAll('button');
+        for (var i = 0; i < bs.length; i++) {
+          var t = (bs[i].textContent || '').replace(/\s+/g, ' ').trim();
+          if (!t) continue;
+          if (t.charAt(0) === '\uD83C\uDFE0') return bs[i];
+          if (t.charAt(0) === '\u21A9') return bs[i];
+          if (t.indexOf('رجوع') === 0) return bs[i];
+        }
+        return null;
+      }
+      function push() { try { history.pushState({ yalla: 1 }, '', location.href); } catch (e) {} }
+      window.addEventListener('popstate', function () {
+        var b = backButton();
+        if (b && !busy) {
+          busy = 1;
+          try { b.click(); } catch (e) {}
+          push();
+          setTimeout(function () { busy = 0; }, 80);
+        }
+      });
+      push();
+    })();
+  </script>
+</body>
 </html>
