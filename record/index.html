@@ -102,13 +102,13 @@
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="lines.js?v=15"></script>
+<script src="lines.js?v=16"></script>
 <script>
 (function(){
   var LINES = window.YG_LINES.lines, SEC = {}, ORDER = [], TILES = window.YG_LINES.tiles || [];
   TILES.forEach(function(t){ SEC[t.id] = t.name; ORDER.push(t.id); });
   var TILE = {}; TILES.forEach(function(t){ TILE[t.id] = t; });
-  var TOTAL = LINES.length;
+  var TOTAL = LINES.length; var PRIMARY_N = LINES.filter(function(l){ return !(TILE[l.section]||{}).extra; }).length;
   var ALL = TILES.reduce(function(a,t){ return a + (t.total||0); }, 0);
   var NOTNEEDED = TILES.reduce(function(a,t){ return a + (t.recorded||0); }, 0);
   document.getElementById('tot').textContent = TOTAL;
@@ -348,12 +348,13 @@
 
   function render(){
     var host = document.getElementById('list');
-    host.innerHTML = '';
+    host.innerHTML = ''; window.__xdiv = 0;
     var bySec = {};
     LINES.forEach(function(l){ (bySec[l.section] = bySec[l.section] || []).push(l); });
     ORDER.forEach(function(sid){
       var t = TILE[sid] || {total:0, recorded:0, missing:0};
       var arr = bySec[sid] || [];
+      if(t.extra && !window.__xdiv){ window.__xdiv = 1; var dv = document.createElement('div'); dv.id='sec-extra'; dv.style.cssText='margin:26px 12px 8px;padding:12px;max-width:616px;margin-left:auto;margin-right:auto;background:#fef3c7;border:2px solid #f59e0b;border-radius:12px;font-weight:800;font-size:16px;color:#92400e;text-align:center'; dv.textContent = 'إضافي — الأقسام دي بعد الـ' + PRIMARY_N + ' سطر الأساسيين'; host.appendChild(dv); }
       var h = document.createElement('div');
       h.className = 'sec'; h.dataset.sec = sid; h.id = 'sec-' + sid;
       var info;
@@ -541,7 +542,7 @@
     render(); updateProgress(); applyFilter();
     document.getElementById('intro').innerHTML =
       document.getElementById('intro').innerHTML +
-      '<br><span style="font-size:12px;color:#64748b">عدد الأسطر: ' + TOTAL + ' — صيغة التسجيل: ' + (MIME || 'افتراضي المتصفح') + ' — نسخة الصفحة 19</span>';
+      '<br><span style="font-size:12px;color:#64748b">عدد الأسطر: ' + TOTAL + ' — صيغة التسجيل: ' + (MIME || 'افتراضي المتصفح') + ' — نسخة الصفحة 20</span>';
   }).catch(function(e){
     console.error(e); warnNoDB(); render(); updateProgress(); applyFilter();
   });
