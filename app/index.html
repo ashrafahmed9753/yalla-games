@@ -42,7 +42,7 @@
 (function(){if(!('serviceWorker' in navigator))return;
 var hadCtl=!!navigator.serviceWorker.controller;
 navigator.serviceWorker.addEventListener('controllerchange',function(){if(hadCtl){hadCtl=false;location.reload()}});
-var BUILD='app18-59f8321c',VTRIES={};try{window.BUILD=BUILD}catch(e){}
+var BUILD='app19-59f8321c',VTRIES={};try{window.BUILD=BUILD}catch(e){}
 try{VTRIES=JSON.parse(sessionStorage.getItem('yg_vtry')||'{}')||{}}catch(e){VTRIES={}}
 function reloadFor(v){var t=VTRIES[v]||0;if(t>=2)return;VTRIES[v]=t+1;
 try{sessionStorage.setItem('yg_vtry',JSON.stringify(VTRIES))}catch(e){}
@@ -85,17 +85,21 @@ window.addEventListener('online',start);document.addEventListener('visibilitycha
         }
         return null;
       }
-      function push() { try { history.pushState({ yalla: 1 }, '', location.href); } catch (e) {} }
+      var pushed = 0;
+      function push() { if (pushed) return; pushed = 1; try { history.pushState({ yalla: 1 }, '', location.href); } catch (e) {} }
       window.addEventListener('popstate', function () {
         var b = backButton();
         if (b && !busy) {
           busy = 1;
           try { b.click(); } catch (e) {}
-          push();
           setTimeout(function () { busy = 0; }, 80);
         }
+        pushed = 0;
       });
-      push();
+      /* الإضافة لسجل المتصفح لازم تحصل بعد لمسة حقيقية، وإلا كروم بيتخطاها عند الرجوع */
+      ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(function (ev) {
+        window.addEventListener(ev, push, true);
+      });
     })();
   </script>
 </body>
