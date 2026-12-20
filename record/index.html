@@ -299,10 +299,10 @@
     var giveUp = setTimeout(function(){
       if(done) return;
       done = true;
-      resetRec('الميكروفون مش بيرد — اقفل الصفحة وافتحها وجرّب');
-    }, 8000);
+      resetRec('الميكروفون لسه مش فاتح — اضغط «سجّل» تاني، ولو طلعت رسالة إذن من المتصفح اضغط «سماح»');
+    }, 12000);
     getStream().then(function(s){
-      if(done) return null;
+      if(done){ if(liveStream(s)) toast('الميكروفون اتفتح — اضغط «سجّل» تاني'); return null; }
       if(liveStream(s)) return s;
       stream = null;
       return getStream();
