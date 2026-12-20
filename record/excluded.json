@@ -1,5 +1,5 @@
 {
- "rev": 2,
+ "rev": 3,
  "sections": [
   "animals"
  ],
@@ -181,6 +181,7 @@
   "sizes_17",
   "sizes_18",
   "sizes_19",
+  "sizes_20",
   "sizes_21",
   "sizes_22",
   "sizes_23",
