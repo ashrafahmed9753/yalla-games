@@ -611,6 +611,14 @@
     });
   });
 
+  if(!TOTAL){
+    var host = document.getElementById('list');
+    var box = document.createElement('div');
+    box.className = 'empty';
+    box.style.cssText = 'max-width:616px;margin:24px auto;background:#ecfdf5;border:1px solid #6ee7b7;color:#065f46;border-radius:14px;padding:16px;font-size:15px;line-height:1.8;text-align:center';
+    box.innerHTML = 'كل أسطر اللعبة عندها تسجيل بصوتك ✓<br><span style="font-size:13px;color:#047857">مفيش حاجة ناقصة تسجلها. لو حابب تعيد تسجيل سطر معيّن قوللي وأرجّعه للقايمة.</span>';
+    if(host && host.parentNode) host.parentNode.insertBefore(box, host);
+  }
   render(); updateProgress(); applyFilter();
   openDB().then(function(){
     return dbAll();
