@@ -67,6 +67,10 @@
     padding:10px 16px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;max-width:90vw;text-align:center}
   .toast.on{opacity:1}
   .empty{text-align:center;color:var(--muted);padding:28px 12px;font-size:15px}
+  .item{content-visibility:auto;contain-intrinsic-size:0 210px}
+  .item.skip{opacity:.5}
+  #skipnote{text-align:center;font-size:13px;color:#b45309;margin:10px auto;max-width:616px}
+  #skipnote button{background:#fde68a;border:1px solid #f59e0b;color:#92400e;border-radius:9px;padding:5px 10px;font-size:13px;font-weight:700}
 </style>
 </head>
 <body>
@@ -95,6 +99,7 @@
   <button data-f="done">المسجل</button>
 </div>
 
+<div id="skipnote"></div>
 <div id="list"></div>
 <div class="foot">
   <button id="zip">⬇︎ نزّل التسجيلات (zip)</button>
@@ -102,7 +107,7 @@
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="lines.js?v=16"></script>
+<script src="lines.js?v=17"></script>
 <script>
 (function(){
   var LINES = window.YG_LINES.lines, SEC = {}, ORDER = [], TILES = window.YG_LINES.tiles || [];
@@ -118,6 +123,8 @@
   document.getElementById('cnt').textContent = TOTAL ? '0' : '0';
 
   var state = {};      // id -> {dur, ext, mime}
+  var SKIP = (function(){ try{ return new Set(JSON.parse(sessionStorage.getItem('yg_skip')||'[]')); }catch(e){ return new Set(); } })();
+  function saveSkip(){ try{ sessionStorage.setItem('yg_skip', JSON.stringify(Array.from(SKIP))); }catch(e){} }
   var store = null;    // IndexedDB
 
   function openDB(){
@@ -212,6 +219,7 @@
   }
 
   var stream = null, rec = null, recId = null, t0 = 0, tick = null;
+  var starting = false, watchdog = null;
 
   function pickMime(){
     var list = ['audio/mp4;codecs=mp4a.40.2','audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus'];
@@ -223,8 +231,13 @@
   var MIME = pickMime();
   var EXT = /mp4/.test(MIME) ? 'm4a' : (/ogg/.test(MIME) ? 'ogg' : 'webm');
 
+  function liveStream(s){
+    try{ return !!(s && s.getAudioTracks && s.getAudioTracks().some(function(t){ return t.readyState === 'live'; })); }catch(e){ return false; }
+  }
+
   function getStream(){
-    if(stream) return Promise.resolve(stream);
+    if(liveStream(stream)) return Promise.resolve(stream);
+    stream = null;
     return navigator.mediaDevices.getUserMedia({audio:{
       echoCancellation:false, noiseSuppression:false, autoGainControl:false, channelCount:1
     }}).then(function(s){ stream = s; return s; });
@@ -247,49 +260,109 @@
     var p = TOTAL ? Math.max(n > 0 ? 1 : 0, Math.round(n*100/TOTAL)) : 0;
     document.getElementById('prog').style.width = p + '%';
     document.getElementById('pct').textContent = p + '%';
+    var sn = document.getElementById('skipnote');
+    if(sn) sn.innerHTML = SKIP.size ? ('متخطّي في الجلسة دي: ' + SKIP.size + ' <button id="unskipall">رجّعهم</button>') : '';
+  }
+
+  // Anything that leaves the recorder in a half state goes through here, so a
+  // failed or orphaned take can never lock the page.
+  function resetRec(msg){
+    clearInterval(tick); tick = null;
+    clearTimeout(watchdog); watchdog = null;
+    starting = false;
+    if(rec){ try{ if(rec.state !== 'inactive') rec.stop(); }catch(e){} }
+    rec = null; recId = null;
+    document.querySelectorAll('.item.cur').forEach(function(el){ el.classList.remove('cur'); });
+    document.querySelectorAll('[data-act="stop"]').forEach(function(b){
+      b.dataset.act = 'rec'; b.className = 'rec'; b.textContent = '🎙 سجّل';
+    });
+    document.querySelectorAll('[data-act="rec"][disabled]').forEach(function(b){
+      b.disabled = false; b.textContent = '🎙 سجّل';
+    });
+    document.querySelectorAll('.item .timer').forEach(function(t){ t.textContent = ''; });
+    document.querySelectorAll('.item').forEach(function(el){
+      var pb = el.querySelector('[data-act="play"]'); if(pb) pb.disabled = !(state[el.dataset.id] && !state[el.dataset.id].mine);
+    });
+    if(msg) toast(msg);
   }
 
   function startRec(id, itemEl){
-    if(rec) return;
+    if(starting) return;
+    if(rec){
+      if(rec.state === 'inactive'){ resetRec(); }
+      else { stopRec(); setTimeout(function(){ startRec(id, itemEl); }, 400); return; }
+    }
+    starting = true;
+    var rb0 = itemEl.querySelector('[data-act="rec"]');
+    if(rb0){ rb0.disabled = true; rb0.textContent = '🎙 بيفتح الميكروفون…'; }
+    var done = false;
+    var giveUp = setTimeout(function(){
+      if(done) return;
+      done = true;
+      resetRec('الميكروفون مش بيرد — اقفل الصفحة وافتحها وجرّب');
+    }, 8000);
     getStream().then(function(s){
+      if(done) return null;
+      if(liveStream(s)) return s;
+      stream = null;
+      return getStream();
+    }).then(function(s){
+      if(done || !s) return;
       var chunks = [];
-      rec = new MediaRecorder(s, MIME ? {mimeType:MIME} : undefined);
-      recId = id;
-      rec.ondataavailable = function(e){ if(e.data && e.data.size) chunks.push(e.data); };
-      rec.onstop = function(){
-        var blob = new Blob(chunks, {type: (rec.mimeType || MIME || 'audio/webm')});
-        var mime = rec.mimeType || MIME || 'audio/webm';
+      var r = new MediaRecorder(s, MIME ? {mimeType:MIME} : undefined);
+      r.ondataavailable = function(e){ if(e.data && e.data.size) chunks.push(e.data); };
+      r.onerror = function(){ done = true; clearTimeout(giveUp); resetRec('حصل خطأ في التسجيل — جرّب تاني'); };
+      r.onstop = function(){
+        done = true; clearTimeout(giveUp);
+        var blob = new Blob(chunks, {type: (r.mimeType || MIME || 'audio/webm')});
+        var mime = r.mimeType || MIME || 'audio/webm';
         var ext = /mp4/.test(mime) ? 'm4a' : (/ogg/.test(mime) ? 'ogg' : 'webm');
+        var dur = Date.now()-t0;
         var el = document.querySelector('[data-id="'+CSS.escape(id)+'"]');
-        if(blob.size < 800){
+        var mine = (rec === r);            // a newer take may already be running
+        if(mine){
+          rec = null; recId = null; starting = false;
+          clearInterval(tick); tick = null; clearTimeout(watchdog); watchdog = null;
+          document.querySelectorAll('.item.cur').forEach(function(x){ x.classList.remove('cur'); });
+          document.querySelectorAll('[data-act="stop"]').forEach(function(b){
+            b.dataset.act = 'rec'; b.className = 'rec'; b.textContent = '🎙 سجّل';
+          });
+          document.querySelectorAll('[data-act="rec"][disabled]').forEach(function(b){ b.disabled = false; b.textContent = '🎙 سجّل'; });
+        }
+        if(blob.size < 800 || dur < 300){
           toast('التسجيل قصير جدًّا، جرّب تاني');
         } else {
-          state[id] = {dur: Date.now()-t0, ext: ext, mime: mime, blob: blob};
-          dbPut(id, {blob: blob, ext: ext, mime: mime, dur: Date.now()-t0}).then(function(){
-            if(el){ el.classList.add('done'); paint(el, id); }
-            updateProgress(); applyFilter();
-            toast('تم ✔');
-          });
+          state[id] = {dur: dur, ext: ext, mime: mime, blob: blob};
+          dbPut(id, {blob: blob, ext: ext, mime: mime, dur: dur}).then(function(){});
+          toast('تم ✔');
         }
-        rec = null; recId = null; clearInterval(tick);
         if(el){ var t = el.querySelector('.timer'); if(t) t.textContent=''; paint(el, id); }
+        updateProgress(); applyFilter();
       };
+      rec = r; recId = id;
       t0 = Date.now();
-      rec.start();
+      r.start();
+      clearTimeout(giveUp);
       itemEl.classList.add('cur');
-      var rb = itemEl.querySelector('[data-act="rec"]');
-      if(rb){ rb.dataset.act = 'stop'; rb.className = 'stop'; rb.textContent = '⏹ إيقاف'; }
+      var rb = itemEl.querySelector('[data-act="rec"]') || rb0;
+      if(rb){ rb.dataset.act = 'stop'; rb.className = 'stop'; rb.textContent = '⏹ إيقاف'; rb.disabled = false; }
       var pb = itemEl.querySelector('[data-act="play"]'); if(pb) pb.disabled = true;
       var timer = itemEl.querySelector('.timer');
       tick = setInterval(function(){ if(timer) timer.textContent = '● ' + fmt(Date.now()-t0); }, 200);
+      watchdog = setTimeout(function(){
+        if(rec === r){ stopRec(); toast('وقف التسجيل بعد ٢٠ ثانية'); }
+      }, 20000);
     }).catch(function(err){
-      toast('محتاج إذن الميكروفون من إعدادات المتصفح');
+      done = true; clearTimeout(giveUp);
       console.error(err);
+      resetRec('محتاج إذن الميكروفون — من إعدادات المتصفح اسمح للموقع بالميكروفون');
     });
   }
 
   function stopRec(){
-    if(rec && rec.state !== 'inactive'){ rec.stop(); }
+    if(rec && rec.state !== 'inactive'){ try{ rec.stop(); }catch(e){ resetRec(); } }
+    else if(rec){ resetRec(); }
+    else { resetRec(); }
   }
 
   function play(id){
@@ -318,11 +391,13 @@
       html = '<button class="'+(isRec?'':'rec')+'" data-act="rec">'+(isRec?'🎙 سجّل تاني':'🎙 سجّل')+'</button>' +
              '<button data-act="play"'+(isRec?'':' disabled')+'>▶︎ اسمع</button>' +
              '<button data-act="hear">🔊 صوت اللعبة</button>' +
-             (isRec?'<button data-act="del">🗑 امسح</button>':'<button data-act="mine">ده صوتي ✓</button>');
+             (isRec?'<button data-act="del">🗑 امسح</button>':'<button data-act="mine">ده صوتي ✓</button>') +
+             (SKIP.has(id)?'<button data-act="unskip">↩︎ رجّع السطر</button>':'<button data-act="skip">⏭ تخطّي</button>');
     }
     el.querySelector('.btns').innerHTML = html;
     el.classList.toggle('done', !!st);
     el.classList.toggle('mine', isMine);
+    el.classList.toggle('skip', SKIP.has(id));
   }
 
   function setMine(id, on, el){
@@ -387,6 +462,9 @@
   }
 
   document.addEventListener('click', function(e){
+    if(e.target && e.target.id === 'unskipall'){
+      SKIP.clear(); saveSkip(); render(); updateProgress(); applyFilter(); toast('رجعت كل الأسطر'); return;
+    }
     var b = e.target.closest('button'); if(!b) return;
     if(b.classList.contains('secmine')){
       var sid = b.dataset.sec, n = 0;
@@ -400,7 +478,9 @@
     }
     var el = b.closest('.item'); if(!el) return;
     var id = el.dataset.id, act = b.dataset.act;
-    if(act === 'rec'){ if(rec){ toast('فيه تسجيل شغال'); return; } startRec(id, el); }
+    if(act === 'rec'){ startRec(id, el); }
+    else if(act === 'skip'){ SKIP.add(id); saveSkip(); paint(el, id); applyFilter(); updateProgress(); toast('اتخطّى للسشن دي — مش هيتسجل ومش هيعدّي'); }
+    else if(act === 'unskip'){ SKIP.delete(id); saveSkip(); paint(el, id); applyFilter(); updateProgress(); }
     else if(act === 'stop'){ stopRec(); }
     else if(act === 'play'){ play(id); }
     else if(act === 'hear'){ hearApp(id, el); }
@@ -413,6 +493,7 @@
     document.querySelectorAll('.item').forEach(function(el){
       var done = !!state[el.dataset.id];
       var show = filter === 'all' || (filter === 'todo' && !done) || (filter === 'done' && done);
+      if(SKIP.has(el.dataset.id)) show = false;
       el.style.display = show ? '' : 'none';
     });
     document.querySelectorAll('.sec').forEach(function(h){
@@ -542,10 +623,12 @@
     render(); updateProgress(); applyFilter();
     document.getElementById('intro').innerHTML =
       document.getElementById('intro').innerHTML +
-      '<br><span style="font-size:12px;color:#64748b">عدد الأسطر: ' + TOTAL + ' — صيغة التسجيل: ' + (MIME || 'افتراضي المتصفح') + ' — نسخة الصفحة 20</span>';
+      '<br><span style="font-size:12px;color:#64748b">عدد الأسطر: ' + TOTAL + ' — صيغة التسجيل: ' + (MIME || 'افتراضي المتصفح') + ' — نسخة القايمة: ' + ((window.YG_LINES && window.YG_LINES.version) || '؟') + ' — نسخة الصفحة 21</span>';
   }).catch(function(e){
     console.error(e); warnNoDB(); render(); updateProgress(); applyFilter();
   });
+
+  document.addEventListener('visibilitychange', function(){ if(document.hidden && rec) stopRec(); });
 
   window.addEventListener('beforeunload', function(e){
     if(rec){ e.preventDefault(); e.returnValue = ''; }
