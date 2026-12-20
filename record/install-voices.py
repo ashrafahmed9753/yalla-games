@@ -181,8 +181,10 @@ def main():
                 row['note'] = 'فشل التشفير أو التحقق'
                 rows.append(row)
                 continue
-            for d in ('audio', os.path.join('app', 'audio')):
-                shutil.copyfile(enc, os.path.join(a.repo, d, base + '.enc'))
+            names = [base] + [x for x in (lines[base].get('ids') or []) if x != base]
+            for name in names:
+                for d in ('audio', os.path.join('app', 'audio')):
+                    shutil.copyfile(enc, os.path.join(a.repo, d, name + '.enc'))
             row['verdict'] = 'installed-replace' if exists else 'installed-new'
         else:
             row['verdict'] = 'would-replace' if exists else 'would-add'
